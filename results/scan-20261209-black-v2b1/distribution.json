@@ -1,0 +1,43 @@
+{
+  "scan_id": "scan-20261209-black-v2b1",
+  "source_commit": "573c81eb4628d376165c6c4f6e2893801c150d0f",
+  "repository": "psf/black",
+  "status": "screened_no_pattern_matches",
+  "limitations": [
+    "Pattern-based screening is not proof of absence of secrets, private data or malware.",
+    "Redistribution rights and uncertain content require evidence-based review; no candidate code executed."
+  ],
+  "flags": [],
+  "archive_sha256": "90a262524f38bcb9df0d59de1613db4f48c63edcba728d4a7577dffcfa0f870c",
+  "license_files": [
+    "LICENSE"
+  ],
+  "license_blob_ids": {
+    "LICENSE": "7a9b891f713e1d0a522f042a28f28ba0c5f390d4"
+  },
+  "files_examined": 579,
+  "distribution_decision": {
+    "status": "advisory_eligible",
+    "policy": "bounded-advisory-v2",
+    "scan_id": "scan-20261209-black-v2b1",
+    "repository": "psf/black",
+    "source_commit": "573c81eb4628d376165c6c4f6e2893801c150d0f",
+    "archive_sha256": "90a262524f38bcb9df0d59de1613db4f48c63edcba728d4a7577dffcfa0f870c",
+    "license_files": {
+      "LICENSE": "7a9b891f713e1d0a522f042a28f28ba0c5f390d4"
+    },
+    "identified_licenses": {
+      "LICENSE": "MIT"
+    },
+    "scope": "Unapproved unchanged public source only; retain all original licenses and notices; no installation clearance",
+    "limitations": [
+      "Pattern-based screening is not proof of absence of secrets, private data or malware.",
+      "Redistribution rights and uncertain content require evidence-based review; no candidate code executed."
+    ],
+    "reference_commit": "cc4fe1ac462bd3ad3c81a07234baf7d9541ee871",
+    "license": "MIT",
+    "license_file": "LICENSE",
+    "license_blob": "7a9b891f713e1d0a522f042a28f28ba0c5f390d4",
+    "reason": "Recognized unmodified permissive license text; preserve complete archive and original notices"
+  }
+}
