@@ -1,0 +1,3011 @@
+{
+ "reviewer": "Claude (AI investigator, V2 experiment). Citations are re-verified by the engine; entries that fail are rejected.",
+ "source_commit": "122cd9846e692fe8e5637815a626e906d4f7dc9c",
+ "method": "per-source review of every CodeQL data-flow source; dependency advisories checked against how the program uses the package",
+ "entries": [
+  {
+   "key": "py/command-line-injection@deeptutor/services/parsing/engines/mineru/models.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/settings.py:1682"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. admin-only settings route; it runs only an executable with the fixed name mineru-models-download (next to the admin-configured CLI or on PATH), with allow-listed arguments and shell=False. Choosing which local install to use is the intended admin capability.",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/settings.py",
+     "lines": [
+      1688,
+      1688
+     ],
+     "contains": "_require_settings_admin()"
+    },
+    {
+     "path": "deeptutor/services/parsing/engines/mineru/models.py",
+     "lines": [
+      51,
+      51
+     ],
+     "contains": "sibling = Path(configured).expanduser().parent / DOWNLOADER_NAME"
+    },
+    {
+     "path": "deeptutor/services/parsing/engines/mineru/models.py",
+     "lines": [
+      118,
+      118
+     ],
+     "contains": "mt = model_type if model_type in MODEL_TYPES else \"pipeline\""
+    },
+    {
+     "path": "deeptutor/services/parsing/engines/mineru/models.py",
+     "lines": [
+      67,
+      67
+     ],
+     "contains": "src = source if source in DOWNLOAD_SOURCES else \"huggingface\""
+    },
+    {
+     "path": "deeptutor/services/parsing/engines/mineru/models.py",
+     "lines": [
+      133,
+      133
+     ],
+     "contains": "shell=False,"
+    }
+   ]
+  },
+  {
+   "key": "py/command-line-injection@deeptutor/services/sandbox/runner/server.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/services/sandbox/runner/server.py:325"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. the sandbox runner exists to execute commands inside a dedicated container that is not published to the host, drops all capabilities and runs read-only",
+   "evidence": [
+    {
+     "path": "deeptutor/services/sandbox/runner/server.py",
+     "lines": [
+      4,
+      4
+     ],
+     "contains": "only place where untrusted shell commands are actually executed"
+    },
+    {
+     "path": "docker-compose.yml",
+     "lines": [
+      180,
+      180
+     ],
+     "contains": "No `ports:` \u2014 intentionally not published to the host."
+    },
+    {
+     "path": "docker-compose.yml",
+     "lines": [
+      191,
+      191
+     ],
+     "contains": "read_only: true"
+    }
+   ]
+  },
+  {
+   "key": "py/full-ssrf@deeptutor/services/llm/local_provider.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/settings.py:2113"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. admin-only route that queries the model provider endpoint the admin is configuring; the outbound URL is intended input. Exposure to other callers is covered by the review finding on default network exposure.",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/settings.py",
+     "lines": [
+      2120,
+      2120
+     ],
+     "contains": "_require_settings_admin()"
+    }
+   ]
+  },
+  {
+   "key": "py/partial-ssrf@deeptutor/services/rag/pipelines/kiwix/client.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/reading.py:579"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. the article path is validated by validate_article_path and the host is the configured kiwix-serve instance of a registry-resolved knowledge base",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/reading.py",
+     "lines": [
+      591,
+      591
+     ],
+     "contains": "validate_article_path,"
+    },
+    {
+     "path": "deeptutor/api/routers/reading.py",
+     "lines": [
+      585,
+      585
+     ],
+     "contains": "from deeptutor.multi_user.knowledge_access import manager_for_resource, resolve_kb"
+    }
+   ]
+  },
+  {
+   "key": "py/partial-ssrf@deeptutor/services/llm/cloud_provider.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/settings.py:2113"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. admin-only route that queries the model provider endpoint the admin is configuring; the outbound URL is intended input. Exposure to other callers is covered by the review finding on default network exposure.",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/settings.py",
+     "lines": [
+      2120,
+      2120
+     ],
+     "contains": "_require_settings_admin()"
+    }
+   ]
+  },
+  {
+   "key": "py/partial-ssrf@deeptutor/services/llm/local_provider.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/settings.py:2113"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. admin-only route that queries the model provider endpoint the admin is configuring; the outbound URL is intended input. Exposure to other callers is covered by the review finding on default network exposure.",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/settings.py",
+     "lines": [
+      2120,
+      2120
+     ],
+     "contains": "_require_settings_admin()"
+    }
+   ]
+  },
+  {
+   "key": "js/insufficient-password-hash@packages/chat-engine/src/providers/limits.ts",
+   "disposition": "false_positive",
+   "rationale": "the API key is part of a cache-key fingerprint, not a stored password hash",
+   "evidence": [
+    {
+     "path": "packages/chat-engine/src/providers/limits.ts",
+     "lines": [
+      48,
+      48
+     ],
+     "contains": "config.apiKey,"
+    }
+   ],
+   "sources_reviewed": [
+    "packages/chat-engine/src/providers/limits.ts:48"
+   ]
+  },
+  {
+   "key": "js/insecure-randomness@web/app/(workspace)/partners/groups/%5BgroupId%5D/page.tsx",
+   "disposition": "false_positive",
+   "rationale": "Math.random builds client-side display/draft ids, not secrets or tokens",
+   "evidence": [
+    {
+     "path": "web/lib/partner-groups-api.ts",
+     "lines": [
+      203,
+      203
+     ],
+     "contains": "const created = `group-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10"
+    }
+   ],
+   "sources_reviewed": [
+    "web/lib/partner-groups-api.ts:203",
+    "web/lib/partner-groups-api.ts:252"
+   ]
+  },
+  {
+   "key": "js/insecure-randomness@web/app/(workspace)/partners/%5BpartnerId%5D/page.tsx",
+   "disposition": "false_positive",
+   "rationale": "Math.random builds a client session label, not a secret or token",
+   "evidence": [
+    {
+     "path": "web/lib/partner-session.ts",
+     "lines": [
+      63,
+      63
+     ],
+     "contains": "return `web-${Math.random().toString(36).slice(2, 10)}`;"
+    }
+   ],
+   "sources_reviewed": [
+    "web/lib/partner-session.ts:63"
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/knowledge/add_documents.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/knowledge.py:3365",
+    "deeptutor/api/routers/knowledge.py:5071",
+    "deeptutor/api/routers/knowledge.py:5245"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. delete_kb_file: the route's kb_name is checked against the registered knowledge-base names before any path is built | sync_github_sources: the route's kb_name is checked against the registered knowledge-base names before any path is built | sync_web_sources: the route's kb_name is checked against the registered knowledge-base names before any path is built",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3365,
+      3365
+     ],
+     "contains": "def delete_kb_file("
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      207,
+      207
+     ],
+     "contains": "if requested and requested in names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      177,
+      177
+     ],
+     "contains": "if name in user_names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      201,
+      201
+     ],
+     "contains": "raise AccessError(status_code=404, detail=f\"Knowledge base '{name}' not found\")"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      946,
+      946
+     ],
+     "contains": "if requested and requested in kb_names:"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3129,
+      3129
+     ],
+     "contains": "target.relative_to(raw_resolved)"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      459,
+      459
+     ],
+     "contains": "target.relative_to(raw_dir.resolve())"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3381,
+      3381
+     ],
+     "contains": "target = _resolve_raw_file_or_404(raw_dir, filename)"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      5071,
+      5071
+     ],
+     "contains": "def sync_github_sources("
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      5245,
+      5245
+     ],
+     "contains": "def sync_web_sources("
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/services/parsing/engines/mineru/backend.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/settings.py:1735"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. admin-only settings route that probes the admin-configured local CLI path; intended capability",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/settings.py",
+     "lines": [
+      1741,
+      1741
+     ],
+     "contains": "_require_settings_admin()"
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/services/workspace/catalog.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/workspace.py:267"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. create_workspace: the workspace folder is the intended user-chosen location; this is configuration, not traversal. Exposure to other callers is covered by the review finding on default network exposure.",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/workspace.py",
+     "lines": [
+      267,
+      267
+     ],
+     "contains": "def create_workspace("
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/services/web_source/crawler.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/knowledge.py:5245"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. sync_web_sources: the route's kb_name is checked against the registered knowledge-base names before any path is built",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      5245,
+      5245
+     ],
+     "contains": "def sync_web_sources("
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      207,
+      207
+     ],
+     "contains": "if requested and requested in names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      177,
+      177
+     ],
+     "contains": "if name in user_names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      201,
+      201
+     ],
+     "contains": "raise AccessError(status_code=404, detail=f\"Knowledge base '{name}' not found\")"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      946,
+      946
+     ],
+     "contains": "if requested and requested in kb_names:"
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/services/setup/data_volume.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/knowledge.py:5071",
+    "deeptutor/api/routers/knowledge.py:5245"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. sync_github_sources: the route's kb_name is checked against the registered knowledge-base names before any path is built | sync_web_sources: the route's kb_name is checked against the registered knowledge-base names before any path is built",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      5071,
+      5071
+     ],
+     "contains": "def sync_github_sources("
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      207,
+      207
+     ],
+     "contains": "if requested and requested in names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      177,
+      177
+     ],
+     "contains": "if name in user_names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      201,
+      201
+     ],
+     "contains": "raise AccessError(status_code=404, detail=f\"Knowledge base '{name}' not found\")"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      946,
+      946
+     ],
+     "contains": "if requested and requested in kb_names:"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      5245,
+      5245
+     ],
+     "contains": "def sync_web_sources("
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/services/workspace/data_migration.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/workspace.py:167"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. operation ids must be 32 lowercase hex characters",
+   "evidence": [
+    {
+     "path": "deeptutor/services/workspace/data_migration.py",
+     "lines": [
+      1025,
+      1025
+     ],
+     "contains": "if len(operation_id) != 32 or any(c not in \"0123456789abcdef\" for c in operation_id):"
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/services/rag/pipelines/lightrag/engine.py",
+   "disposition": "confirmed_risk",
+   "sources_reviewed": [
+    "deeptutor/api/routers/knowledge.py:2126",
+    "deeptutor/api/routers/knowledge.py:3462",
+    "deeptutor/api/routers/knowledge.py:4169",
+    "deeptutor/api/routers/knowledge.py:4364"
+   ],
+   "rationale": "Confirmed: update_kb_config builds a path from the raw kb_name without the registry check the other routes use. A route segment cannot contain '/', so the reach is one level ('..'), and the sinks only probe fixed index files; impact is limited to a yes/no signal.",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      2153,
+      2153
+     ],
+     "contains": "kb_dir = _current_kb_base_dir() / kb_name"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3430,
+      3430
+     ],
+     "contains": "so ``%2F`` becomes a real"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3431,
+      3431
+     ],
+     "contains": "``{kb_name}`` (compiled to ``[^/]+``) cannot span it"
+    }
+   ],
+   "assessed_severity": "low"
+  },
+  {
+   "key": "py/path-injection@deeptutor/services/file_io.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/knowledge.py:3365",
+    "deeptutor/api/routers/knowledge.py:3462",
+    "deeptutor/api/routers/knowledge.py:4169",
+    "deeptutor/api/routers/knowledge.py:4364"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. delete_kb_file: the route's kb_name is checked against the registered knowledge-base names before any path is built | upload_files: the route's kb_name is checked against the registered knowledge-base names before any path is built | reindex_knowledge_base: the route's kb_name is checked against the registered knowledge-base names before any path is built | retry_knowledge_base: the route's kb_name is checked against the registered knowledge-base names before any path is built",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3365,
+      3365
+     ],
+     "contains": "def delete_kb_file("
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      207,
+      207
+     ],
+     "contains": "if requested and requested in names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      177,
+      177
+     ],
+     "contains": "if name in user_names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      201,
+      201
+     ],
+     "contains": "raise AccessError(status_code=404, detail=f\"Knowledge base '{name}' not found\")"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      946,
+      946
+     ],
+     "contains": "if requested and requested in kb_names:"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3129,
+      3129
+     ],
+     "contains": "target.relative_to(raw_resolved)"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      459,
+      459
+     ],
+     "contains": "target.relative_to(raw_dir.resolve())"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3381,
+      3381
+     ],
+     "contains": "target = _resolve_raw_file_or_404(raw_dir, filename)"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3461,
+      3461
+     ],
+     "contains": "def upload_files("
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      4168,
+      4168
+     ],
+     "contains": "def reindex_knowledge_base("
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      4363,
+      4363
+     ],
+     "contains": "def retry_knowledge_base("
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/utils/file_types.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/knowledge.py:4169",
+    "deeptutor/api/routers/knowledge.py:4364",
+    "deeptutor/api/routers/knowledge.py:5245"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. reindex_knowledge_base: the route's kb_name is checked against the registered knowledge-base names before any path is built | retry_knowledge_base: the route's kb_name is checked against the registered knowledge-base names before any path is built | sync_web_sources: the route's kb_name is checked against the registered knowledge-base names before any path is built",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      4168,
+      4168
+     ],
+     "contains": "def reindex_knowledge_base("
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      207,
+      207
+     ],
+     "contains": "if requested and requested in names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      177,
+      177
+     ],
+     "contains": "if name in user_names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      201,
+      201
+     ],
+     "contains": "raise AccessError(status_code=404, detail=f\"Knowledge base '{name}' not found\")"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      946,
+      946
+     ],
+     "contains": "if requested and requested in kb_names:"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      4363,
+      4363
+     ],
+     "contains": "def retry_knowledge_base("
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      5245,
+      5245
+     ],
+     "contains": "def sync_web_sources("
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/services/rag/index_probe.py",
+   "disposition": "confirmed_risk",
+   "sources_reviewed": [
+    "deeptutor/api/routers/knowledge.py:2126",
+    "deeptutor/api/routers/knowledge.py:3462",
+    "deeptutor/api/routers/knowledge.py:4169",
+    "deeptutor/api/routers/knowledge.py:4364"
+   ],
+   "rationale": "Confirmed: update_kb_config builds a path from the raw kb_name without the registry check the other routes use. A route segment cannot contain '/', so the reach is one level ('..'), and the sinks only probe fixed index files; impact is limited to a yes/no signal.",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      2153,
+      2153
+     ],
+     "contains": "kb_dir = _current_kb_base_dir() / kb_name"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3430,
+      3430
+     ],
+     "contains": "so ``%2F`` becomes a real"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3431,
+      3431
+     ],
+     "contains": "``{kb_name}`` (compiled to ``[^/]+``) cannot span it"
+    }
+   ],
+   "assessed_severity": "low"
+  },
+  {
+   "key": "py/path-injection@deeptutor/services/rag/index_versioning.py",
+   "disposition": "confirmed_risk",
+   "sources_reviewed": [
+    "deeptutor/api/routers/knowledge.py:2126",
+    "deeptutor/api/routers/knowledge.py:3365",
+    "deeptutor/api/routers/knowledge.py:3462",
+    "deeptutor/api/routers/knowledge.py:4169"
+   ],
+   "rationale": "Confirmed: update_kb_config builds a path from the raw kb_name without the registry check the other routes use. A route segment cannot contain '/', so the reach is one level ('..'), and the sinks only probe fixed index files; impact is limited to a yes/no signal.",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      2153,
+      2153
+     ],
+     "contains": "kb_dir = _current_kb_base_dir() / kb_name"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3430,
+      3430
+     ],
+     "contains": "so ``%2F`` becomes a real"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3431,
+      3431
+     ],
+     "contains": "``{kb_name}`` (compiled to ``[^/]+``) cannot span it"
+    }
+   ],
+   "assessed_severity": "low"
+  },
+  {
+   "key": "py/path-injection@deeptutor/knowledge/indexing_run.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/knowledge.py:4169",
+    "deeptutor/api/routers/knowledge.py:4364"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. reindex_knowledge_base: the route's kb_name is checked against the registered knowledge-base names before any path is built | retry_knowledge_base: the route's kb_name is checked against the registered knowledge-base names before any path is built",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      4168,
+      4168
+     ],
+     "contains": "def reindex_knowledge_base("
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      207,
+      207
+     ],
+     "contains": "if requested and requested in names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      177,
+      177
+     ],
+     "contains": "if name in user_names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      201,
+      201
+     ],
+     "contains": "raise AccessError(status_code=404, detail=f\"Knowledge base '{name}' not found\")"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      946,
+      946
+     ],
+     "contains": "if requested and requested in kb_names:"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      4363,
+      4363
+     ],
+     "contains": "def retry_knowledge_base("
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/services/config/knowledge_base_config.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/knowledge.py:3462",
+    "deeptutor/api/routers/knowledge.py:4169",
+    "deeptutor/api/routers/knowledge.py:4364",
+    "deeptutor/api/routers/knowledge.py:4852"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. upload_files: the route's kb_name is checked against the registered knowledge-base names before any path is built | reindex_knowledge_base: the route's kb_name is checked against the registered knowledge-base names before any path is built | retry_knowledge_base: the route's kb_name is checked against the registered knowledge-base names before any path is built | sync_folder: the route's kb_name is checked against the registered knowledge-base names before any path is built",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3461,
+      3461
+     ],
+     "contains": "def upload_files("
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      207,
+      207
+     ],
+     "contains": "if requested and requested in names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      177,
+      177
+     ],
+     "contains": "if name in user_names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      201,
+      201
+     ],
+     "contains": "raise AccessError(status_code=404, detail=f\"Knowledge base '{name}' not found\")"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      946,
+      946
+     ],
+     "contains": "if requested and requested in kb_names:"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      4168,
+      4168
+     ],
+     "contains": "def reindex_knowledge_base("
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      4363,
+      4363
+     ],
+     "contains": "def retry_knowledge_base("
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      4852,
+      4852
+     ],
+     "contains": "def sync_folder("
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/api/routers/knowledge.py",
+   "disposition": "confirmed_risk",
+   "sources_reviewed": [
+    "deeptutor/api/routers/file_preview.py:187",
+    "deeptutor/api/routers/knowledge.py:2126",
+    "deeptutor/api/routers/knowledge.py:3147",
+    "deeptutor/api/routers/knowledge.py:3197",
+    "deeptutor/api/routers/knowledge.py:3211",
+    "deeptutor/api/routers/knowledge.py:3251",
+    "deeptutor/api/routers/knowledge.py:3273",
+    "deeptutor/api/routers/knowledge.py:3365",
+    "deeptutor/api/routers/knowledge.py:3462"
+   ],
+   "rationale": "Confirmed: update_kb_config builds a path from the raw kb_name without the registry check the other routes use. A route segment cannot contain '/', so the reach is one level ('..'), and the sinks only probe fixed index files; impact is limited to a yes/no signal.",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      2153,
+      2153
+     ],
+     "contains": "kb_dir = _current_kb_base_dir() / kb_name"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3430,
+      3430
+     ],
+     "contains": "so ``%2F`` becomes a real"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3431,
+      3431
+     ],
+     "contains": "``{kb_name}`` (compiled to ``[^/]+``) cannot span it"
+    }
+   ],
+   "assessed_severity": "low"
+  },
+  {
+   "key": "py/path-injection@deeptutor/plugins/lifecycle.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/plugins.py:371"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. uninstall_plugin only removes a plugin id that has a managed installation record in the registry state",
+   "evidence": [
+    {
+     "path": "deeptutor/plugins/lifecycle.py",
+     "lines": [
+      179,
+      179
+     ],
+     "contains": "row = state.get(\"plugins\", {}).get(plugin_id)"
+    },
+    {
+     "path": "deeptutor/plugins/lifecycle.py",
+     "lines": [
+      181,
+      181
+     ],
+     "contains": "has no managed installation"
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/services/rag/linked_kb.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/knowledge.py:2238",
+    "deeptutor/api/routers/knowledge.py:2318",
+    "deeptutor/api/routers/knowledge.py:2337",
+    "deeptutor/api/routers/subagents.py:120"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. connect_obsidian_vault: the folder path is the intended user-chosen input, resolved and checked against the optional link allow-list; not a traversal. Exposure to other callers is covered by the review finding on default network exposure. | probe_linked_folder_route: the folder path is the intended user-chosen input, resolved and checked against the optional link allow-list; not a traversal. Exposure to other callers is covered by the review finding on default network exposure. | connect_linked_folder_route: the folder path is the intended user-chosen input, resolved and checked against the optional link allow-list; not a traversal. Exposure to other callers is covered by the review finding on default network exposure. | create_connection: the working folder is intended user input and passes assert_path_allowed",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      2238,
+      2238
+     ],
+     "contains": "def connect_obsidian_vault("
+    },
+    {
+     "path": "deeptutor/services/rag/linked_kb.py",
+     "lines": [
+      92,
+      92
+     ],
+     "contains": "def assert_path_allowed(folder_path: str) -> Path:"
+    },
+    {
+     "path": "deeptutor/services/rag/linked_kb.py",
+     "lines": [
+      98,
+      98
+     ],
+     "contains": "existing directory is permitted"
+    },
+    {
+     "path": "deeptutor/services/rag/linked_kb.py",
+     "lines": [
+      108,
+      108
+     ],
+     "contains": "if roots and not any(_is_within(resolved, root) for root in roots):"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      2318,
+      2318
+     ],
+     "contains": "def probe_linked_folder_route("
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      2337,
+      2337
+     ],
+     "contains": "def connect_linked_folder_route("
+    },
+    {
+     "path": "deeptutor/api/routers/subagents.py",
+     "lines": [
+      138,
+      138
+     ],
+     "contains": "resolved_cwd = str(assert_path_allowed(raw_cwd))"
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/knowledge/manager.py",
+   "disposition": "confirmed_risk",
+   "sources_reviewed": [
+    "deeptutor/api/routers/file_preview.py:187",
+    "deeptutor/api/routers/knowledge.py:3147",
+    "deeptutor/api/routers/knowledge.py:3197",
+    "deeptutor/api/routers/knowledge.py:3211",
+    "deeptutor/api/routers/knowledge.py:3424",
+    "deeptutor/api/routers/knowledge.py:3443",
+    "deeptutor/api/routers/knowledge.py:3462",
+    "deeptutor/api/routers/knowledge.py:4169",
+    "deeptutor/api/routers/knowledge.py:4364",
+    "deeptutor/api/routers/knowledge.py:4500",
+    "deeptutor/api/routers/knowledge.py:4784",
+    "deeptutor/api/routers/knowledge.py:4830",
+    "deeptutor/api/routers/knowledge.py:4852",
+    "deeptutor/api/routers/knowledge.py:5045",
+    "deeptutor/api/routers/knowledge.py:5055",
+    "deeptutor/api/routers/knowledge.py:5062",
+    "deeptutor/api/routers/knowledge.py:5071",
+    "deeptutor/api/routers/subagents.py:164"
+   ],
+   "rationale": "Confirmed: websocket_progress uses an unqualified kb_name without the registry check before reading the fixed-name progress file; reach is one level ('..', route segment) and read-only.",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      4526,
+      4526
+     ],
+     "contains": "progress_tracker = ProgressTracker(kb_name, base_dir)"
+    },
+    {
+     "path": "deeptutor/knowledge/progress_tracker.py",
+     "lines": [
+      78,
+      78
+     ],
+     "contains": "self.progress_file = self.kb_dir / \".progress.json\""
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3431,
+      3431
+     ],
+     "contains": "``{kb_name}`` (compiled to ``[^/]+``) cannot span it"
+    }
+   ],
+   "assessed_severity": "low"
+  },
+  {
+   "key": "py/path-injection@deeptutor/knowledge/manifest.py",
+   "disposition": "confirmed_risk",
+   "sources_reviewed": [
+    "deeptutor/api/routers/knowledge.py:4500"
+   ],
+   "rationale": "Confirmed: websocket_progress uses an unqualified kb_name without the registry check before reading the fixed-name progress file; reach is one level ('..', route segment) and read-only.",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      4526,
+      4526
+     ],
+     "contains": "progress_tracker = ProgressTracker(kb_name, base_dir)"
+    },
+    {
+     "path": "deeptutor/knowledge/progress_tracker.py",
+     "lines": [
+      78,
+      78
+     ],
+     "contains": "self.progress_file = self.kb_dir / \".progress.json\""
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3431,
+      3431
+     ],
+     "contains": "``{kb_name}`` (compiled to ``[^/]+``) cannot span it"
+    }
+   ],
+   "assessed_severity": "low"
+  },
+  {
+   "key": "py/path-injection@deeptutor/services/parsing/engines/mineru/models.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/settings.py:1682"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. admin-only settings route; it runs only an executable with the fixed name mineru-models-download (next to the admin-configured CLI or on PATH), with allow-listed arguments and shell=False. Choosing which local install to use is the intended admin capability.",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/settings.py",
+     "lines": [
+      1688,
+      1688
+     ],
+     "contains": "_require_settings_admin()"
+    },
+    {
+     "path": "deeptutor/services/parsing/engines/mineru/models.py",
+     "lines": [
+      51,
+      51
+     ],
+     "contains": "sibling = Path(configured).expanduser().parent / DOWNLOADER_NAME"
+    },
+    {
+     "path": "deeptutor/services/parsing/engines/mineru/models.py",
+     "lines": [
+      118,
+      118
+     ],
+     "contains": "mt = model_type if model_type in MODEL_TYPES else \"pipeline\""
+    },
+    {
+     "path": "deeptutor/services/parsing/engines/mineru/models.py",
+     "lines": [
+      67,
+      67
+     ],
+     "contains": "src = source if source in DOWNLOAD_SOURCES else \"huggingface\""
+    },
+    {
+     "path": "deeptutor/services/parsing/engines/mineru/models.py",
+     "lines": [
+      133,
+      133
+     ],
+     "contains": "shell=False,"
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/api/routers/multi_user.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/multi_user.py:793"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. put_user_grants is admin-only and each material id must exist in the admin reading manifest before a path is built",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/multi_user.py",
+     "lines": [
+      394,
+      394
+     ],
+     "contains": "_: object = Depends(require_admin),"
+    },
+    {
+     "path": "deeptutor/api/routers/multi_user.py",
+     "lines": [
+      276,
+      276
+     ],
+     "contains": "admin_store.manifest(material_id)"
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/api/routers/outputs.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/outputs.py:85"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. read_output requires authentication and serves only paths that resolve inside the public outputs root",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/outputs.py",
+     "lines": [
+      86,
+      86
+     ],
+     "contains": "_auth: TokenPayload | None = Depends(require_auth),"
+    },
+    {
+     "path": "deeptutor/services/path_service.py",
+     "lines": [
+      159,
+      159
+     ],
+     "contains": "relative = candidate.relative_to(root)"
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/services/path_service.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/outputs.py:85"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. read_output requires authentication and serves only paths that resolve inside the public outputs root",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/outputs.py",
+     "lines": [
+      86,
+      86
+     ],
+     "contains": "_auth: TokenPayload | None = Depends(require_auth),"
+    },
+    {
+     "path": "deeptutor/services/path_service.py",
+     "lines": [
+      159,
+      159
+     ],
+     "contains": "relative = candidate.relative_to(root)"
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/knowledge/progress_tracker.py",
+   "disposition": "confirmed_risk",
+   "sources_reviewed": [
+    "deeptutor/api/routers/knowledge.py:4469",
+    "deeptutor/api/routers/knowledge.py:4500"
+   ],
+   "rationale": "Confirmed: websocket_progress uses an unqualified kb_name without the registry check before reading the fixed-name progress file; reach is one level ('..', route segment) and read-only.",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      4526,
+      4526
+     ],
+     "contains": "progress_tracker = ProgressTracker(kb_name, base_dir)"
+    },
+    {
+     "path": "deeptutor/knowledge/progress_tracker.py",
+     "lines": [
+      78,
+      78
+     ],
+     "contains": "self.progress_file = self.kb_dir / \".progress.json\""
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3431,
+      3431
+     ],
+     "contains": "``{kb_name}`` (compiled to ``[^/]+``) cannot span it"
+    }
+   ],
+   "assessed_severity": "low"
+  },
+  {
+   "key": "py/path-injection@deeptutor/services/rag/provider_binding.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/co_writer.py:522",
+    "deeptutor/api/routers/co_writer.py:552",
+    "deeptutor/api/routers/knowledge.py:2716",
+    "deeptutor/api/routers/knowledge.py:5071"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. edit_text: the knowledge-base name reaches RAG only through rag_search, which resolves it against the access-checked registry | edit_text_react: the knowledge-base name reaches RAG only through rag_search, which resolves it against the access-checked registry | search_kiwix_articles: kb_ref is resolved through the access-checked registry before RAG uses it | sync_github_sources: the route's kb_name is checked against the registered knowledge-base names before any path is built",
+   "evidence": [
+    {
+     "path": "deeptutor/tools/rag_tool.py",
+     "lines": [
+      39,
+      39
+     ],
+     "contains": "resource = resolve_for_rag(kb_name)"
+    },
+    {
+     "path": "deeptutor/tools/rag_tool.py",
+     "lines": [
+      43,
+      43
+     ],
+     "contains": "kb_name = resource.name"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      207,
+      207
+     ],
+     "contains": "if requested and requested in names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      177,
+      177
+     ],
+     "contains": "if name in user_names:"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      2723,
+      2723
+     ],
+     "contains": "entry = resolve_kb_metadata(kb_ref)"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      5071,
+      5071
+     ],
+     "contains": "def sync_github_sources("
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      201,
+      201
+     ],
+     "contains": "raise AccessError(status_code=404, detail=f\"Knowledge base '{name}' not found\")"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      946,
+      946
+     ],
+     "contains": "if requested and requested in kb_names:"
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/api/routers/question.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/question.py:50"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. the user-supplied path contributes only its final name component (Path(...).name) to a prefixed directory name under the mimic output root",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/question.py",
+     "lines": [
+      250,
+      250
+     ],
+     "contains": "batch_dir = _mimic_output_dir() / f\"mimic_{timestamp}_{Path(paper_path).name}\""
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/services/skill/service.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/skills.py:201",
+    "deeptutor/api/routers/skills.py:225",
+    "deeptutor/api/routers/skills.py:281",
+    "deeptutor/api/routers/skills.py:305"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. get_skill: skill names must match ^[a-z0-9][a-z0-9-]{0,63}$ before any path is built | create_skill: skill names must match ^[a-z0-9][a-z0-9-]{0,63}$ before any path is built | update_skill: skill names must match ^[a-z0-9][a-z0-9-]{0,63}$ before any path is built | delete_skill: skill names must match ^[a-z0-9][a-z0-9-]{0,63}$ before any path is built",
+   "evidence": [
+    {
+     "path": "deeptutor/services/skill/service.py",
+     "lines": [
+      239,
+      239
+     ],
+     "contains": "if not _NAME_RE.match(candidate):"
+    },
+    {
+     "path": "deeptutor/services/skill/service.py",
+     "lines": [
+      244,
+      244
+     ],
+     "contains": "return self._root / self._validate_name(name)"
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/video_learning/service.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/video_learning.py:227",
+    "deeptutor/api/routers/video_learning.py:235",
+    "deeptutor/api/routers/video_learning.py:243",
+    "deeptutor/api/routers/video_learning.py:261"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. get_video_material: material ids must fully match MATERIAL_ID_RE before a path is built | refresh_video_transcript: material ids must fully match MATERIAL_ID_RE before a path is built | save_video_progress: material ids must fully match MATERIAL_ID_RE before a path is built | list_video_notes: material ids must fully match MATERIAL_ID_RE before a path is built",
+   "evidence": [
+    {
+     "path": "deeptutor/video_learning/service.py",
+     "lines": [
+      317,
+      317
+     ],
+     "contains": "if not MATERIAL_ID_RE.fullmatch(material_id or \"\"):"
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/services/persona/service.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/partners.py:835",
+    "deeptutor/api/routers/personas.py:108",
+    "deeptutor/api/routers/personas.py:127",
+    "deeptutor/api/routers/personas.py:146",
+    "deeptutor/api/routers/personas.py:87"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. create_partner derives the partner id with slugify_partner_id and persona names pass the persona name pattern | create_persona: persona names must match ^[a-z0-9][a-z0-9-]{0,63}$ before any path is built | update_persona: persona names must match ^[a-z0-9][a-z0-9-]{0,63}$ before any path is built | delete_persona: persona names must match ^[a-z0-9][a-z0-9-]{0,63}$ before any path is built | get_persona: persona names must match ^[a-z0-9][a-z0-9-]{0,63}$ before any path is built",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/partners.py",
+     "lines": [
+      848,
+      848
+     ],
+     "contains": "partner_id = slugify_partner_id(payload.partner_id or payload.name)"
+    },
+    {
+     "path": "deeptutor/services/persona/service.py",
+     "lines": [
+      118,
+      118
+     ],
+     "contains": "if not _NAME_RE.match(candidate):"
+    },
+    {
+     "path": "deeptutor/services/persona/service.py",
+     "lines": [
+      123,
+      123
+     ],
+     "contains": "return self._root / self._validate_name(name)"
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/services/workspace/service.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/workspace.py:303",
+    "deeptutor/api/routers/workspace.py:308",
+    "deeptutor/api/routers/workspace.py:359"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. validate_workspace: the workspace folder is the intended user-chosen location; this is configuration, not traversal. Exposure to other callers is covered by the review finding on default network exposure. | update_workspace: the workspace folder is the intended user-chosen location; this is configuration, not traversal. Exposure to other callers is covered by the review finding on default network exposure. | item ids must match wsi_<32 hex> and the blob must resolve inside the store root",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/workspace.py",
+     "lines": [
+      303,
+      303
+     ],
+     "contains": "def validate_workspace("
+    },
+    {
+     "path": "deeptutor/api/routers/workspace.py",
+     "lines": [
+      308,
+      308
+     ],
+     "contains": "def update_workspace("
+    },
+    {
+     "path": "deeptutor/services/workspace/service.py",
+     "lines": [
+      793,
+      793
+     ],
+     "contains": "re.fullmatch(r\"wsi_[0-9a-f]{32}\", workspace_item_id)"
+    },
+    {
+     "path": "deeptutor/services/workspace/service.py",
+     "lines": [
+      816,
+      816
+     ],
+     "contains": "blob.relative_to(root.resolve())"
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/services/rag/source_visuals.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/knowledge.py:3290"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. serve_kb_visual_asset: the route's kb_name is checked against the registered knowledge-base names before any path is built",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3290,
+      3290
+     ],
+     "contains": "def serve_kb_visual_asset("
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      207,
+      207
+     ],
+     "contains": "if requested and requested in names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      177,
+      177
+     ],
+     "contains": "if name in user_names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      201,
+      201
+     ],
+     "contains": "raise AccessError(status_code=404, detail=f\"Knowledge base '{name}' not found\")"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      946,
+      946
+     ],
+     "contains": "if requested and requested in kb_names:"
+    },
+    {
+     "path": "deeptutor/services/rag/visual_assets.py",
+     "lines": [
+      352,
+      352
+     ],
+     "contains": "if not _ID_RE.fullmatch(asset_id):"
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/knowledge/staging.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/knowledge.py:5071",
+    "deeptutor/api/routers/knowledge.py:5245"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. sync_github_sources: the route's kb_name is checked against the registered knowledge-base names before any path is built | sync_web_sources: the route's kb_name is checked against the registered knowledge-base names before any path is built",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      5071,
+      5071
+     ],
+     "contains": "def sync_github_sources("
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      207,
+      207
+     ],
+     "contains": "if requested and requested in names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      177,
+      177
+     ],
+     "contains": "if name in user_names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      201,
+      201
+     ],
+     "contains": "raise AccessError(status_code=404, detail=f\"Knowledge base '{name}' not found\")"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      946,
+      946
+     ],
+     "contains": "if requested and requested in kb_names:"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      5245,
+      5245
+     ],
+     "contains": "def sync_web_sources("
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/services/rag/pipelines/pageindex/storage.py",
+   "disposition": "confirmed_risk",
+   "sources_reviewed": [
+    "deeptutor/api/routers/knowledge.py:2126",
+    "deeptutor/api/routers/knowledge.py:3365",
+    "deeptutor/api/routers/knowledge.py:3462",
+    "deeptutor/api/routers/knowledge.py:4169"
+   ],
+   "rationale": "Confirmed: update_kb_config builds a path from the raw kb_name without the registry check the other routes use. A route segment cannot contain '/', so the reach is one level ('..'), and the sinks only probe fixed index files; impact is limited to a yes/no signal.",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      2153,
+      2153
+     ],
+     "contains": "kb_dir = _current_kb_base_dir() / kb_name"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3430,
+      3430
+     ],
+     "contains": "so ``%2F`` becomes a real"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3431,
+      3431
+     ],
+     "contains": "``{kb_name}`` (compiled to ``[^/]+``) cannot span it"
+    }
+   ],
+   "assessed_severity": "low"
+  },
+  {
+   "key": "py/path-injection@deeptutor/services/rag/pipelines/llamaindex/storage.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/knowledge.py:4169",
+    "deeptutor/api/routers/knowledge.py:4364"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. reindex_knowledge_base: the route's kb_name is checked against the registered knowledge-base names before any path is built | retry_knowledge_base: the route's kb_name is checked against the registered knowledge-base names before any path is built",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      4168,
+      4168
+     ],
+     "contains": "def reindex_knowledge_base("
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      207,
+      207
+     ],
+     "contains": "if requested and requested in names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      177,
+      177
+     ],
+     "contains": "if name in user_names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      201,
+      201
+     ],
+     "contains": "raise AccessError(status_code=404, detail=f\"Knowledge base '{name}' not found\")"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      946,
+      946
+     ],
+     "contains": "if requested and requested in kb_names:"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      4363,
+      4363
+     ],
+     "contains": "def retry_knowledge_base("
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/learning/storage.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/mastery_path.py:1163",
+    "deeptutor/api/routers/mastery_path.py:1182"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. get_progress_map: book_id is rejected if it contains '/', '\\\\', '..' or ':' before any path is built | get_progress_board: book_id is rejected if it contains '/', '\\\\', '..' or ':' before any path is built",
+   "evidence": [
+    {
+     "path": "deeptutor/learning/storage.py",
+     "lines": [
+      510,
+      510
+     ],
+     "contains": "if not value or \"/\" in value or \"\\\\\" in value or \"..\" in value or \":\" in value:"
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/services/rag/pipelines/graphrag/storage.py",
+   "disposition": "confirmed_risk",
+   "sources_reviewed": [
+    "deeptutor/api/routers/knowledge.py:2126",
+    "deeptutor/api/routers/knowledge.py:3462",
+    "deeptutor/api/routers/knowledge.py:4169",
+    "deeptutor/api/routers/knowledge.py:4364"
+   ],
+   "rationale": "Confirmed: update_kb_config builds a path from the raw kb_name without the registry check the other routes use. A route segment cannot contain '/', so the reach is one level ('..'), and the sinks only probe fixed index files; impact is limited to a yes/no signal.",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      2153,
+      2153
+     ],
+     "contains": "kb_dir = _current_kb_base_dir() / kb_name"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3430,
+      3430
+     ],
+     "contains": "so ``%2F`` becomes a real"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3431,
+      3431
+     ],
+     "contains": "``{kb_name}`` (compiled to ``[^/]+``) cannot span it"
+    }
+   ],
+   "assessed_severity": "low"
+  },
+  {
+   "key": "py/path-injection@deeptutor/services/rag/pipelines/lightrag/storage.py",
+   "disposition": "confirmed_risk",
+   "sources_reviewed": [
+    "deeptutor/api/routers/knowledge.py:2126",
+    "deeptutor/api/routers/knowledge.py:3462",
+    "deeptutor/api/routers/knowledge.py:4169",
+    "deeptutor/api/routers/knowledge.py:4364"
+   ],
+   "rationale": "Confirmed: update_kb_config builds a path from the raw kb_name without the registry check the other routes use. A route segment cannot contain '/', so the reach is one level ('..'), and the sinks only probe fixed index files; impact is limited to a yes/no signal.",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      2153,
+      2153
+     ],
+     "contains": "kb_dir = _current_kb_base_dir() / kb_name"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3430,
+      3430
+     ],
+     "contains": "so ``%2F`` becomes a real"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3431,
+      3431
+     ],
+     "contains": "``{kb_name}`` (compiled to ``[^/]+``) cannot span it"
+    }
+   ],
+   "assessed_severity": "low"
+  },
+  {
+   "key": "py/path-injection@deeptutor/visualizers/store.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/visualizers.py:130",
+    "deeptutor/api/routers/visualizers.py:80"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. the visualizer id must be an installed user visualizer in the registry, and the asset must resolve inside that package | the resolved target must be inside the visualizer root and contain visualizer.json",
+   "evidence": [
+    {
+     "path": "deeptutor/visualizers/registry.py",
+     "lines": [
+      124,
+      124
+     ],
+     "contains": "if plugin is None or plugin.origin != \"user\":"
+    },
+    {
+     "path": "deeptutor/visualizers/store.py",
+     "lines": [
+      188,
+      188
+     ],
+     "contains": "if not package.is_dir() or not candidate.is_relative_to(package) or not candidate.is_file():"
+    },
+    {
+     "path": "deeptutor/visualizers/store.py",
+     "lines": [
+      175,
+      175
+     ],
+     "contains": "if not target.is_relative_to(self.root) or target == self.root:"
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/services/web_source/sync.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/knowledge.py:5245"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. sync_web_sources: the route's kb_name is checked against the registered knowledge-base names before any path is built",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      5245,
+      5245
+     ],
+     "contains": "def sync_web_sources("
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      207,
+      207
+     ],
+     "contains": "if requested and requested in names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      177,
+      177
+     ],
+     "contains": "if name in user_names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      201,
+      201
+     ],
+     "contains": "raise AccessError(status_code=404, detail=f\"Knowledge base '{name}' not found\")"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      946,
+      946
+     ],
+     "contains": "if requested and requested in kb_names:"
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/services/github_source/sync.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/knowledge.py:5071"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. sync_github_sources: the route's kb_name is checked against the registered knowledge-base names before any path is built",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      5071,
+      5071
+     ],
+     "contains": "def sync_github_sources("
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      207,
+      207
+     ],
+     "contains": "if requested and requested in names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      177,
+      177
+     ],
+     "contains": "if name in user_names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      201,
+      201
+     ],
+     "contains": "raise AccessError(status_code=404, detail=f\"Knowledge base '{name}' not found\")"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      946,
+      946
+     ],
+     "contains": "if requested and requested in kb_names:"
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/services/rag/visual_assets.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/knowledge.py:3211",
+    "deeptutor/api/routers/knowledge.py:3290",
+    "deeptutor/api/routers/knowledge.py:3365"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. move_kb_file: the route's kb_name is checked against the registered knowledge-base names before any path is built | serve_kb_visual_asset: the route's kb_name is checked against the registered knowledge-base names before any path is built | delete_kb_file: the route's kb_name is checked against the registered knowledge-base names before any path is built",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3211,
+      3211
+     ],
+     "contains": "def move_kb_file("
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      207,
+      207
+     ],
+     "contains": "if requested and requested in names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      177,
+      177
+     ],
+     "contains": "if name in user_names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      201,
+      201
+     ],
+     "contains": "raise AccessError(status_code=404, detail=f\"Knowledge base '{name}' not found\")"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      946,
+      946
+     ],
+     "contains": "if requested and requested in kb_names:"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3221,
+      3221
+     ],
+     "contains": "source_rel = _sanitize_rel_subdir(payload.source)"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3224,
+      3224
+     ],
+     "contains": "src = _safe_join_raw(raw_dir, source_rel)"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      455,
+      455
+     ],
+     "contains": "def _safe_join_raw(raw_dir: Path, rel_path: str) -> Path:"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      459,
+      459
+     ],
+     "contains": "target.relative_to(raw_dir.resolve())"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3290,
+      3290
+     ],
+     "contains": "def serve_kb_visual_asset("
+    },
+    {
+     "path": "deeptutor/services/rag/visual_assets.py",
+     "lines": [
+      352,
+      352
+     ],
+     "contains": "if not _ID_RE.fullmatch(asset_id):"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3365,
+      3365
+     ],
+     "contains": "def delete_kb_file("
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3129,
+      3129
+     ],
+     "contains": "target.relative_to(raw_resolved)"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3381,
+      3381
+     ],
+     "contains": "target = _resolve_raw_file_or_404(raw_dir, filename)"
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/api/routers/visualizers.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/visualizers.py:130"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. the visualizer id must be an installed user visualizer in the registry, and the asset must resolve inside that package",
+   "evidence": [
+    {
+     "path": "deeptutor/visualizers/registry.py",
+     "lines": [
+      124,
+      124
+     ],
+     "contains": "if plugin is None or plugin.origin != \"user\":"
+    },
+    {
+     "path": "deeptutor/visualizers/store.py",
+     "lines": [
+      188,
+      188
+     ],
+     "contains": "if not package.is_dir() or not candidate.is_relative_to(package) or not candidate.is_file():"
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/api/routers/workspace.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/workspace.py:167"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. operation ids must be 32 lowercase hex characters",
+   "evidence": [
+    {
+     "path": "deeptutor/services/workspace/data_migration.py",
+     "lines": [
+      1025,
+      1025
+     ],
+     "contains": "if len(operation_id) != 32 or any(c not in \"0123456789abcdef\" for c in operation_id):"
+    }
+   ]
+  },
+  {
+   "key": "py/path-injection@deeptutor/services/partners/workspace.py",
+   "disposition": "confirmed_risk",
+   "sources_reviewed": [
+    "deeptutor/api/routers/partners.py:1373",
+    "deeptutor/api/routers/partners.py:1390",
+    "deeptutor/api/routers/partners.py:835"
+   ],
+   "rationale": "Confirmed: add_partner_assets passes request-supplied skill and notebook names into filesystem paths without validation (knowledge bases are registry-checked, skills and notebooks are not). A caller who can manage a partner can make the server copy files from, and create files at, locations outside the partner workspace. Report upstream privately.",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/partners.py",
+     "lines": [
+      229,
+      229
+     ],
+     "contains": "skills: list[str] = Field(default_factory=list)"
+    },
+    {
+     "path": "deeptutor/api/routers/partners.py",
+     "lines": [
+      230,
+      230
+     ],
+     "contains": "notebooks: list[str] = Field(default_factory=list)"
+    },
+    {
+     "path": "deeptutor/services/partners/workspace.py",
+     "lines": [
+      269,
+      269
+     ],
+     "contains": "src_file = src_dir / f\"{notebook_id}.json\""
+    },
+    {
+     "path": "deeptutor/services/partners/workspace.py",
+     "lines": [
+      259,
+      259
+     ],
+     "contains": "dst = _partner_path_service(partner_id).get_workspace_dir() / \"skills\" / skill_name"
+    },
+    {
+     "path": "deeptutor/services/partners/workspace.py",
+     "lines": [
+      238,
+      238
+     ],
+     "contains": "own = _requester_path_service().get_workspace_dir() / \"skills\" / skill_name"
+    }
+   ],
+   "assessed_severity": "high",
+   "mitigation": {
+    "text": "Only people who can manage a partner can reach this, and in a single-user install that is the owner of the machine. Run DeepTutor single-user (auth off is acceptable only when bound to 127.0.0.1), and do not give untrusted people accounts that can own or manage partners until upstream validates these names.",
+    "evidence": [
+     {
+      "path": "deeptutor/api/routers/partners.py",
+      "lines": [
+       100,
+       100
+      ],
+      "contains": "\"\"\"Path dependency: the caller owns the partner (or is an admin).\"\"\""
+     },
+     {
+      "path": "deeptutor/api/routers/partners.py",
+      "lines": [
+       1372,
+       1372
+      ],
+      "contains": "@router.post(\"/{partner_id}/assets\", dependencies=_MANAGEABLE)"
+     }
+    ]
+   }
+  },
+  {
+   "key": "py/path-injection@deeptutor/services/rag/pipelines/lightrag/write_lock.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/knowledge.py:3462",
+    "deeptutor/api/routers/knowledge.py:4169",
+    "deeptutor/api/routers/knowledge.py:4364",
+    "deeptutor/api/routers/knowledge.py:4852"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. upload_files: the route's kb_name is checked against the registered knowledge-base names before any path is built | reindex_knowledge_base: the route's kb_name is checked against the registered knowledge-base names before any path is built | retry_knowledge_base: the route's kb_name is checked against the registered knowledge-base names before any path is built | sync_folder: the route's kb_name is checked against the registered knowledge-base names before any path is built",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3461,
+      3461
+     ],
+     "contains": "def upload_files("
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      207,
+      207
+     ],
+     "contains": "if requested and requested in names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      177,
+      177
+     ],
+     "contains": "if name in user_names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      201,
+      201
+     ],
+     "contains": "raise AccessError(status_code=404, detail=f\"Knowledge base '{name}' not found\")"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      946,
+      946
+     ],
+     "contains": "if requested and requested in kb_names:"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      4168,
+      4168
+     ],
+     "contains": "def reindex_knowledge_base("
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      4363,
+      4363
+     ],
+     "contains": "def retry_knowledge_base("
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      4852,
+      4852
+     ],
+     "contains": "def sync_folder("
+    }
+   ]
+  },
+  {
+   "key": "py/incomplete-url-substring-sanitization@deeptutor/runtime/agentic/client.py",
+   "disposition": "false_positive",
+   "rationale": "the substring test selects provider-specific behaviour; it is not an access or trust decision",
+   "evidence": [
+    {
+     "path": "deeptutor/runtime/agentic/client.py",
+     "lines": [
+      425,
+      425
+     ],
+     "contains": "and \"api.openai.com\" in endpoint"
+    }
+   ],
+   "sources_reviewed": []
+  },
+  {
+   "key": "py/incomplete-url-substring-sanitization@deeptutor/runtime/ts_engine/config.py",
+   "disposition": "false_positive",
+   "rationale": "the substring test selects provider-specific behaviour; it is not an access or trust decision",
+   "evidence": [
+    {
+     "path": "deeptutor/runtime/ts_engine/config.py",
+     "lines": [
+      25,
+      25
+     ],
+     "contains": "\".openai.azure.com\" in str(config.effective_url)"
+    }
+   ],
+   "sources_reviewed": []
+  },
+  {
+   "key": "py/incomplete-url-substring-sanitization@deeptutor/knowledge/manager.py",
+   "disposition": "false_positive",
+   "rationale": "the substring test chooses how to parse a repository reference; it is not an access or trust decision",
+   "evidence": [
+    {
+     "path": "deeptutor/knowledge/manager.py",
+     "lines": [
+      2271,
+      2271
+     ],
+     "contains": "if \"github.com/\" in repo_clean:"
+    }
+   ],
+   "sources_reviewed": []
+  },
+  {
+   "key": "py/incomplete-url-substring-sanitization@deeptutor/services/llm/provider_core/openai_compat_provider.py",
+   "disposition": "false_positive",
+   "rationale": "the substring test selects provider-specific behaviour; it is not an access or trust decision",
+   "evidence": [
+    {
+     "path": "deeptutor/services/llm/provider_core/openai_compat_provider.py",
+     "lines": [
+      185,
+      185
+     ],
+     "contains": "return \"api.openai.com\" in base"
+    }
+   ],
+   "sources_reviewed": []
+  },
+  {
+   "key": "py/incomplete-url-substring-sanitization@deeptutor/services/rag/pipelines/graphrag/provider.py",
+   "disposition": "false_positive",
+   "rationale": "the substring test selects provider-specific behaviour; it is not an access or trust decision",
+   "evidence": [
+    {
+     "path": "deeptutor/services/rag/pipelines/graphrag/provider.py",
+     "lines": [
+      123,
+      123
+     ],
+     "contains": "if \"api.deepseek.com\" in api_base.lower():"
+    }
+   ],
+   "sources_reviewed": []
+  },
+  {
+   "key": "py/clear-text-logging-sensitive-data@deeptutor/services/mcp/secrets.py",
+   "disposition": "false_positive",
+   "rationale": "the log line records the server and field names of a secret reference, not the secret value",
+   "evidence": [
+    {
+     "path": "deeptutor/services/mcp/secrets.py",
+     "lines": [
+      118,
+      118
+     ],
+     "contains": "match.group(\"server\"),"
+    },
+    {
+     "path": "deeptutor/services/mcp/secrets.py",
+     "lines": [
+      119,
+      119
+     ],
+     "contains": "match.group(\"field\"),"
+    }
+   ],
+   "sources_reviewed": [
+    "tests/services/mcp/test_secrets.py:62",
+    "tests/services/mcp/test_secrets.py:63",
+    "tests/services/mcp/test_secrets.py:76",
+    "tests/services/mcp/test_secrets.py:77"
+   ]
+  },
+  {
+   "key": "py/clear-text-logging-sensitive-data@deeptutor/api/security_guard.py",
+   "disposition": "false_positive",
+   "rationale": "the logged value is the trusted-proxy address list from configuration, not a credential",
+   "evidence": [
+    {
+     "path": "deeptutor/api/security_guard.py",
+     "lines": [
+      86,
+      86
+     ],
+     "contains": "settings[\"trusted_proxies\"],"
+    }
+   ],
+   "sources_reviewed": [
+    "deeptutor/services/config/runtime_settings.py:1468",
+    "deeptutor/services/config/runtime_settings.py:1470"
+   ]
+  },
+  {
+   "key": "py/clear-text-logging-sensitive-data@deeptutor/services/codex_auth/service.py",
+   "disposition": "false_positive",
+   "rationale": "the log lines record the directory paths of the credential store, not credential contents",
+   "evidence": [
+    {
+     "path": "deeptutor/services/codex_auth/service.py",
+     "lines": [
+      1258,
+      1258
+     ],
+     "contains": "logger.warning(\"Could not relocate Codex credentials %s -> %s\", legacy.root, target)"
+    },
+    {
+     "path": "deeptutor/services/codex_auth/service.py",
+     "lines": [
+      1260,
+      1260
+     ],
+     "contains": "logger.info(\"Relocated Codex credentials out of the sandbox-visible tree: %s\", target)"
+    }
+   ],
+   "sources_reviewed": [
+    "deeptutor/multi_user/paths.py:253",
+    "deeptutor/services/codex_auth/service.py:1201",
+    "deeptutor/services/codex_auth/service.py:1213",
+    "tests/services/codex_auth/test_credential_location.py:146"
+   ]
+  },
+  {
+   "key": "py/weak-sensitive-data-hashing@deeptutor/learning/assessment.py",
+   "disposition": "false_positive",
+   "rationale": "SHA-1 (usedforsecurity=False) derives a stable assessment id from a session id; it is not protecting a secret",
+   "evidence": [
+    {
+     "path": "deeptutor/learning/assessment.py",
+     "lines": [
+      211,
+      211
+     ],
+     "contains": "return sha1(raw.encode(\"utf-8\"), usedforsecurity=False).hexdigest()"
+    }
+   ],
+   "sources_reviewed": [
+    "deeptutor/learning/assessment.py:206"
+   ]
+  },
+  {
+   "key": "py/weak-sensitive-data-hashing@deeptutor/runtime/agentic/client.py",
+   "disposition": "false_positive",
+   "rationale": "a truncated SHA-256 fingerprint of the API key is used only as an in-memory client cache key; no password is stored or verified",
+   "evidence": [
+    {
+     "path": "deeptutor/runtime/agentic/client.py",
+     "lines": [
+      107,
+      107
+     ],
+     "contains": "secret = hashlib.sha256(serialized_key.encode(\"utf-8\")).hexdigest()[:16]"
+    }
+   ],
+   "sources_reviewed": [
+    "deeptutor/runtime/agentic/client.py:106"
+   ]
+  },
+  {
+   "key": "py/weak-sensitive-data-hashing@deeptutor/services/llm/provider_factory.py",
+   "disposition": "false_positive",
+   "rationale": "a truncated SHA-256 fingerprint of the API key is used only as a provider cache key; no password is stored or verified",
+   "evidence": [
+    {
+     "path": "deeptutor/services/llm/provider_factory.py",
+     "lines": [
+      38,
+      38
+     ],
+     "contains": "return hashlib.sha256(serialized.encode(\"utf-8\")).hexdigest()[:16]"
+    },
+    {
+     "path": "deeptutor/services/llm/provider_factory.py",
+     "lines": [
+      55,
+      55
+     ],
+     "contains": "_secret_fingerprint(config.api_key),"
+    }
+   ],
+   "sources_reviewed": [
+    "deeptutor/services/llm/provider_factory.py:55"
+   ]
+  },
+  {
+   "key": "py/weak-cryptographic-algorithm@deeptutor/partners/channels/weixin.py",
+   "disposition": "not_applicable",
+   "rationale": "AES-128-ECB is mandated by the WeChat CDN media protocol and is used only by the optional WeChat channel; DeepTutor cannot choose another mode there",
+   "evidence": [
+    {
+     "path": "deeptutor/partners/channels/weixin.py",
+     "lines": [
+      1371,
+      1371
+     ],
+     "contains": "# AES-128-ECB is mandated by the WeChat CDN media protocol"
+    }
+   ],
+   "sources_reviewed": []
+  },
+  {
+   "key": "GHSA-ghv9-86vm-4v8m:npm/cross-spawn@7.0.6",
+   "disposition": "not_applicable",
+   "rationale": "cross-spawn is reached only through the desktop app's dev-time packager (@electron/packager), whose arguments come from the packaging script, not from users of the installed app",
+   "evidence": [
+    {
+     "path": "apps/desktop/package.json",
+     "lines": [
+      20,
+      20
+     ],
+     "contains": "\"@electron/packager\""
+    }
+   ]
+  },
+  {
+   "key": "PYSEC-2026-4298:PyPI/python-jose@3.5.0",
+   "disposition": "not_applicable",
+   "rationale": "Alias of GHSA-3qf3-8w2g-rqmx; same evidence.",
+   "evidence": [
+    {
+     "path": "deeptutor/services/auth.py",
+     "lines": [
+      318,
+      318
+     ],
+     "contains": "algorithms=[_ALGORITHM]"
+    }
+   ]
+  },
+  {
+   "key": "GHSA-3qf3-8w2g-rqmx:PyPI/python-jose@3.5.0",
+   "disposition": "not_applicable",
+   "rationale": "The bypass needs the verifier to hold an asymmetric (DER) public key. DeepTutor verifies only with a server-side HMAC secret and a fixed HS256 allow-list; JWE tickets use 'dir'.",
+   "evidence": [
+    {
+     "path": "deeptutor/services/auth.py",
+     "lines": [
+      55,
+      55
+     ],
+     "contains": "_ALGORITHM = \"HS256\""
+    },
+    {
+     "path": "deeptutor/services/auth.py",
+     "lines": [
+      318,
+      318
+     ],
+     "contains": "algorithms=[_ALGORITHM]"
+    },
+    {
+     "path": "deeptutor/multi_user/session_handoff.py",
+     "lines": [
+      164,
+      164
+     ],
+     "contains": "algorithm=\"dir\""
+    }
+   ]
+  },
+  {
+   "key": "PYSEC-2026-1325:PyPI/ecdsa@0.9.0",
+   "disposition": "not_applicable",
+   "rationale": "Minerva is a timing attack on ECDSA P-256 signing. DeepTutor signs and verifies its tokens only with HMAC (HS256) and encrypts handoff tickets with 'dir'; ecdsa is never used for signing.",
+   "evidence": [
+    {
+     "path": "deeptutor/services/auth.py",
+     "lines": [
+      55,
+      55
+     ],
+     "contains": "_ALGORITHM = \"HS256\""
+    },
+    {
+     "path": "deeptutor/services/auth.py",
+     "lines": [
+      318,
+      318
+     ],
+     "contains": "algorithms=[_ALGORITHM]"
+    }
+   ]
+  },
+  {
+   "key": "GHSA-wj6h-64fc-37mp:PyPI/ecdsa@0.9.0",
+   "disposition": "not_applicable",
+   "rationale": "Same Minerva timing attack (alias); DeepTutor uses only HS256 and 'dir'.",
+   "evidence": [
+    {
+     "path": "deeptutor/services/auth.py",
+     "lines": [
+      55,
+      55
+     ],
+     "contains": "_ALGORITHM = \"HS256\""
+    }
+   ]
+  },
+  {
+   "key": "GHSA-6j4f-fj2g-mc7p:npm/brace-expansion@1.1.14",
+   "disposition": "not_applicable",
+   "rationale": "brace-expansion is a denial-of-service risk only when expanding attacker-supplied patterns. Its runtime path is exceljs > archiver/unzipper > glob/minimatch (Node filesystem globbing over library-chosen patterns); exceljs runs only in a browser previewer, and the remaining paths are dev tooling (eslint, openapi-typescript).",
+   "evidence": [
+    {
+     "path": "web/components/chat/preview/previewers/XlsxPreview.tsx",
+     "lines": [
+      1,
+      1
+     ],
+     "contains": "\"use client\";"
+    },
+    {
+     "path": "web/components/chat/preview/previewers/XlsxPreview.tsx",
+     "lines": [
+      44,
+      44
+     ],
+     "contains": "const mod = await import(\"exceljs\");"
+    },
+    {
+     "path": "web/package.json",
+     "lines": [
+      46,
+      46
+     ],
+     "contains": "\"exceljs\": \"^4.4.0\","
+    }
+   ]
+  },
+  {
+   "key": "GHSA-mh99-v99m-4gvg:npm/brace-expansion@1.1.14",
+   "disposition": "not_applicable",
+   "rationale": "brace-expansion is a denial-of-service risk only when expanding attacker-supplied patterns. Its runtime path is exceljs > archiver/unzipper > glob/minimatch (Node filesystem globbing over library-chosen patterns); exceljs runs only in a browser previewer, and the remaining paths are dev tooling (eslint, openapi-typescript).",
+   "evidence": [
+    {
+     "path": "web/components/chat/preview/previewers/XlsxPreview.tsx",
+     "lines": [
+      1,
+      1
+     ],
+     "contains": "\"use client\";"
+    },
+    {
+     "path": "web/components/chat/preview/previewers/XlsxPreview.tsx",
+     "lines": [
+      44,
+      44
+     ],
+     "contains": "const mod = await import(\"exceljs\");"
+    },
+    {
+     "path": "web/package.json",
+     "lines": [
+      46,
+      46
+     ],
+     "contains": "\"exceljs\": \"^4.4.0\","
+    }
+   ]
+  },
+  {
+   "key": "GHSA-qhr7-859c-m2p7:npm/brace-expansion@1.1.14",
+   "disposition": "not_applicable",
+   "rationale": "brace-expansion is a denial-of-service risk only when expanding attacker-supplied patterns. Its runtime path is exceljs > archiver/unzipper > glob/minimatch (Node filesystem globbing over library-chosen patterns); exceljs runs only in a browser previewer, and the remaining paths are dev tooling (eslint, openapi-typescript).",
+   "evidence": [
+    {
+     "path": "web/components/chat/preview/previewers/XlsxPreview.tsx",
+     "lines": [
+      1,
+      1
+     ],
+     "contains": "\"use client\";"
+    },
+    {
+     "path": "web/components/chat/preview/previewers/XlsxPreview.tsx",
+     "lines": [
+      44,
+      44
+     ],
+     "contains": "const mod = await import(\"exceljs\");"
+    },
+    {
+     "path": "web/package.json",
+     "lines": [
+      46,
+      46
+     ],
+     "contains": "\"exceljs\": \"^4.4.0\","
+    }
+   ]
+  },
+  {
+   "key": "GHSA-rgw5-rvv9-x895:npm/brace-expansion@1.1.14",
+   "disposition": "not_applicable",
+   "rationale": "brace-expansion is a denial-of-service risk only when expanding attacker-supplied patterns. Its runtime path is exceljs > archiver/unzipper > glob/minimatch (Node filesystem globbing over library-chosen patterns); exceljs runs only in a browser previewer, and the remaining paths are dev tooling (eslint, openapi-typescript).",
+   "evidence": [
+    {
+     "path": "web/components/chat/preview/previewers/XlsxPreview.tsx",
+     "lines": [
+      1,
+      1
+     ],
+     "contains": "\"use client\";"
+    },
+    {
+     "path": "web/components/chat/preview/previewers/XlsxPreview.tsx",
+     "lines": [
+      44,
+      44
+     ],
+     "contains": "const mod = await import(\"exceljs\");"
+    },
+    {
+     "path": "web/package.json",
+     "lines": [
+      46,
+      46
+     ],
+     "contains": "\"exceljs\": \"^4.4.0\","
+    }
+   ]
+  },
+  {
+   "key": "GHSA-6j4f-fj2g-mc7p:npm/brace-expansion@2.1.1",
+   "disposition": "not_applicable",
+   "rationale": "brace-expansion is a denial-of-service risk only when expanding attacker-supplied patterns. Its runtime path is exceljs > archiver/unzipper > glob/minimatch (Node filesystem globbing over library-chosen patterns); exceljs runs only in a browser previewer, and the remaining paths are dev tooling (eslint, openapi-typescript).",
+   "evidence": [
+    {
+     "path": "web/components/chat/preview/previewers/XlsxPreview.tsx",
+     "lines": [
+      1,
+      1
+     ],
+     "contains": "\"use client\";"
+    },
+    {
+     "path": "web/components/chat/preview/previewers/XlsxPreview.tsx",
+     "lines": [
+      44,
+      44
+     ],
+     "contains": "const mod = await import(\"exceljs\");"
+    },
+    {
+     "path": "web/package.json",
+     "lines": [
+      46,
+      46
+     ],
+     "contains": "\"exceljs\": \"^4.4.0\","
+    }
+   ]
+  },
+  {
+   "key": "GHSA-mh99-v99m-4gvg:npm/brace-expansion@2.1.1",
+   "disposition": "not_applicable",
+   "rationale": "brace-expansion is a denial-of-service risk only when expanding attacker-supplied patterns. Its runtime path is exceljs > archiver/unzipper > glob/minimatch (Node filesystem globbing over library-chosen patterns); exceljs runs only in a browser previewer, and the remaining paths are dev tooling (eslint, openapi-typescript).",
+   "evidence": [
+    {
+     "path": "web/components/chat/preview/previewers/XlsxPreview.tsx",
+     "lines": [
+      1,
+      1
+     ],
+     "contains": "\"use client\";"
+    },
+    {
+     "path": "web/components/chat/preview/previewers/XlsxPreview.tsx",
+     "lines": [
+      44,
+      44
+     ],
+     "contains": "const mod = await import(\"exceljs\");"
+    },
+    {
+     "path": "web/package.json",
+     "lines": [
+      46,
+      46
+     ],
+     "contains": "\"exceljs\": \"^4.4.0\","
+    }
+   ]
+  },
+  {
+   "key": "GHSA-qhr7-859c-m2p7:npm/brace-expansion@2.1.1",
+   "disposition": "not_applicable",
+   "rationale": "brace-expansion is a denial-of-service risk only when expanding attacker-supplied patterns. Its runtime path is exceljs > archiver/unzipper > glob/minimatch (Node filesystem globbing over library-chosen patterns); exceljs runs only in a browser previewer, and the remaining paths are dev tooling (eslint, openapi-typescript).",
+   "evidence": [
+    {
+     "path": "web/components/chat/preview/previewers/XlsxPreview.tsx",
+     "lines": [
+      1,
+      1
+     ],
+     "contains": "\"use client\";"
+    },
+    {
+     "path": "web/components/chat/preview/previewers/XlsxPreview.tsx",
+     "lines": [
+      44,
+      44
+     ],
+     "contains": "const mod = await import(\"exceljs\");"
+    },
+    {
+     "path": "web/package.json",
+     "lines": [
+      46,
+      46
+     ],
+     "contains": "\"exceljs\": \"^4.4.0\","
+    }
+   ]
+  },
+  {
+   "key": "GHSA-rgw5-rvv9-x895:npm/brace-expansion@2.1.1",
+   "disposition": "not_applicable",
+   "rationale": "brace-expansion is a denial-of-service risk only when expanding attacker-supplied patterns. Its runtime path is exceljs > archiver/unzipper > glob/minimatch (Node filesystem globbing over library-chosen patterns); exceljs runs only in a browser previewer, and the remaining paths are dev tooling (eslint, openapi-typescript).",
+   "evidence": [
+    {
+     "path": "web/components/chat/preview/previewers/XlsxPreview.tsx",
+     "lines": [
+      1,
+      1
+     ],
+     "contains": "\"use client\";"
+    },
+    {
+     "path": "web/components/chat/preview/previewers/XlsxPreview.tsx",
+     "lines": [
+      44,
+      44
+     ],
+     "contains": "const mod = await import(\"exceljs\");"
+    },
+    {
+     "path": "web/package.json",
+     "lines": [
+      46,
+      46
+     ],
+     "contains": "\"exceljs\": \"^4.4.0\","
+    }
+   ]
+  },
+  {
+   "key": "GHSA-px8p-9vwx-vf98:npm/fflate@0.8.2",
+   "disposition": "not_applicable",
+   "rationale": "fflate arrives only through jspdf, and a repository-wide search finds jspdf imported only by end-to-end test audits, not by application code.",
+   "evidence": [
+    {
+     "path": "web/tests/e2e/reading-pdf-zoom.audit.ts",
+     "lines": [
+      4,
+      4
+     ],
+     "contains": "import { jsPDF } from \"jspdf\";"
+    },
+    {
+     "path": "web/tests/e2e/pdf-reading-resize.audit.ts",
+     "lines": [
+      4,
+      4
+     ],
+     "contains": "import { jsPDF } from \"jspdf\";"
+    }
+   ]
+  },
+  {
+   "key": "GHSA-2756-j7rr-9464:npm/unzipper@0.10.14",
+   "disposition": "not_applicable",
+   "rationale": "Zip Slip needs unzipper's filesystem extraction in Node. unzipper arrives only through exceljs, and the web app loads exceljs solely by dynamic import inside a client-side previewer that runs in the browser, where no filesystem extraction exists.",
+   "evidence": [
+    {
+     "path": "web/components/chat/preview/previewers/XlsxPreview.tsx",
+     "lines": [
+      1,
+      1
+     ],
+     "contains": "\"use client\";"
+    },
+    {
+     "path": "web/components/chat/preview/previewers/XlsxPreview.tsx",
+     "lines": [
+      44,
+      44
+     ],
+     "contains": "const mod = await import(\"exceljs\");"
+    }
+   ]
+  }
+ ],
+ "additional_findings": [
+  {
+   "id": "default-network-exposure",
+   "title": "Unauthenticated API listens on all network interfaces by default",
+   "severity": "high",
+   "disposition": "confirmed_risk",
+   "rationale": "Authentication is off by default and both the CLI server and Docker compose publish the backend on all interfaces. With auth off every caller is treated as the local admin, so anyone who can reach the port can use admin features by design, including linking any existing local folder into a knowledge base (no allow-list by default), changing provider endpoints and deleting data.",
+   "evidence": [
+    {
+     "path": "deeptutor/services/config/runtime_settings.py",
+     "lines": [
+      86,
+      86
+     ],
+     "contains": "\"enabled\": False,"
+    },
+    {
+     "path": "deeptutor/services/auth.py",
+     "lines": [
+      423,
+      423
+     ],
+     "contains": "return TokenPayload(username=username or \"local\", role=\"admin\", user_id=\"local-admin\")"
+    },
+    {
+     "path": "deeptutor_cli/main.py",
+     "lines": [
+      165,
+      165
+     ],
+     "contains": "host: str = typer.Option(\"0.0.0.0\", help=\"Bind address.\")"
+    },
+    {
+     "path": "deeptutor/api/run_server.py",
+     "lines": [
+      82,
+      82
+     ],
+     "contains": "host=\"0.0.0.0\","
+    },
+    {
+     "path": "docker-compose.ghcr.yml",
+     "lines": [
+      65,
+      65
+     ],
+     "contains": "\"${DEEPTUTOR_DOCKER_BACKEND_PORT:-8001}:${DEEPTUTOR_DOCKER_BACKEND_PORT:-8001}\""
+    },
+    {
+     "path": "deeptutor/services/rag/linked_kb.py",
+     "lines": [
+      98,
+      98
+     ],
+     "contains": "existing directory is permitted"
+    }
+   ],
+   "mitigation": {
+    "text": "Before first run, either enable authentication in the auth settings or start the server bound to 127.0.0.1 (deeptutor CLI --host 127.0.0.1; for Docker publish 127.0.0.1:8001:8001). Do not expose the port to untrusted networks.",
+    "evidence": [
+     {
+      "path": "deeptutor_cli/main.py",
+      "lines": [
+       165,
+       165
+      ],
+      "contains": "host: str = typer.Option(\"0.0.0.0\", help=\"Bind address.\")"
+     },
+     {
+      "path": "deeptutor/services/auth.py",
+      "lines": [
+       43,
+       43
+      ],
+      "contains": "AUTH_ENABLED: bool = bool(_AUTH_SETTINGS[\"enabled\"])"
+     }
+    ]
+   }
+  }
+ ],
+ "not_reviewed": [
+  "py/partial-ssrf@deeptutor/video_learning/invidious_account_client.py",
+  "js/incomplete-multi-character-sanitization@web/lib/markdown-display.ts",
+  "js/incomplete-sanitization@web/lib/latex.ts",
+  "js/incomplete-url-scheme-check@web/components/visualize/VisualizationViewer.tsx",
+  "js/xss-through-dom@web/components/settings/ServicePreviewPanel.tsx",
+  "js/xss-through-dom@web/features/notes/components/AddToNote.tsx",
+  "js/redos@web/lib/latex-normalize.ts",
+  "js/redos@web/lib/markdown-display.ts",
+  "js/regex/missing-regexp-anchor@web/lib/markdown-display.ts",
+  "py/polynomial-redos@deeptutor/services/voice/base.py",
+  "py/polynomial-redos@deeptutor/reading/ingestion.py",
+  "py/polynomial-redos@deeptutor/services/memory/consolidator/parse.py",
+  "py/polynomial-redos@deeptutor/services/skill/service.py",
+  "py/polynomial-redos@deeptutor/video_learning/service.py",
+  "py/polynomial-redos@deeptutor/services/persona/service.py",
+  "py/polynomial-redos@deeptutor/services/voice/speech_text.py",
+  "py/polynomial-redos@deeptutor/services/llm/utils.py",
+  "py/redos@deeptutor/services/session/_turn_runtime_shared.py",
+  "GHSA-hrxw-jjj6-2g2j:npm/dompurify@3.4.0",
+  "GHSA-68fv-2mgg-jv7q:npm/source-map-js@1.2.1",
+  "GHSA-w5hq-g745-h8pq:npm/uuid@11.1.0",
+  "GHSA-w5hq-g745-h8pq:npm/uuid@8.3.2"
+ ]
+}
