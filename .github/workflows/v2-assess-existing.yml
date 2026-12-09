@@ -1,0 +1,79 @@
+name: V2 re-assess an existing V1 scan
+# Re-evaluates a saved V1 scan without re-running CodeQL/OSV/SkillSpector.
+# The V1 repository is only read (public raw files); nothing is written there.
+# Start from Actions > "V2 re-assess an existing V1 scan" > Run workflow,
+# or add requests/assess/<any-id>.json with {"scan_id": "scan-..."}.
+on:
+  push:
+    branches: [main]
+    paths: ['requests/assess/*.json']
+  workflow_dispatch:
+    inputs:
+      scan_id:
+        description: Existing V1 scan ID (scans/results/<scan_id>)
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  assess:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      V1_REPO: lancea-aicareercoaching/team-skill-review
+      SCAN_ID: ${{ inputs.scan_id }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with: {fetch-depth: 2}
+      - name: Load request
+        if: github.event_name == 'push'
+        run: |
+          f=$(git diff-tree --no-commit-id --name-only --diff-filter=A -r "$GITHUB_SHA" | grep -E '^requests/assess/[a-z0-9-]+\.json$' | head -1)
+          test -n "$f" || { echo "no new request file"; exit 1; }
+          echo "SCAN_ID=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["scan_id"])' "$f")" >> "$GITHUB_ENV"
+      - name: Copy V1 evidence read-only and verify identity
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re, subprocess, urllib.request
+          scan = os.environ["SCAN_ID"]
+          if not re.fullmatch(r"[a-z0-9][a-z0-9-]{7,63}", scan): raise SystemExit("bad scan id")
+          repo = os.environ["V1_REPO"]
+          head = json.loads(subprocess.check_output(["gh","api",f"repos/{repo}/commits/main"]))["sha"]
+          listing = json.loads(subprocess.check_output(["gh","api",f"repos/{repo}/contents/scans/results/{scan}?ref={head}"]))
+          dest = pathlib.Path("results/v1-assessed")/scan/"v1-evidence"
+          dest.mkdir(parents=True, exist_ok=True)
+          manifest = {"v1_repository": repo, "v1_commit": head, "files": {}}
+          for item in listing:
+              if item["type"] != "file" or not re.fullmatch(r"[A-Za-z0-9._-]+", item["name"]): continue
+              data = urllib.request.urlopen(f"https://raw.githubusercontent.com/{repo}/{head}/scans/results/{scan}/{item['name']}", timeout=60).read()
+              blob = hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+              if blob != item["sha"]: raise SystemExit(f"blob mismatch {item['name']}")
+              (dest/item["name"]).write_bytes(data)
+              manifest["files"][item["name"]] = {"git_blob": blob, "sha256": hashlib.sha256(data).hexdigest()}
+          (dest.parent/"v1-source.json").write_text(json.dumps(manifest, indent=2)+"\n")
+          r = json.loads((dest/"result.json").read_text())
+          with open(os.environ["GITHUB_ENV"],"a") as f:
+              f.write(f"CAND_REPO={r['repository_url'].removeprefix('https://github.com/')}\nCAND_SHA={r['source_commit']}\n")
+          PY
+      - name: Check out pinned candidate as data (never executed)
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          repository: ${{ env.CAND_REPO }}
+          ref: ${{ env.CAND_SHA }}
+          path: .candidate
+          submodules: false
+          lfs: false
+          persist-credentials: false
+      - name: Run V2 decision engine
+        run: |
+          pip install --quiet packaging==26.0
+          python3 -m scanner_v2 "results/v1-assessed/$SCAN_ID/v1-evidence" --out "results/v1-assessed/$SCAN_ID" --source-dir .candidate
+          cat "results/v1-assessed/$SCAN_ID/decision-v2.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Save to this private repository
+        run: |
+          git config user.name "skill-scanner-v2-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "results/v1-assessed/$SCAN_ID"
+          git commit -m "V2 re-assessment of $SCAN_ID"
+          for i in 1 2 3; do git pull --rebase --quiet origin main && git push origin HEAD:main && exit 0; sleep 5; done; exit 1

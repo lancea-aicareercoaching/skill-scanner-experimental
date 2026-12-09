@@ -1,0 +1,121 @@
+import json, pathlib, sys, tempfile, unittest
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "pipeline"))
+from scanner_v2 import decide, investigate, severity, versions, engine
+from scanner_v2.sources import Sources
+
+class Severity(unittest.TestCase):
+    def test_cvss31_known_scores(self):
+        self.assertEqual(severity.cvss3_base("CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"), 9.8)
+        self.assertEqual(severity.cvss3_base("CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"), 9.1)
+        self.assertEqual(severity.cvss3_base("CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"), 6.1)
+        self.assertEqual(severity.cvss3_base("CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:N"), 0.0)
+    def test_ghsa_moderate_label(self):  # V1 mapped MODERATE to unknown
+        self.assertEqual(severity.osv_severity({"database_specific": {"severity": "MODERATE"}})[0], "medium")
+    def test_codeql_metadata_fallback(self):  # V1 lost all CodeQL severities
+        self.assertEqual(severity.codeql_severity({"rule": "py/path-injection"})[:3], ("high", 7.5, "high"))
+        self.assertEqual(severity.codeql_severity({"rule": "no/such-rule"})[0], "unknown")
+
+class Ranges(unittest.TestCase):
+    A = [{"package": {"ecosystem": "PyPI", "name": "x"}, "ranges": [{"type": "ECOSYSTEM", "events": [{"introduced": "0"}, {"fixed": "3.10.2"}]}]}]
+    def test_affected(self):
+        self.assertTrue(versions.affected("PyPI", "3.9.5", self.A))
+        self.assertFalse(versions.affected("PyPI", "3.10.2", self.A))
+        self.assertFalse(versions.affected("PyPI", "3.14.5", self.A))
+    def test_last_affected(self):
+        a = [{"ranges": [{"type": "ECOSYSTEM", "events": [{"introduced": "0"}, {"last_affected": "3.5.0"}]}]}]
+        self.assertTrue(versions.affected("PyPI", "3.5.0", a))
+    def test_truncated_ranges_unknown(self):
+        self.assertIsNone(versions.affected("PyPI", "9.9", [{"ranges": [], "versions": [], "versions_truncated": True}]))
+    def test_allowed(self):
+        self.assertEqual(versions.pypi_allowed(">=3.9.4,<4", ["3.9.4", "3.14.5", "4.0.0", "3.15.0rc1"]), "3.14.5")
+    def test_npm_semver(self):
+        a = [{"ranges": [{"type": "SEMVER", "events": [{"introduced": "0"}, {"fixed": "3.4.13"}]}]}]
+        self.assertTrue(versions.affected("npm", "3.4.0", a)); self.assertFalse(versions.affected("npm", "3.4.13", a))
+
+def g(disp, analyzer="codeql", sev="high"):
+    return {"analyzer": analyzer, "key": disp + analyzer, "severity": sev, "disposition": disp, "rationale": ""}
+
+class Decision(unittest.TestCase):
+    def rec(self, groups, cov=()):
+        return decide.recommend(groups, list(cov))["recommendation"]
+    def test_precedence(self):
+        self.assertEqual(self.rec([g("material_risk"), g("unresolved")]), "Do not install")
+        self.assertEqual(self.rec([g("probable_material"), g("nonblocking_concern")]), "Proceed with caution")
+        self.assertEqual(self.rec([g("nonblocking_concern")]), "Okay to install with caution")
+        self.assertEqual(self.rec([g("not_applicable"), g("duplicate"), g("false_positive")]), "Okay to install")
+    def test_material_gap_never_okay(self):
+        self.assertEqual(self.rec([], [{"check": "codeql", "material": True, "status": "gap"}]), "Proceed with caution")
+    def test_nonmaterial_gap_is_caution(self):
+        self.assertEqual(self.rec([], [{"check": "osv_transitive", "material": False, "status": "limitation"}]), "Okay to install with caution")
+    def _pub(self, rec_key, state="needs_review", flags=None, policy="bounded-advisory-v2"):
+        dv = {"status": "screened_no_pattern_matches", "flags": flags or [], "archive_sha256": "a" * 64}
+        dd = {"scan_id": "scan-x", "source_commit": "c" * 40, "archive_sha256": "a" * 64, "policy": policy, "status": "advisory_eligible"}
+        if flags:
+            dv["status"] = "review_required"
+        result = {"request_id": "scan-x", "source_commit": "c" * 40, "state": state, "distribution_verification": dict(dv, distribution_decision=dd)}
+        return decide.publication({"recommendation_key": rec_key, "recommendation": rec_key}, result, {})["status"]
+    def test_publication_gate(self):
+        self.assertEqual(self._pub("okay", state="review_required"), "advisory_eligible")  # V1 rejected clean scans
+        self.assertEqual(self._pub("okay_with_caution"), "advisory_eligible_with_warnings")
+        self.assertEqual(self._pub("proceed_with_caution"), "held_investigation_required")
+        self.assertEqual(self._pub("do_not_install"), "blocked_security")
+        self.assertEqual(self._pub("okay", flags=[{"path": "x", "reason": "potential credential material"}]), "blocked_integrity")
+        self.assertEqual(self._pub("okay", policy="bounded-advisory-v1"), "held_licence_review")
+
+class Osv(unittest.TestCase):
+    class Ctx:
+        def __init__(self, kev=None):
+            self.declared, self.optional, self.locks, self.usage, self.usage_cache = {}, {}, {}, None, {}
+            class S:
+                def kev(s): return kev
+                def osv_vuln(s, e, i): return None
+            self.src = S()
+    def rec(self, **kw):
+        r = {"id": "GHSA-1", "aliases": ["CVE-1"], "package": {"name": "lib", "version": "1.0.0", "ecosystem": "npm"},
+             "inventory": {"path": "/x/candidate/package-lock.json"}, "database_specific": {"severity": "HIGH"},
+             "affected": [{"package": {"ecosystem": "npm", "name": "lib"}, "ranges": [{"type": "SEMVER", "events": [{"introduced": "0"}, {"fixed": "1.0.1"}]}]}]}
+        r.update(kw); return r
+    def test_locked_high_is_probable_not_confirmed(self):
+        self.assertEqual(investigate.osv_groups([self.rec()], self.Ctx())[0]["disposition"], "probable_material")
+    def test_kev_is_material(self):
+        self.assertEqual(investigate.osv_groups([self.rec()], self.Ctx(kev={"CVE-1"}))[0]["disposition"], "material_risk")
+    def test_malicious_package_is_material(self):
+        self.assertEqual(investigate.osv_groups([self.rec(id="MAL-2026-1")], self.Ctx())[0]["disposition"], "material_risk")
+    def test_withdrawn_and_duplicate(self):
+        out = investigate.osv_groups([self.rec(withdrawn="2026-01-01"), self.rec(id="GHSA-2"), self.rec(id="GHSA-2")], self.Ctx())
+        self.assertEqual([o["disposition"] for o in out], ["false_positive", "probable_material", "duplicate"])
+
+class Codeql(unittest.TestCase):
+    def test_context(self):
+        recs = [{"rule": "py/path-injection", "has_code_flow": True, "locations": [{"physicalLocation": {"artifactLocation": {"uri": p}}}]}
+                for p in ("candidate/tests/test_a.py", "candidate/app/server.py", "candidate/scripts/x.py")]
+        self.assertEqual([x["disposition"] for x in investigate.codeql_groups(recs)], ["not_applicable", "probable_material", "nonblocking_concern"])
+
+class Sarif(unittest.TestCase):
+    def test_rules_in_extensions(self):
+        import v2_scan
+        with tempfile.TemporaryDirectory() as t:
+            d = pathlib.Path(t); (d / "sarif").mkdir()
+            run = {"tool": {"driver": {"name": "CodeQL", "rules": []},
+                            "extensions": [{"name": "codeql/python-queries", "rules": [
+                                {"id": "py/x", "properties": {"security-severity": "7.5", "precision": "high"}}]}]},
+                   "results": [{"ruleId": "py/x", "rule": {"id": "py/x", "index": 0, "toolComponent": {"index": 0}}, "message": {"text": "m"}}]}
+            (d / "sarif" / "python.sarif").write_text(json.dumps({"runs": [run]}))
+            r = v2_scan.sarif_records(d)[0]
+            self.assertEqual((r["security_severity"], r["precision"]), ("7.5", "high"))
+
+class SkillScan(unittest.TestCase):
+    def test_clean_skill_okay_and_incomplete_caution(self):
+        with tempfile.TemporaryDirectory() as t:
+            d = pathlib.Path(t)
+            res = {"request_id": "scan-skill-0001", "target_kind": "ai_skill", "state": "no_findings", "skill_path": "s",
+                   "inspection": {"is_complete": True}}
+            (d / "result.json").write_text(json.dumps(res)); (d / "report.json").write_text(json.dumps({"issues": [], "skill": {}}))
+            self.assertEqual(engine.assess(t, Sources(offline=True))["decision"]["recommendation"], "Okay to install")
+            res["inspection"] = {"is_complete": False}
+            (d / "result.json").write_text(json.dumps(res))
+            self.assertEqual(engine.assess(t, Sources(offline=True))["decision"]["recommendation"], "Proceed with caution")
+
+if __name__ == "__main__":
+    unittest.main()

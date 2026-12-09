@@ -1,0 +1,219 @@
+[
+ {
+  "name": "Teach Me (AI skill)",
+  "scan_id": "scan-20261130-teachme-4b8c92f6d1",
+  "v1": {
+   "recommendation": "Okay to install (eligible_for_approval; listed for controlled team testing)",
+   "publication": "n/a (AI skill)"
+  },
+  "v2": {
+   "recommendation": "Okay to install",
+   "publication": null
+  },
+  "expected": {
+   "recommendation": "Okay to install",
+   "publication": null
+  },
+  "passed": true,
+  "checks": {
+   "evidence_unchanged": true,
+   "recommendation": true,
+   "publication": true
+  },
+  "dispositions": {},
+  "severity_unknown_v1": 0,
+  "severity_unknown_v2": 0,
+  "findings_v1_records": 0,
+  "ledger_groups": 0,
+  "material_coverage_gaps": [],
+  "investigation_required": 0,
+  "review_ledger": null
+ },
+ {
+  "name": "DeepTutor (latest V1 scan, published as advisory source)",
+  "scan_id": "scan-20261201-deeptutor-7a3f92c6b8",
+  "v1": {
+   "recommendation": "Proceed with caution",
+   "publication": "published (advisory release, bounded-advisory-v1 decision)"
+  },
+  "v2": {
+   "recommendation": "Proceed with caution",
+   "publication": "held_investigation_required"
+  },
+  "expected": {
+   "recommendation": "Proceed with caution",
+   "publication": "held_investigation_required"
+  },
+  "passed": true,
+  "checks": {
+   "evidence_unchanged": true,
+   "recommendation": true,
+   "publication": true
+  },
+  "dispositions": {
+   "unresolved": 17,
+   "not_applicable": 327,
+   "probable_material": 82,
+   "nonblocking_concern": 129,
+   "duplicate": 116
+  },
+  "severity_unknown_v1": 825,
+  "severity_unknown_v2": 1,
+  "findings_v1_records": 1018,
+  "ledger_groups": 671,
+  "material_coverage_gaps": [],
+  "investigation_required": 99,
+  "review_ledger": null
+ },
+ {
+  "name": "DeepTutor + verified review ledger (python-jose)",
+  "scan_id": "scan-20261201-deeptutor-7a3f92c6b8",
+  "v1": {
+   "recommendation": "Proceed with caution",
+   "publication": "published"
+  },
+  "v2": {
+   "recommendation": "Proceed with caution",
+   "publication": "held_investigation_required"
+  },
+  "expected": {
+   "recommendation": "Proceed with caution",
+   "publication": "held_investigation_required",
+   "ledger_applied": 2,
+   "ledger_rejected": 1
+  },
+  "passed": true,
+  "checks": {
+   "evidence_unchanged": true,
+   "recommendation": true,
+   "publication": true,
+   "ledger": true
+  },
+  "dispositions": {
+   "unresolved": 17,
+   "not_applicable": 329,
+   "probable_material": 80,
+   "nonblocking_concern": 129,
+   "duplicate": 116
+  },
+  "severity_unknown_v1": 825,
+  "severity_unknown_v2": 1,
+  "findings_v1_records": 1018,
+  "ledger_groups": 671,
+  "material_coverage_gaps": [],
+  "investigation_required": 97,
+  "review_ledger": {
+   "applied": [
+    "GHSA-3qf3-8w2g-rqmx:PyPI/python-jose@3.5.0",
+    "PYSEC-2026-4298:PyPI/python-jose@3.5.0"
+   ],
+   "rejected": [
+    {
+     "key": "GHSA-3qf3-8w2g-rqmx:PyPI/python-jose@3.5.0-INVALID",
+     "reason": "unknown key; citation text not found at deeptutor/services/auth.py:1-1"
+    }
+   ],
+   "reviewer": "Claude (automated investigation, V2 experiment) - citations verified by the engine"
+  }
+ },
+ {
+  "name": "DeepTutor (earlier V1 scan without screening evidence)",
+  "scan_id": "scan-20261129-deeptutor-f19c4e82b6",
+  "v1": {
+   "recommendation": "Proceed with caution",
+   "publication": "not eligible (no distribution evidence)"
+  },
+  "v2": {
+   "recommendation": "Proceed with caution",
+   "publication": "blocked_integrity"
+  },
+  "expected": {
+   "recommendation": "Proceed with caution",
+   "publication": "blocked_integrity"
+  },
+  "passed": true,
+  "checks": {
+   "evidence_unchanged": true,
+   "recommendation": true,
+   "publication": true
+  },
+  "dispositions": {
+   "unresolved": 17,
+   "not_applicable": 327,
+   "probable_material": 82,
+   "nonblocking_concern": 129,
+   "duplicate": 116
+  },
+  "severity_unknown_v1": 825,
+  "severity_unknown_v2": 1,
+  "findings_v1_records": 1018,
+  "ledger_groups": 671,
+  "material_coverage_gaps": [],
+  "investigation_required": 99,
+  "review_ledger": null
+ },
+ {
+  "name": "Black 573c81e (published as advisory source)",
+  "scan_id": "scan-20261201-black-573c81eb-a6d9",
+  "v1": {
+   "recommendation": "Proceed with caution",
+   "publication": "published (advisory release, bounded-advisory-v2)"
+  },
+  "v2": {
+   "recommendation": "Okay to install with caution",
+   "publication": "advisory_eligible_with_warnings"
+  },
+  "expected": {
+   "recommendation": "Okay to install with caution",
+   "publication": "advisory_eligible_with_warnings"
+  },
+  "passed": true,
+  "checks": {
+   "evidence_unchanged": true,
+   "recommendation": true,
+   "publication": true
+  },
+  "dispositions": {
+   "nonblocking_concern": 1
+  },
+  "severity_unknown_v1": 4,
+  "severity_unknown_v2": 0,
+  "findings_v1_records": 4,
+  "ledger_groups": 1,
+  "material_coverage_gaps": [],
+  "investigation_required": 0,
+  "review_ledger": null
+ },
+ {
+  "name": "Black ffc2ab3",
+  "scan_id": "scan-20261206-black-ffc2ab3e-91d4",
+  "v1": {
+   "recommendation": "not recorded (advisory: Scan coverage incomplete)",
+   "publication": "eligible under bounded-advisory-v2"
+  },
+  "v2": {
+   "recommendation": "Okay to install with caution",
+   "publication": "advisory_eligible_with_warnings"
+  },
+  "expected": {
+   "recommendation": "Okay to install with caution",
+   "publication": "advisory_eligible_with_warnings"
+  },
+  "passed": true,
+  "checks": {
+   "evidence_unchanged": true,
+   "recommendation": true,
+   "publication": true
+  },
+  "dispositions": {
+   "nonblocking_concern": 1
+  },
+  "severity_unknown_v1": 4,
+  "severity_unknown_v2": 0,
+  "findings_v1_records": 4,
+  "ledger_groups": 1,
+  "material_coverage_gaps": [],
+  "investigation_required": 0,
+  "review_ledger": null
+ }
+]

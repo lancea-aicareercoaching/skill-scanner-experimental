@@ -1,0 +1,29 @@
+{
+  "note": "V1 outcomes are taken from the V1 repository README, advisory-index.json and saved results at team-skill-review@917eb9fdb1f445ca84b506be86dc1674a1ca4488. Expected V2 outcomes are the behaviour this experiment asserts; a mismatch fails the run.",
+  "cases": [
+    {"name": "Teach Me (AI skill)", "scan_id": "scan-20261130-teachme-4b8c92f6d1", "candidate": null,
+     "v1": {"recommendation": "Okay to install (eligible_for_approval; listed for controlled team testing)", "publication": "n/a (AI skill)"},
+     "expected": {"recommendation": "Okay to install", "publication": null}},
+    {"name": "DeepTutor (latest V1 scan, published as advisory source)", "scan_id": "scan-20261201-deeptutor-7a3f92c6b8",
+     "candidate": {"repo": "HKUDS/DeepTutor", "commit": "122cd9846e692fe8e5637815a626e906d4f7dc9c"},
+     "v1": {"recommendation": "Proceed with caution", "publication": "published (advisory release, bounded-advisory-v1 decision)"},
+     "expected": {"recommendation": "Proceed with caution", "publication": "held_investigation_required"}},
+    {"name": "DeepTutor + verified review ledger (python-jose)", "scan_id": "scan-20261201-deeptutor-7a3f92c6b8",
+     "candidate": {"repo": "HKUDS/DeepTutor", "commit": "122cd9846e692fe8e5637815a626e906d4f7dc9c"},
+     "ledger": "regression/ledgers/deeptutor-python-jose.json",
+     "v1": {"recommendation": "Proceed with caution", "publication": "published"},
+     "expected": {"recommendation": "Proceed with caution", "publication": "held_investigation_required", "ledger_applied": 2, "ledger_rejected": 1}},
+    {"name": "DeepTutor (earlier V1 scan without screening evidence)", "scan_id": "scan-20261129-deeptutor-f19c4e82b6",
+     "candidate": {"repo": "HKUDS/DeepTutor", "commit": "122cd9846e692fe8e5637815a626e906d4f7dc9c"},
+     "v1": {"recommendation": "Proceed with caution", "publication": "not eligible (no distribution evidence)"},
+     "expected": {"recommendation": "Proceed with caution", "publication": "blocked_integrity"}},
+    {"name": "Black 573c81e (published as advisory source)", "scan_id": "scan-20261201-black-573c81eb-a6d9",
+     "candidate": {"repo": "psf/black", "commit": "573c81eb4628d376165c6c4f6e2893801c150d0f"},
+     "v1": {"recommendation": "Proceed with caution", "publication": "published (advisory release, bounded-advisory-v2)"},
+     "expected": {"recommendation": "Okay to install with caution", "publication": "advisory_eligible_with_warnings"}},
+    {"name": "Black ffc2ab3", "scan_id": "scan-20261206-black-ffc2ab3e-91d4",
+     "candidate": {"repo": "psf/black", "commit": "ffc2ab3ea76c5d6e3eaabf0e3be2ff8da129b44e"},
+     "v1": {"recommendation": "not recorded (advisory: Scan coverage incomplete)", "publication": "eligible under bounded-advisory-v2"},
+     "expected": {"recommendation": "Okay to install with caution", "publication": "advisory_eligible_with_warnings"}}
+  ]
+}

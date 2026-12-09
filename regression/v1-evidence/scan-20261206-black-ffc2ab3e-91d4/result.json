@@ -1,0 +1,81 @@
+{
+  "schema_version": 2,
+  "target_kind": "software_program",
+  "request_id": "scan-20261206-black-ffc2ab3e-91d4",
+  "repository_url": "https://github.com/psf/black",
+  "source_commit": "ffc2ab3ea76c5d6e3eaabf0e3be2ff8da129b44e",
+  "scan_mode": "static_code_and_dependency",
+  "state": "incomplete",
+  "codeql": {
+    "status": "success",
+    "sarif_findings": 4
+  },
+  "osv": {
+    "status": "incomplete",
+    "vulnerabilities": null
+  },
+  "antivirus_included": false,
+  "review_required": true,
+  "publication_approved": false,
+  "embedded_skills": {
+    "status": "none_found",
+    "discovered_count": 0,
+    "selected_count": 0,
+    "findings": 0
+  },
+  "pipeline_version": "program-v4",
+  "report_path": "scans/results/scan-20261206-black-ffc2ab3e-91d4/report.json",
+  "run_url": "https://github.com/lancea-aicareercoaching/team-skill-review/actions/runs/47542288822",
+  "advisory": "Scan coverage incomplete",
+  "advisory_reason": "One or more configured checks had missing, failed, or limited evidence.",
+  "deployment_eligibility": "blocked",
+  "triage": {
+    "codeql_unique_rule_locations": 4,
+    "osv_distinct_vulnerability_ids": 0,
+    "embedded_skill_findings": 0
+  },
+  "contextual_evidence_version": 2,
+  "distribution_verification": {
+    "scan_id": "scan-20261206-black-ffc2ab3e-91d4",
+    "source_commit": "ffc2ab3ea76c5d6e3eaabf0e3be2ff8da129b44e",
+    "repository": "psf/black",
+    "status": "screened_no_pattern_matches",
+    "limitations": [
+      "Pattern-based screening is not proof of absence of secrets, private data or malware.",
+      "Redistribution rights and uncertain content require evidence-based review; no candidate code executed."
+    ],
+    "flags": [],
+    "archive_sha256": "34471a159777053ac1f5c11adf9f257ba86fc4cfee285e823b88d2dcf8ca018b",
+    "license_files": [
+      "LICENSE"
+    ],
+    "license_blob_ids": {
+      "LICENSE": "7a9b891f713e1d0a522f042a28f28ba0c5f390d4"
+    },
+    "files_examined": 595,
+    "distribution_decision": {
+      "status": "advisory_eligible",
+      "policy": "bounded-advisory-v2",
+      "scan_id": "scan-20261206-black-ffc2ab3e-91d4",
+      "repository": "psf/black",
+      "source_commit": "ffc2ab3ea76c5d6e3eaabf0e3be2ff8da129b44e",
+      "archive_sha256": "34471a159777053ac1f5c11adf9f257ba86fc4cfee285e823b88d2dcf8ca018b",
+      "license_files": {
+        "LICENSE": "7a9b891f713e1d0a522f042a28f28ba0c5f390d4"
+      },
+      "identified_licenses": {
+        "LICENSE": "MIT"
+      },
+      "scope": "Unapproved unchanged public source only; retain all original licenses and notices; no installation clearance",
+      "limitations": [
+        "Pattern-based screening is not proof of absence of secrets, private data or malware.",
+        "Redistribution rights and uncertain content require evidence-based review; no candidate code executed."
+      ],
+      "reference_commit": "cc4fe1ac462bd3ad3c81a07234baf7d9541ee871",
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "license_blob": "7a9b891f713e1d0a522f042a28f28ba0c5f390d4",
+      "reason": "Recognized unmodified permissive license text; preserve complete archive and original notices"
+    }
+  }
+}

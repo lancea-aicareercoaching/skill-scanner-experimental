@@ -1,0 +1,5755 @@
+{
+ "queries": {
+  "javascript/ssrf": {
+   "name": "Uncontrolled data used in network request",
+   "precision": "medium",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/experimental/Security/CWE-918/SSRF.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "javascript/ssrf-ipv6-transition-incomplete-guard": {
+   "name": "SSRF host guard does not reject IPv6-transition forms",
+   "precision": null,
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/experimental/Security/CWE-918/SsrfIpv6TransitionIncompleteGuard.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/alert-call": {
+   "name": "Invocation of alert",
+   "precision": "medium",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/DOM/Alert.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/angular/dead-event-listener": {
+   "name": "Dead AngularJS event listener",
+   "precision": "low",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/AngularJS/DeadAngularJSEventListener.ql",
+   "tags": [
+    "correctness"
+   ]
+  },
+  "js/angular/dependency-injection-mismatch": {
+   "name": "Dependency mismatch",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/AngularJS/DependencyMismatch.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/angular/disabling-sce": {
+   "name": "Disabling SCE",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": 7.8,
+   "source": "javascript/ql/src/AngularJS/DisablingSce.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/angular/double-compilation": {
+   "name": "Double compilation",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": 8.8,
+   "source": "javascript/ql/src/AngularJS/DoubleCompilation.ql",
+   "tags": [
+    "reliability"
+   ]
+  },
+  "js/angular/duplicate-dependency": {
+   "name": "Duplicate dependency",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/AngularJS/DuplicateDependency.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/angular/expression-in-url-attribute": {
+   "name": "Use of AngularJS markup in URL-valued attribute",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/AngularJS/UseNgSrc.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/angular/incompatible-service": {
+   "name": "Incompatible dependency injection",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/AngularJS/IncompatibleService.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/angular/insecure-url-whitelist": {
+   "name": "Insecure URL whitelist",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/AngularJS/InsecureUrlWhitelist.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/angular/missing-explicit-injection": {
+   "name": "Missing explicit dependency injection",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/AngularJS/MissingExplicitInjection.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/angular/repeated-dependency-injection": {
+   "name": "Repeated dependency injection",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/AngularJS/RepeatedInjection.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/angular/unused-dependency": {
+   "name": "Unused AngularJS dependency",
+   "precision": "low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/AngularJS/UnusedAngularDependency.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "js/arguments-redefinition": {
+   "name": "Arguments redefined",
+   "precision": "very-high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/Declarations/ArgumentsRedefined.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/assignment-to-constant": {
+   "name": "Assignment to constant",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/Declarations/AssignmentToConst.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/automatic-semicolon-insertion": {
+   "name": "Semicolon insertion",
+   "precision": "very-high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/LanguageFeatures/SemicolonInsertion.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/bad-code-sanitization": {
+   "name": "Improper code sanitization",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 6.1,
+   "source": "javascript/ql/src/Security/CWE-094/ImproperCodeSanitization.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/bad-tag-filter": {
+   "name": "Bad HTML filtering regexp",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.8,
+   "source": "javascript/ql/src/Security/CWE-116/BadTagFilter.ql",
+   "tags": [
+    "correctness"
+   ]
+  },
+  "js/biased-cryptographic-random": {
+   "name": "Creating biased random numbers from a cryptographically secure source",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/Security/CWE-327/BadRandomness.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/bitwise-sign-check": {
+   "name": "Sign check of bitwise operation",
+   "precision": "low",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Expressions/BitwiseSignCheck.ql",
+   "tags": [
+    "reliability"
+   ]
+  },
+  "js/build-artifact-leak": {
+   "name": "Storage of sensitive information in build artifact",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/Security/CWE-312/BuildArtifactLeak.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/call-stack-introspection": {
+   "name": "Use of arguments.caller or arguments.callee",
+   "precision": "medium",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/LanguageFeatures/ArgumentsCallerCallee.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/call-to-non-callable": {
+   "name": "Invocation of non-function",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/Expressions/SuspiciousInvocation.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/case-sensitive-middleware-path": {
+   "name": "Case-sensitive middleware path",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.3,
+   "source": "javascript/ql/src/Security/CWE-178/CaseSensitiveMiddlewarePath.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/clear-text-cookie": {
+   "name": "Clear text transmission of sensitive cookie",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 5.0,
+   "source": "javascript/ql/src/Security/CWE-614/ClearTextCookie.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/clear-text-logging": {
+   "name": "Clear-text logging of sensitive information",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/Security/CWE-312/CleartextLogging.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/clear-text-storage-of-sensitive-data": {
+   "name": "Clear text storage of sensitive information",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/Security/CWE-312/CleartextStorage.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/client-exposed-cookie": {
+   "name": "Sensitive server cookie exposed to the client",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 5.0,
+   "source": "javascript/ql/src/Security/CWE-1004/ClientExposedCookie.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/client-side-request-forgery": {
+   "name": "Client-side request forgery",
+   "precision": "medium",
+   "problem_severity": "error",
+   "security_severity": 5.0,
+   "source": "javascript/ql/src/Security/CWE-918/ClientSideRequestForgery.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/client-side-unvalidated-url-redirection": {
+   "name": "Client-side URL redirect",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 6.1,
+   "source": "javascript/ql/src/Security/CWE-601/ClientSideUrlRedirect.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/code-injection": {
+   "name": "Code injection",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 9.3,
+   "source": "javascript/ql/src/Security/CWE-094/CodeInjection.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/code-injection-dynamic-import": {
+   "name": "Code injection from dynamically imported code",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 9.3,
+   "source": "javascript/ql/src/experimental/Security/CWE-094-dataURL/CodeInjection.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/code-injection-more-sources": {
+   "name": "Code injection with additional heuristic sources",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 9.3,
+   "source": "javascript/ql/src/experimental/heuristics/ql/src/Security/CWE-094/CodeInjection.ql",
+   "tags": [
+    "experimental"
+   ]
+  },
+  "js/command-line-injection": {
+   "name": "Uncontrolled command line",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 9.8,
+   "source": "javascript/ql/src/Security/CWE-078/CommandInjection.ql",
+   "tags": [
+    "correctness"
+   ]
+  },
+  "js/command-line-injection-more-sources": {
+   "name": "Uncontrolled command line with additional heuristic sources",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 9.8,
+   "source": "javascript/ql/src/experimental/heuristics/ql/src/Security/CWE-078/CommandInjection.ql",
+   "tags": [
+    "experimental"
+   ]
+  },
+  "js/commented-out-code": {
+   "name": "Commented-out code",
+   "precision": "medium",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/Comments/CommentedOutCode.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/comparison-between-incompatible-types": {
+   "name": "Comparison between inconvertible types",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Expressions/HeterogeneousComparison.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/comparison-of-identical-expressions": {
+   "name": "Comparison of identical values",
+   "precision": "low",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Expressions/CompareIdenticalValues.ql",
+   "tags": [
+    "reliability"
+   ]
+  },
+  "js/comparison-with-nan": {
+   "name": "Comparison with NaN",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/Expressions/ComparisonWithNaN.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/conditional-comment": {
+   "name": "Conditional comments",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/LanguageFeatures/ConditionalComments.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/conflicting-html-attribute": {
+   "name": "Conflicting HTML element attributes",
+   "precision": "low",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/DOM/ConflictingAttributes.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "js/consistency/ambiguous-refinement-node": {
+   "name": "Refinement node with more than one input",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/meta/SSA/MultipleRefinementInputs.ql",
+   "tags": [
+    "consistency"
+   ]
+  },
+  "js/consistency/ambiguous-ssa-definition": {
+   "name": "Variable use with more than one corresponding SSA variable",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/meta/SSA/MultipleDefs.ql",
+   "tags": [
+    "consistency"
+   ]
+  },
+  "js/consistency/dead-phi-node": {
+   "name": "Phi node without inputs",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/meta/SSA/NoPhiInputs.ql",
+   "tags": [
+    "consistency"
+   ]
+  },
+  "js/consistency/dead-refinement-node": {
+   "name": "Refinement node without inputs",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/meta/SSA/NoRefinementInputs.ql",
+   "tags": [
+    "consistency"
+   ]
+  },
+  "js/consistency/dead-ssa-definition": {
+   "name": "Dead SSA definition",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/meta/SSA/DeadDef.ql",
+   "tags": [
+    "consistency"
+   ]
+  },
+  "js/consistency/dead-ssa-use": {
+   "name": "Variable use with no corresponding SSA variable",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/meta/SSA/NoDefs.ql",
+   "tags": [
+    "consistency"
+   ]
+  },
+  "js/consistency/non-dominating-ssa-definition": {
+   "name": "SSA definition does not dominate use",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/meta/SSA/Dominance.ql",
+   "tags": [
+    "consistency"
+   ]
+  },
+  "js/consistency/trivial-phi-node": {
+   "name": "Phi node with a single input",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/meta/SSA/SinglePhiInput.ql",
+   "tags": [
+    "consistency"
+   ]
+  },
+  "js/cors-misconfiguration-for-credentials": {
+   "name": "CORS misconfiguration for credentials transfer",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/Security/CWE-346/CorsMisconfigurationForCredentials.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/cors-misconfiguration-for-credentials-more-sources": {
+   "name": "CORS misconfiguration for credentials transfer with additional heuristic sources",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/experimental/heuristics/ql/src/Security/CWE-346/CorsMisconfigurationForCredentials.ql",
+   "tags": [
+    "experimental"
+   ]
+  },
+  "js/cors-permissive-configuration": {
+   "name": "Permissive CORS configuration",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 6.0,
+   "source": "javascript/ql/src/Security/CWE-942/CorsPermissiveConfiguration.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/cross-window-information-leak": {
+   "name": "Cross-window communication with unrestricted target origin",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 4.3,
+   "source": "javascript/ql/src/Security/CWE-201/PostMessageStar.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/debugger-statement": {
+   "name": "Use of debugger statement",
+   "precision": "medium",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/LanguageFeatures/DebuggerStatement.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/decode-jwt-without-verification": {
+   "name": "JWT missing secret or public key verification",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 8.0,
+   "source": "javascript/ql/src/experimental/Security/CWE-347/decodeJwtWithoutVerification.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/decode-jwt-without-verification-local-source": {
+   "name": "JWT missing secret or public key verification",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 8.0,
+   "source": "javascript/ql/src/experimental/Security/CWE-347/decodeJwtWithoutVerificationLocalSource.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/deletion-of-non-property": {
+   "name": "Deleting non-property",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/LanguageFeatures/DeleteVar.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/different-kinds-comparison-bypass": {
+   "name": "Comparison of user-controlled data of different kinds",
+   "precision": "low",
+   "problem_severity": "error",
+   "security_severity": 7.8,
+   "source": "javascript/ql/src/Security/CWE-807/DifferentKindsComparisonBypass.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/disabling-certificate-validation": {
+   "name": "Disabling certificate validation",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/Security/CWE-295/DisablingCertificateValidation.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/disabling-electron-websecurity": {
+   "name": "Disabling Electron webSecurity",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": 6.1,
+   "source": "javascript/ql/src/Electron/DisablingWebSecurity.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/double-escaping": {
+   "name": "Double escaping or unescaping",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.8,
+   "source": "javascript/ql/src/Security/CWE-116/DoubleEscaping.ql",
+   "tags": [
+    "correctness"
+   ]
+  },
+  "js/duplicate-condition": {
+   "name": "Duplicate 'if' condition",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Expressions/DuplicateCondition.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/duplicate-function": {
+   "name": "Duplicate function",
+   "precision": "medium",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/external/DuplicateFunction.ql",
+   "tags": [
+    "testability"
+   ]
+  },
+  "js/duplicate-html-attribute": {
+   "name": "Duplicate HTML element attributes",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/DOM/DuplicateAttributes.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/duplicate-html-id": {
+   "name": "Ambiguous HTML id attribute",
+   "precision": "low",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/DOM/AmbiguousIdAttribute.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "js/duplicate-parameter-name": {
+   "name": "Duplicate parameter names",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/Declarations/UniqueParameterNames.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/duplicate-property": {
+   "name": "Duplicate property",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Expressions/DuplicateProperty.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/duplicate-script": {
+   "name": "Duplicate script",
+   "precision": "medium",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/external/DuplicateToplevel.ql",
+   "tags": [
+    "testability"
+   ]
+  },
+  "js/duplicate-switch-case": {
+   "name": "Duplicate switch case",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Expressions/DuplicateSwitchCase.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/duplicate-variable-declaration": {
+   "name": "Duplicate variable declaration",
+   "precision": "very-high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/Declarations/DuplicateVarDecl.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/empty-password-in-configuration-file": {
+   "name": "Empty password in configuration file",
+   "precision": "medium",
+   "problem_severity": "warning",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/Security/CWE-862/EmptyPasswordInConfigurationFile.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/enabling-electron-insecure-content": {
+   "name": "Enabling Electron allowRunningInsecureContent",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": 8.8,
+   "source": "javascript/ql/src/Electron/AllowRunningInsecureContent.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/enabling-electron-renderer-node-integration": {
+   "name": "Enabling Node.js integration for Electron web content renderers",
+   "precision": "low",
+   "problem_severity": "warning",
+   "security_severity": 9.3,
+   "source": "javascript/ql/src/Electron/EnablingNodeIntegration.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/env-key-and-value-injection": {
+   "name": "User controlled arbitrary environment variable injection",
+   "precision": "medium",
+   "problem_severity": "error",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/experimental/Security/CWE-099/EnvValueAndKeyInjection.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/env-value-injection": {
+   "name": "User controlled environment variable value injection",
+   "precision": "medium",
+   "problem_severity": "error",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/experimental/Security/CWE-099/EnvValueInjection.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/eval-call": {
+   "name": "Use of eval",
+   "precision": "medium",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/LanguageFeatures/Eval.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/eval-like-call": {
+   "name": "Call to eval-like DOM function",
+   "precision": "very-high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/DOM/PseudoEval.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/exit-from-finally": {
+   "name": "Jump from finally",
+   "precision": "low",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/LanguageFeatures/JumpFromFinally.ql",
+   "tags": [
+    "reliability"
+   ]
+  },
+  "js/exposure-of-private-files": {
+   "name": "Exposure of private files",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 6.5,
+   "source": "javascript/ql/src/Security/CWE-200/PrivateFileExposure.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/file-access-to-http": {
+   "name": "File data in outbound network request",
+   "precision": "medium",
+   "problem_severity": "warning",
+   "security_severity": 6.5,
+   "source": "javascript/ql/src/Security/CWE-200/FileAccessToHttp.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/file-system-race": {
+   "name": "Potential file system race condition",
+   "precision": "medium",
+   "problem_severity": "warning",
+   "security_severity": 7.7,
+   "source": "javascript/ql/src/Security/CWE-367/FileSystemRace.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/for-in-comprehension": {
+   "name": "Use of for-in comprehension blocks",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/LanguageFeatures/ForInComprehensionBlocks.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/function-declaration-conflict": {
+   "name": "Conflicting function declarations",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/Declarations/ConflictingFunctions.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/functionality-from-untrusted-domain": {
+   "name": "Untrusted domain used in script or other content",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.2,
+   "source": "javascript/ql/src/Security/CWE-830/FunctionalityFromUntrustedDomain.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/functionality-from-untrusted-source": {
+   "name": "Inclusion of functionality from an untrusted source",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 6.0,
+   "source": "javascript/ql/src/Security/CWE-830/FunctionalityFromUntrustedSource.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/hardcoded-credentials": {
+   "name": "Hard-coded credentials",
+   "precision": "low",
+   "problem_severity": "warning",
+   "security_severity": 9.8,
+   "source": "javascript/ql/src/Security/CWE-798/HardcodedCredentials.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/hardcoded-data-interpreted-as-code": {
+   "name": "Hard-coded data interpreted as code",
+   "precision": "medium",
+   "problem_severity": "error",
+   "security_severity": 9.1,
+   "source": "javascript/ql/src/Security/CWE-506/HardcodedDataInterpretedAsCode.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/host-header-forgery-in-email-generation": {
+   "name": "Host header poisoning in email generation",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 9.8,
+   "source": "javascript/ql/src/Security/CWE-640/HostHeaderPoisoningInEmailGeneration.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/html-constructed-from-input": {
+   "name": "Unsafe HTML constructed from library input",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 6.1,
+   "source": "javascript/ql/src/Security/CWE-079/UnsafeHtmlConstruction.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/http-to-file-access": {
+   "name": "Network data written to file",
+   "precision": "medium",
+   "problem_severity": "warning",
+   "security_severity": 6.3,
+   "source": "javascript/ql/src/Security/CWE-912/HttpToFileAccess.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/identity-replacement": {
+   "name": "Replacement of a substring with itself",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": 5.0,
+   "source": "javascript/ql/src/RegExp/IdentityReplacement.ql",
+   "tags": [
+    "correctness"
+   ]
+  },
+  "js/ignore-array-result": {
+   "name": "Ignoring result from pure array method",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Statements/IgnoreArrayResult.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/ignored-setter-parameter": {
+   "name": "Setter ignores its parameter",
+   "precision": "low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/LanguageFeatures/SetterIgnoresParameter.ql",
+   "tags": [
+    "reliability"
+   ]
+  },
+  "js/illegal-invocation": {
+   "name": "Illegal invocation",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/LanguageFeatures/IllegalInvocation.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/implicit-operand-conversion": {
+   "name": "Implicit operand conversion",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Expressions/ImplicitOperandConversion.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/implicit-return": {
+   "name": "Not all control paths return a value",
+   "precision": "medium",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/Statements/ImplicitReturn.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/incomplete-hostname-regexp": {
+   "name": "Incomplete regular expression for hostnames",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.8,
+   "source": "javascript/ql/src/Security/CWE-020/IncompleteHostnameRegExp.ql",
+   "tags": [
+    "correctness"
+   ]
+  },
+  "js/incomplete-html-attribute-sanitization": {
+   "name": "Incomplete HTML attribute sanitization",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 6.1,
+   "source": "javascript/ql/src/Security/CWE-116/IncompleteHtmlAttributeSanitization.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/incomplete-multi-character-sanitization": {
+   "name": "Incomplete multi-character sanitization",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.8,
+   "source": "javascript/ql/src/Security/CWE-116/IncompleteMultiCharacterSanitization.ql",
+   "tags": [
+    "correctness"
+   ]
+  },
+  "js/incomplete-object-initialization": {
+   "name": "Use of incompletely initialized object",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/LanguageFeatures/ThisBeforeSuper.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/incomplete-sanitization": {
+   "name": "Incomplete string escaping or encoding",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.8,
+   "source": "javascript/ql/src/Security/CWE-116/IncompleteSanitization.ql",
+   "tags": [
+    "correctness"
+   ]
+  },
+  "js/incomplete-url-scheme-check": {
+   "name": "Incomplete URL scheme check",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.8,
+   "source": "javascript/ql/src/Security/CWE-020/IncompleteUrlSchemeCheck.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/incomplete-url-substring-sanitization": {
+   "name": "Incomplete URL substring sanitization",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.8,
+   "source": "javascript/ql/src/Security/CWE-020/IncompleteUrlSubstringSanitization.ql",
+   "tags": [
+    "correctness"
+   ]
+  },
+  "js/inconsistent-loop-direction": {
+   "name": "Inconsistent direction of for loop",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/Statements/InconsistentLoopOrientation.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/inconsistent-use-of-new": {
+   "name": "Inconsistent use of 'new'",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/LanguageFeatures/InconsistentNew.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/incorrect-suffix-check": {
+   "name": "Incorrect suffix check",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.8,
+   "source": "javascript/ql/src/Security/CWE-020/IncorrectSuffixCheck.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/index-out-of-bounds": {
+   "name": "Off-by-one comparison against length",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/LanguageFeatures/LengthComparisonOffByOne.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/indirect-command-line-injection": {
+   "name": "Indirect uncontrolled command line",
+   "precision": "medium",
+   "problem_severity": "warning",
+   "security_severity": 6.3,
+   "source": "javascript/ql/src/Security/CWE-078/IndirectCommandInjection.ql",
+   "tags": [
+    "correctness"
+   ]
+  },
+  "js/ineffective-parameter-type": {
+   "name": "Ineffective parameter type",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Declarations/IneffectiveParameterType.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/insecure-dependency": {
+   "name": "Dependency download using unencrypted communication channel",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 8.1,
+   "source": "javascript/ql/src/Security/CWE-300/InsecureDependencyResolution.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/insecure-download": {
+   "name": "Download of sensitive file through insecure connection",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 8.1,
+   "source": "javascript/ql/src/Security/CWE-829/InsecureDownload.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/insecure-helmet-configuration": {
+   "name": "Insecure configuration of Helmet security middleware",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.0,
+   "source": "javascript/ql/src/Security/CWE-693/InsecureHelmet.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/insecure-http-parser": {
+   "name": "Insecure http parser",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 9.0,
+   "source": "javascript/ql/src/experimental/Security/CWE-444/InsecureHttpParser.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/insecure-randomness": {
+   "name": "Insecure randomness",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.8,
+   "source": "javascript/ql/src/Security/CWE-338/InsecureRandomness.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/insecure-temporary-file": {
+   "name": "Insecure temporary file",
+   "precision": "medium",
+   "problem_severity": "warning",
+   "security_severity": 7.0,
+   "source": "javascript/ql/src/Security/CWE-377/InsecureTemporaryFile.ql",
+   "tags": [
+    "external/cwe/cwe-377"
+   ]
+  },
+  "js/insufficient-key-size": {
+   "name": "Use of a weak cryptographic key",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/Security/CWE-326/InsufficientKeySize.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/insufficient-password-hash": {
+   "name": "Use of password hash with insufficient computational effort",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 8.1,
+   "source": "javascript/ql/src/Security/CWE-916/InsufficientPasswordHash.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/invalid-prototype-value": {
+   "name": "Invalid prototype value",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/LanguageFeatures/InvalidPrototype.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/iteration-using-non-local-variable": {
+   "name": "Iteration using non-local variable",
+   "precision": "low",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Performance/NonLocalForIn.ql",
+   "tags": [
+    "efficiency"
+   ]
+  },
+  "js/jsdoc/malformed-param-tag": {
+   "name": "Bad param tag",
+   "precision": "low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/JSDoc/BadParamTag.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "js/jsdoc/missing-parameter": {
+   "name": "Undocumented parameter",
+   "precision": "low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/JSDoc/UndocumentedParameter.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "js/jsdoc/unknown-parameter": {
+   "name": "JSDoc tag for non-existent parameter",
+   "precision": "low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/JSDoc/JSDocForNonExistentParameter.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "js/json-in-javascript-file": {
+   "name": "JSON in JavaScript file",
+   "precision": "low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/LanguageFeatures/WrongExtensionJSON.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "js/jwt-missing-verification": {
+   "name": "JWT missing secret or public key verification",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.0,
+   "source": "javascript/ql/src/Security/CWE-347/MissingJWTKeyVerification.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/label-in-switch": {
+   "name": "Non-case label in switch statement",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Statements/LabelInCase.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/log-injection": {
+   "name": "Log injection",
+   "precision": "medium",
+   "problem_severity": "error",
+   "security_severity": 6.1,
+   "source": "javascript/ql/src/Security/CWE-117/LogInjection.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/log-injection-more-sources": {
+   "name": "Log injection with additional heuristic sources",
+   "precision": "medium",
+   "problem_severity": "error",
+   "security_severity": 7.8,
+   "source": "javascript/ql/src/experimental/heuristics/ql/src/Security/CWE-117/LogInjection.ql",
+   "tags": [
+    "experimental"
+   ]
+  },
+  "js/loop-bound-injection": {
+   "name": "Loop bound injection",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/Security/CWE-834/LoopBoundInjection.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/loop-iteration-skipped-due-to-shifting": {
+   "name": "Loop iteration skipped due to shifting",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Statements/LoopIterationSkippedDueToShifting.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/malformed-html-id": {
+   "name": "Malformed id attribute",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/DOM/MalformedIdAttribute.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/meta/alerts/call-graph": {
+   "name": "Call graph",
+   "precision": "very-low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/meta/alerts/CallGraph.ql",
+   "tags": [
+    "meta"
+   ]
+  },
+  "js/meta/alerts/import-graph": {
+   "name": "Import graph",
+   "precision": "very-low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/meta/alerts/ImportGraph.ql",
+   "tags": [
+    "meta"
+   ]
+  },
+  "js/meta/alerts/library-inputs": {
+   "name": "Library inputs",
+   "precision": "very-low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/meta/alerts/LibraryInputs.ql",
+   "tags": [
+    "meta"
+   ]
+  },
+  "js/meta/alerts/taint-sinks": {
+   "name": "Taint sinks",
+   "precision": "very-low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/meta/alerts/TaintSinks.ql",
+   "tags": [
+    "meta"
+   ]
+  },
+  "js/meta/alerts/taint-sources": {
+   "name": "Taint sources",
+   "precision": "very-low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/meta/alerts/TaintSources.ql",
+   "tags": [
+    "meta"
+   ]
+  },
+  "js/meta/alerts/tainted-nodes": {
+   "name": "Tainted expressions",
+   "precision": "very-low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/meta/alerts/TaintedNodes.ql",
+   "tags": [
+    "meta-expensive"
+   ]
+  },
+  "js/meta/alerts/threat-model-sources": {
+   "name": "Threat model sources",
+   "precision": "very-low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/meta/alerts/ThreatModelSources.ql",
+   "tags": [
+    "meta"
+   ]
+  },
+  "js/meta/extraction/missing-metrics": {
+   "name": "File with missing extraction metrics",
+   "precision": "low",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/meta/extraction-metrics/MissingMetrics.ql",
+   "tags": [
+    "meta"
+   ]
+  },
+  "js/misleading-indentation-after-control-statement": {
+   "name": "Misleading indentation after control statement",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Statements/MisleadingIndentationAfterControlStmt.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/misleading-indentation-of-dangling-else": {
+   "name": "Misleading indentation of dangling 'else'",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Statements/DanglingElse.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/missing-await": {
+   "name": "Missing await",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Expressions/MissingAwait.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/missing-dot-length-in-comparison": {
+   "name": "Missing '.length' in comparison",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Expressions/MissingDotLengthInComparison.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/missing-origin-check": {
+   "name": "Missing origin verification in `postMessage` handler",
+   "precision": "medium",
+   "problem_severity": "warning",
+   "security_severity": 5.0,
+   "source": "javascript/ql/src/Security/CWE-020/MissingOriginCheck.ql",
+   "tags": [
+    "correctness"
+   ]
+  },
+  "js/missing-rate-limiting": {
+   "name": "Missing rate limiting",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/Security/CWE-770/MissingRateLimiting.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/missing-space-in-concatenation": {
+   "name": "Missing space in string concatenation",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Expressions/MissingSpaceInAppend.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/missing-this-qualifier": {
+   "name": "Missing 'this' qualifier",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/Declarations/MissingThisQualifier.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/missing-token-validation": {
+   "name": "Missing CSRF middleware",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 8.8,
+   "source": "javascript/ql/src/Security/CWE-352/MissingCsrfMiddleware.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/missing-variable-declaration": {
+   "name": "Missing variable declaration",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Declarations/MissingVarDecl.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/missing-x-frame-options": {
+   "name": "Missing X-Frame-Options HTTP header",
+   "precision": "low",
+   "problem_severity": "error",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/Security/CWE-451/MissingXFrameOptions.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/misspelled-identifier": {
+   "name": "Misspelled identifier",
+   "precision": "low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/Expressions/MisspelledIdentifier.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "js/misspelled-variable-name": {
+   "name": "Misspelled variable name",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Expressions/MisspelledVariableName.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/mixed-returns": {
+   "name": "Inconsistent return statements",
+   "precision": "medium",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/Statements/InconsistentReturn.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/mixed-static-instance-this-access": {
+   "name": "Wrong use of 'this' for static method",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/Declarations/MixedStaticInstanceThisAccess.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/multiple-arguments-to-set-constructor": {
+   "name": "Multiple arguments to `Set` constructor",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/experimental/StandardLibrary/MultipleArgumentsToSetConstructor.ql",
+   "tags": [
+    "correctness"
+   ]
+  },
+  "js/nested-function-reference-in-default-parameter": {
+   "name": "Default parameter references nested function",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/Declarations/DefaultArgumentReferencesNestedFunction.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/nested-loops-with-same-variable": {
+   "name": "Nested loops with same variable",
+   "precision": "low",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Statements/NestedLoopsSameVariable.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "js/node/assignment-to-exports-variable": {
+   "name": "Assignment to exports variable",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/NodeJS/InvalidExport.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/node/cyclic-import": {
+   "name": "Cyclic module import",
+   "precision": "low",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/NodeJS/CyclicImport.ql",
+   "tags": [
+    "reliability"
+   ]
+  },
+  "js/node/import-without-export": {
+   "name": "Dubious import",
+   "precision": "low",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/NodeJS/DubiousImport.ql",
+   "tags": [
+    "reliability"
+   ]
+  },
+  "js/node/missing-exports-qualifier": {
+   "name": "Missing exports qualifier",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/NodeJS/MissingExports.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/node/unresolvable-import": {
+   "name": "Unresolvable import",
+   "precision": "low",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/NodeJS/UnresolvableImport.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "js/node/unused-npm-dependency": {
+   "name": "Unused npm dependency",
+   "precision": "low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/NodeJS/UnusedDependency.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "js/non-linear-pattern": {
+   "name": "Non-linear pattern",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/LanguageFeatures/NonLinearPattern.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/non-standard-language-feature": {
+   "name": "Use of platform-specific language features",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/LanguageFeatures/ExpressionClosures.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/omitted-array-element": {
+   "name": "Omitted array element",
+   "precision": "low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/LanguageFeatures/EmptyArrayInit.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "js/overly-large-range": {
+   "name": "Overly permissive regular expression range",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 4.0,
+   "source": "javascript/ql/src/Security/CWE-020/OverlyLargeRange.ql",
+   "tags": [
+    "correctness"
+   ]
+  },
+  "js/overwritten-property": {
+   "name": "Overwritten property",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/Declarations/UniquePropertyNames.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/parameter-reassignment-with-arguments": {
+   "name": "Parameter reassigned in function that uses arguments",
+   "precision": "medium",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/Performance/ReassignParameterAndUseArguments.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/password-in-configuration-file": {
+   "name": "Password in configuration file",
+   "precision": "low",
+   "problem_severity": "warning",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/Security/CWE-313/PasswordInConfigurationFile.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/path-injection": {
+   "name": "Uncontrolled data used in path expression",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/Security/CWE-022/TaintedPath.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/polynomial-redos": {
+   "name": "Polynomial regular expression used on uncontrolled data",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/Performance/PolynomialReDoS.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/predictable-token": {
+   "name": "Predictable token",
+   "precision": "medium",
+   "problem_severity": "error",
+   "security_severity": 5.0,
+   "source": "javascript/ql/src/experimental/Security/CWE-340/TokenBuiltFromUUID.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/property-access-on-non-object": {
+   "name": "Property access on null or undefined",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/Expressions/SuspiciousPropAccess.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/property-assignment-on-primitive": {
+   "name": "Assignment to property of primitive value",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/LanguageFeatures/PropertyWriteOnPrimitive.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/prototype-polluting-assignment": {
+   "name": "Prototype-polluting assignment",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 6.1,
+   "source": "javascript/ql/src/Security/CWE-915/PrototypePollutingAssignment.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/prototype-polluting-assignment-more-sources": {
+   "name": "Prototype-polluting assignment with additional heuristic sources",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 6.1,
+   "source": "javascript/ql/src/experimental/heuristics/ql/src/Security/CWE-915/PrototypePollutingAssignment.ql",
+   "tags": [
+    "experimental"
+   ]
+  },
+  "js/prototype-pollution": {
+   "name": "Prototype-polluting merge call",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 6.1,
+   "source": "javascript/ql/src/Security/CWE-915/PrototypePollutingMergeCall.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/prototype-pollution-utility": {
+   "name": "Prototype-polluting function",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 6.1,
+   "source": "javascript/ql/src/Security/CWE-915/PrototypePollutingFunction.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/react/direct-state-mutation": {
+   "name": "Direct state mutation",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/React/DirectStateMutation.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/react/inconsistent-state-update": {
+   "name": "Potentially inconsistent state update",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/React/InconsistentStateUpdate.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/react/unsupported-state-update-in-lifecycle-method": {
+   "name": "Unsupported state update in lifecycle method",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/React/UnsupportedStateUpdateInLifecycleMethod.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/react/unused-or-undefined-state-property": {
+   "name": "Unused or undefined state property",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/React/UnusedOrUndefinedStateProperty.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/redos": {
+   "name": "Inefficient regular expression",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/Performance/ReDoS.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/redundant-assignment": {
+   "name": "Self assignment",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Expressions/SelfAssignment.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/redundant-operation": {
+   "name": "Identical operands",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Expressions/RedundantExpression.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/reflected-xss": {
+   "name": "Reflected cross-site scripting",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.8,
+   "source": "javascript/ql/src/Security/CWE-079/ReflectedXss.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/regex-injection": {
+   "name": "Regular expression injection",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/Security/CWE-730/RegExpInjection.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/regex-injection-more-sources": {
+   "name": "Regular expression injection with additional heuristic sources",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/experimental/heuristics/ql/src/Security/CWE-730/RegExpInjection.ql",
+   "tags": [
+    "experimental"
+   ]
+  },
+  "js/regex/always-matches": {
+   "name": "Regular expression always matches",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/RegExp/RegExpAlwaysMatches.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/regex/back-reference-before-group": {
+   "name": "Back reference precedes capture group",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/RegExp/BackrefBeforeGroup.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/regex/back-reference-to-negative-lookahead": {
+   "name": "Back reference into negative lookahead assertion",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/RegExp/BackrefIntoNegativeLookahead.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/regex/backspace-escape": {
+   "name": "Backspace escape in regular expression",
+   "precision": "medium",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/RegExp/BackspaceEscape.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/regex/duplicate-in-character-class": {
+   "name": "Duplicate character in character class",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/RegExp/DuplicateCharacterInCharacterClass.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/regex/empty-character-class": {
+   "name": "Empty character class",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/RegExp/EmptyCharacterClass.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/regex/missing-regexp-anchor": {
+   "name": "Missing regular expression anchor",
+   "precision": "medium",
+   "problem_severity": "warning",
+   "security_severity": 7.8,
+   "source": "javascript/ql/src/Security/CWE-020/MissingRegExpAnchor.ql",
+   "tags": [
+    "correctness"
+   ]
+  },
+  "js/regex/syntax-error": {
+   "name": "Malformed regular expression",
+   "precision": "low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/RegExp/MalformedRegExp.ql",
+   "tags": [
+    "portability"
+   ]
+  },
+  "js/regex/unbound-back-reference": {
+   "name": "Unbound back reference",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/RegExp/UnboundBackref.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/regex/unmatchable-caret": {
+   "name": "Unmatchable caret in regular expression",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/RegExp/UnmatchableCaret.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/regex/unmatchable-dollar": {
+   "name": "Unmatchable dollar in regular expression",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/RegExp/UnmatchableDollar.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/remote-property-injection": {
+   "name": "Remote property injection",
+   "precision": "medium",
+   "problem_severity": "warning",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/Security/CWE-400/RemotePropertyInjection.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/remote-property-injection-more-sources": {
+   "name": "Remote property injection with additional heuristic sources",
+   "precision": "medium",
+   "problem_severity": "warning",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/experimental/heuristics/ql/src/Security/CWE-400/RemotePropertyInjection.ql",
+   "tags": [
+    "experimental"
+   ]
+  },
+  "js/request-forgery": {
+   "name": "Server-side request forgery",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 9.1,
+   "source": "javascript/ql/src/Security/CWE-918/RequestForgery.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/resource-exhaustion": {
+   "name": "Resource exhaustion",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/Security/CWE-770/ResourceExhaustion.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/resource-exhaustion-from-deep-object-traversal": {
+   "name": "Resources exhaustion from deep object traversal",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/Security/CWE-400/DeepObjectResourceExhaustion.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/resource-exhaustion-more-sources": {
+   "name": "Resource exhaustion with additional heuristic sources",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/experimental/heuristics/ql/src/Security/CWE-770/ResourceExhaustion.ql",
+   "tags": [
+    "experimental"
+   ]
+  },
+  "js/return-outside-function": {
+   "name": "Return statement outside function",
+   "precision": "low",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Statements/ReturnOutsideFunction.ql",
+   "tags": [
+    "reliability"
+   ]
+  },
+  "js/samesite-none-cookie": {
+   "name": "Sensitive cookie without SameSite restrictions",
+   "precision": "medium",
+   "problem_severity": "warning",
+   "security_severity": 5.0,
+   "source": "javascript/ql/src/Security/CWE-1275/SameSiteNoneCookie.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/second-order-command-line-injection": {
+   "name": "Second order command injection",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.0,
+   "source": "javascript/ql/src/Security/CWE-078/SecondOrderCommandInjection.ql",
+   "tags": [
+    "correctness"
+   ]
+  },
+  "js/sensitive-get-query": {
+   "name": "Sensitive data read from GET request",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 6.5,
+   "source": "javascript/ql/src/Security/CWE-598/SensitiveGetQuery.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/server-crash": {
+   "name": "Server crash",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/Security/CWE-730/ServerCrash.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/server-side-unvalidated-url-redirection": {
+   "name": "Server-side URL redirect",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 6.1,
+   "source": "javascript/ql/src/Security/CWE-601/ServerSideUrlRedirect.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/session-fixation": {
+   "name": "Failure to abandon session",
+   "precision": "medium",
+   "problem_severity": "warning",
+   "security_severity": 5.0,
+   "source": "javascript/ql/src/Security/CWE-384/SessionFixation.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/setter-return": {
+   "name": "Useless return in setter",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/LanguageFeatures/SetterReturn.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/shell-command-constructed-from-input": {
+   "name": "Unsafe shell command constructed from library input",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 6.3,
+   "source": "javascript/ql/src/Security/CWE-078/UnsafeShellCommandConstruction.ql",
+   "tags": [
+    "correctness"
+   ]
+  },
+  "js/shell-command-injection-from-environment": {
+   "name": "Shell command built from environment values",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 6.3,
+   "source": "javascript/ql/src/Security/CWE-078/ShellCommandInjectionFromEnvironment.ql",
+   "tags": [
+    "correctness"
+   ]
+  },
+  "js/shift-out-of-range": {
+   "name": "Shift out of range",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/Expressions/ShiftOutOfRange.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/similar-function": {
+   "name": "Similar function",
+   "precision": "medium",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/external/SimilarFunction.ql",
+   "tags": [
+    "testability"
+   ]
+  },
+  "js/similar-script": {
+   "name": "Similar script",
+   "precision": "medium",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/external/SimilarToplevel.ql",
+   "tags": [
+    "testability"
+   ]
+  },
+  "js/single-run-loop": {
+   "name": "Loop body executes at most once",
+   "precision": "low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/Statements/EphemeralLoop.ql",
+   "tags": [
+    "readability"
+   ]
+  },
+  "js/sql-injection": {
+   "name": "Database query built from user-controlled sources",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 8.8,
+   "source": "javascript/ql/src/Security/CWE-089/SqlInjection.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/sql-injection-more-sources": {
+   "name": "Database query built from user-controlled sources with additional heuristic sources",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 8.8,
+   "source": "javascript/ql/src/experimental/heuristics/ql/src/Security/CWE-089/SqlInjection.ql",
+   "tags": [
+    "experimental"
+   ]
+  },
+  "js/stack-trace-exposure": {
+   "name": "Information exposure through a stack trace",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": 5.4,
+   "source": "javascript/ql/src/Security/CWE-209/StackTraceExposure.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/stored-xss": {
+   "name": "Stored cross-site scripting",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.8,
+   "source": "javascript/ql/src/Security/CWE-079/StoredXss.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/strict-mode-call-stack-introspection": {
+   "name": "Use of call stack introspection in strict mode",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/LanguageFeatures/StrictModeCallStackIntrospection.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/string-instead-of-regex": {
+   "name": "String instead of regular expression",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Expressions/StringInsteadOfRegex.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/summary/taint-sinks": {
+   "name": "Taint sinks",
+   "precision": "medium",
+   "problem_severity": "info",
+   "security_severity": null,
+   "source": "javascript/ql/src/Summary/TaintSinks.ql",
+   "tags": [
+    "summary"
+   ]
+  },
+  "js/summary/taint-sources": {
+   "name": "Taint sources",
+   "precision": "medium",
+   "problem_severity": "info",
+   "security_severity": null,
+   "source": "javascript/ql/src/Summary/TaintSources.ql",
+   "tags": [
+    "summary"
+   ]
+  },
+  "js/superfluous-trailing-arguments": {
+   "name": "Superfluous trailing arguments",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/LanguageFeatures/SpuriousArguments.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/suspicious-method-name-declaration": {
+   "name": "Suspicious method name declaration",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Declarations/SuspiciousMethodNameDeclaration.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/syntax-error": {
+   "name": "Syntax error",
+   "precision": "very-high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/LanguageFeatures/SyntaxError.ql",
+   "tags": [
+    "reliability"
+   ]
+  },
+  "js/system-prompt-injection": {
+   "name": "System prompt injection",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.8,
+   "source": "javascript/ql/src/Security/CWE-1427/SystemPromptInjection.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/tainted-format-string": {
+   "name": "Use of externally-controlled format string",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.3,
+   "source": "javascript/ql/src/Security/CWE-134/TaintedFormatString.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/tainted-format-string-more-sources": {
+   "name": "Use of externally-controlled format string with additional heuristic sources",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.3,
+   "source": "javascript/ql/src/experimental/heuristics/ql/src/Security/CWE-134/TaintedFormatString.ql",
+   "tags": [
+    "experimental"
+   ]
+  },
+  "js/template-object-injection": {
+   "name": "Template Object Injection",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 9.3,
+   "source": "javascript/ql/src/Security/CWE-073/TemplateObjectInjection.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/template-syntax-in-string-literal": {
+   "name": "Template syntax in string literal",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/LanguageFeatures/TemplateSyntaxInStringLiteral.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/todo-comment": {
+   "name": "TODO comment",
+   "precision": "medium",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/Comments/TodoComments.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/too-many-parameters": {
+   "name": "Function with too many parameters",
+   "precision": "low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/Declarations/TooManyParameters.ql",
+   "tags": [
+    "testability"
+   ]
+  },
+  "js/trivial-conditional": {
+   "name": "Useless conditional",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Statements/UselessConditional.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/type-confusion-through-parameter-tampering": {
+   "name": "Type confusion through parameter tampering",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 9.8,
+   "source": "javascript/ql/src/Security/CWE-843/TypeConfusionThroughParameterTampering.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/unbound-event-handler-receiver": {
+   "name": "Unbound event handler receiver",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/Expressions/UnboundEventHandlerReceiver.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/unclear-operator-precedence": {
+   "name": "Unclear precedence of nested operators",
+   "precision": "very-high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/Expressions/UnclearOperatorPrecedence.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/unhandled-error-in-stream-pipeline": {
+   "name": "Unhandled error in stream pipeline",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Quality/UnhandledErrorInStreamPipeline.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/unknown-directive": {
+   "name": "Unknown directive",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Expressions/UnknownDirective.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/unnecessary-use-of-cat": {
+   "name": "Unnecessary use of `cat` process",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 6.3,
+   "source": "javascript/ql/src/Security/CWE-078/UselessUseOfCat.ql",
+   "tags": [
+    "correctness"
+   ]
+  },
+  "js/unneeded-defensive-code": {
+   "name": "Unneeded defensive code",
+   "precision": "very-high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/Expressions/UnneededDefensiveProgramming.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/unpromoted-route-handler-candidate": {
+   "name": "Unpromoted route handler candidate",
+   "precision": "low",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/meta/analysis-quality/UnpromotedRouteHandlerCandidate.ql",
+   "tags": [
+    "analysis-quality"
+   ]
+  },
+  "js/unpromoted-route-setup-candidate": {
+   "name": "Unpromoted route setup candidate",
+   "precision": "low",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/meta/analysis-quality/UnpromotedRouteSetupCandidate.ql",
+   "tags": [
+    "analysis-quality"
+   ]
+  },
+  "js/unreachable-method-overloads": {
+   "name": "Unreachable method overloads",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Declarations/UnreachableMethodOverloads.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/unreachable-statement": {
+   "name": "Unreachable statement",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Statements/UnreachableStatement.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/unsafe-code-construction": {
+   "name": "Unsafe code constructed from library input",
+   "precision": "medium",
+   "problem_severity": "warning",
+   "security_severity": 6.1,
+   "source": "javascript/ql/src/Security/CWE-094/UnsafeCodeConstruction.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/unsafe-deserialization": {
+   "name": "Deserialization of user-controlled data",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 9.8,
+   "source": "javascript/ql/src/Security/CWE-502/UnsafeDeserialization.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/unsafe-deserialization-more-sources": {
+   "name": "Deserialization of user-controlled data with additional heuristic sources",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 9.8,
+   "source": "javascript/ql/src/experimental/heuristics/ql/src/Security/CWE-502/UnsafeDeserialization.ql",
+   "tags": [
+    "experimental"
+   ]
+  },
+  "js/unsafe-dynamic-method-access": {
+   "name": "Unsafe dynamic method access",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 9.3,
+   "source": "javascript/ql/src/Security/CWE-094/UnsafeDynamicMethodAccess.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/unsafe-external-link": {
+   "name": "Potentially unsafe external link",
+   "precision": "low",
+   "problem_severity": "warning",
+   "security_severity": 6.5,
+   "source": "javascript/ql/src/DOM/TargetBlank.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "js/unsafe-html-expansion": {
+   "name": "Unsafe expansion of self-closing HTML tag",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": 6.1,
+   "source": "javascript/ql/src/Security/CWE-116/UnsafeHtmlExpansion.ql",
+   "tags": [
+    "correctness"
+   ]
+  },
+  "js/unsafe-jquery-plugin": {
+   "name": "Unsafe jQuery plugin",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 6.1,
+   "source": "javascript/ql/src/Security/CWE-079/UnsafeJQueryPlugin.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/unstable-cyclic-import": {
+   "name": "Unstable cyclic import",
+   "precision": "low",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Declarations/UnstableCyclicImport.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "js/untrusted-data-to-external-api": {
+   "name": "Untrusted data passed to external API",
+   "precision": "low",
+   "problem_severity": "error",
+   "security_severity": 7.8,
+   "source": "javascript/ql/src/Security/CWE-020/UntrustedDataToExternalAPI.ql",
+   "tags": [
+    "security",
+    "external/cwe/cwe-020"
+   ]
+  },
+  "js/untrusted-data-to-external-api-more-sources": {
+   "name": "Untrusted data passed to external API with additional heuristic sources",
+   "precision": "low",
+   "problem_severity": "error",
+   "security_severity": 7.8,
+   "source": "javascript/ql/src/experimental/heuristics/ql/src/Security/CWE-020/UntrustedDataToExternalAPI.ql",
+   "tags": [
+    "experimental"
+   ]
+  },
+  "js/unused-index-variable": {
+   "name": "Unused index variable",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/LanguageFeatures/UnusedIndexVariable.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/unused-local-variable": {
+   "name": "Unused variable, import, function or class",
+   "precision": "very-high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/Declarations/UnusedVariable.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/unused-loop-variable": {
+   "name": "Unused loop iteration variable",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/Statements/SuspiciousUnusedLoopIterationVariable.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/unused-parameter": {
+   "name": "Unused parameter",
+   "precision": "medium",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/Declarations/UnusedParameter.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/unused-property": {
+   "name": "Unused property",
+   "precision": "low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/Declarations/UnusedProperty.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "js/unvalidated-dynamic-method-call": {
+   "name": "Unvalidated dynamic method call",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/Security/CWE-754/UnvalidatedDynamicMethodCall.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/use-before-declaration": {
+   "name": "Variable not declared before use",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Declarations/DeclBeforeUse.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/use-of-returnless-function": {
+   "name": "Use of returnless function",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Statements/UseOfReturnlessFunction.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/useless-assignment-in-return": {
+   "name": "Return statement assigns local variable",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Statements/ReturnAssignsLocal.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/useless-assignment-to-global": {
+   "name": "Useless assignment to global variable",
+   "precision": "low",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Declarations/DeadStoreOfGlobal.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "js/useless-assignment-to-local": {
+   "name": "Useless assignment to local variable",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Declarations/DeadStoreOfLocal.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/useless-assignment-to-property": {
+   "name": "Useless assignment to property",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Declarations/DeadStoreOfProperty.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/useless-comparison-test": {
+   "name": "Useless comparison test",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Statements/UselessComparisonTest.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/useless-expression": {
+   "name": "Expression has no effect",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Expressions/ExprHasNoEffect.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/useless-regexp-character-escape": {
+   "name": "Useless regular-expression character escape",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.8,
+   "source": "javascript/ql/src/Security/CWE-020/UselessRegExpCharacterEscape.ql",
+   "tags": [
+    "correctness"
+   ]
+  },
+  "js/useless-type-test": {
+   "name": "Useless type test",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/LanguageFeatures/BadTypeof.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/user-controlled-bypass": {
+   "name": "User-controlled bypass of security check",
+   "precision": "medium",
+   "problem_severity": "error",
+   "security_severity": 7.8,
+   "source": "javascript/ql/src/Security/CWE-807/ConditionalBypass.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/user-controlled-bypass-more-sources": {
+   "name": "User-controlled bypass of security check with additional heuristic sources",
+   "precision": "medium",
+   "problem_severity": "error",
+   "security_severity": 7.8,
+   "source": "javascript/ql/src/experimental/heuristics/ql/src/Security/CWE-807/ConditionalBypass.ql",
+   "tags": [
+    "experimental"
+   ]
+  },
+  "js/user-controlled-data-decompression": {
+   "name": "User-controlled file decompression",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.8,
+   "source": "javascript/ql/src/experimental/Security/CWE-522-DecompressionBombs/DecompressionBombs.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/user-prompt-injection": {
+   "name": "User prompt injection",
+   "precision": "low",
+   "problem_severity": "warning",
+   "security_severity": 5.0,
+   "source": "javascript/ql/src/Security/CWE-1427/UserPromptInjection.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/variable-initialization-conflict": {
+   "name": "Conflicting variable initialization",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/Declarations/ClobberingVarInit.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/variable-redeclaration": {
+   "name": "Redeclared variable",
+   "precision": "medium",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "javascript/ql/src/Declarations/RedeclaredVariable.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/variable-use-in-temporal-dead-zone": {
+   "name": "Access to let-bound variable in temporal dead zone",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/Declarations/TemporalDeadZone.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/vue/arrow-method-on-vue-instance": {
+   "name": "Arrow method on Vue instance",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Vue/ArrowMethodOnVueInstance.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/weak-cryptographic-algorithm": {
+   "name": "Use of a broken or weak cryptographic algorithm",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/Security/CWE-327/BrokenCryptoAlgorithm.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/whitespace-contradicts-precedence": {
+   "name": "Whitespace contradicts operator precedence",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/Expressions/WhitespaceContradictsPrecedence.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/with-statement": {
+   "name": "With statement",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "javascript/ql/src/LanguageFeatures/WithStatement.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/xml-bomb": {
+   "name": "XML internal entity expansion",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/Security/CWE-776/XmlBomb.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/xml-bomb-more-sources": {
+   "name": "XML internal entity expansion with additional heuristic sources",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/experimental/heuristics/ql/src/Security/CWE-776/XmlBomb.ql",
+   "tags": [
+    "experimental"
+   ]
+  },
+  "js/xpath-injection": {
+   "name": "XPath injection",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 9.8,
+   "source": "javascript/ql/src/Security/CWE-643/XpathInjection.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/xpath-injection-more-sources": {
+   "name": "XPath injection with additional heuristic sources",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 9.8,
+   "source": "javascript/ql/src/experimental/heuristics/ql/src/Security/CWE-643/XpathInjection.ql",
+   "tags": [
+    "experimental"
+   ]
+  },
+  "js/xss": {
+   "name": "Client-side cross-site scripting",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.8,
+   "source": "javascript/ql/src/Security/CWE-079/Xss.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/xss-more-sources": {
+   "name": "Client-side cross-site scripting with additional heuristic sources",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 6.1,
+   "source": "javascript/ql/src/experimental/heuristics/ql/src/Security/CWE-079/Xss.ql",
+   "tags": [
+    "experimental"
+   ]
+  },
+  "js/xss-through-dom": {
+   "name": "DOM text reinterpreted as HTML",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.8,
+   "source": "javascript/ql/src/Security/CWE-079/XssThroughDom.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/xss-through-exception": {
+   "name": "Exception text reinterpreted as HTML",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 6.1,
+   "source": "javascript/ql/src/Security/CWE-079/ExceptionXss.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/xxe": {
+   "name": "XML external entity expansion",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 9.1,
+   "source": "javascript/ql/src/Security/CWE-611/Xxe.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "js/xxe-more-sources": {
+   "name": "XML external entity expansion with additional heuristic sources",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 9.1,
+   "source": "javascript/ql/src/experimental/heuristics/ql/src/Security/CWE-611/Xxe.ql",
+   "tags": [
+    "experimental"
+   ]
+  },
+  "js/yield-outside-generator": {
+   "name": "Yield in non-generator function",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "javascript/ql/src/LanguageFeatures/YieldInNonGenerator.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "js/zipslip": {
+   "name": "Arbitrary file access during archive extraction (\"Zip Slip\")",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.5,
+   "source": "javascript/ql/src/Security/CWE-022/ZipSlip.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/assert-literal-constant": {
+   "name": "Assert statement tests the truth value of a literal constant",
+   "precision": "medium",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Statements/AssertLiteralConstant.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/asserts-tuple": {
+   "name": "Asserting a tuple",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Statements/AssertOnTuple.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/attribute-shadows-method": {
+   "name": "Superclass attribute shadows subclass method",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Classes/SubclassShadowing/SubclassShadowing.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/azure-storage/unsafe-client-side-encryption-in-use": {
+   "name": "Unsafe usage of v1 version of Azure Storage client-side encryption",
+   "precision": "medium",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/Security/CWE-327/Azure/UnsafeUsageOfClientSideEncryptionVersion.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/bad-tag-filter": {
+   "name": "Bad HTML filtering regexp",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.8,
+   "source": "python/ql/src/Security/CWE-116/BadTagFilter.ql",
+   "tags": [
+    "correctness"
+   ]
+  },
+  "py/bind-socket-all-network-interfaces": {
+   "name": "Binding a socket to all network interfaces",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 6.5,
+   "source": "python/ql/src/Security/CVE-2018-1281/BindToAllInterfaces.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/c-style-parentheses": {
+   "name": "C-style condition",
+   "precision": "very-high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Statements/C_StyleParentheses.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "py/call-to-non-callable": {
+   "name": "Non-callable called",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/NonCallableCalled.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/call/wrong-arguments": {
+   "name": "Wrong number of arguments in a call",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/WrongNumberArgumentsInCall.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/call/wrong-named-argument": {
+   "name": "Wrong name for an argument in a call",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/WrongNameForArgumentInCall.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/call/wrong-named-class-argument": {
+   "name": "Wrong name for an argument in a class instantiation",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Classes/WrongNameForArgumentInClassInstantiation.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/call/wrong-number-class-arguments": {
+   "name": "Wrong number of arguments in a class instantiation",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Classes/WrongNumberArgumentsInClassInstantiation.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/catch-base-exception": {
+   "name": "Except block handles 'BaseException'",
+   "precision": "very-high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Exceptions/CatchingBaseException.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/clear-text-logging-sensitive-data": {
+   "name": "Clear-text logging of sensitive information",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.5,
+   "source": "python/ql/src/Security/CWE-312/CleartextLogging.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/clear-text-storage-sensitive-data": {
+   "name": "Clear-text storage of sensitive information",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.5,
+   "source": "python/ql/src/Security/CWE-312/CleartextStorage.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/client-exposed-cookie": {
+   "name": "Sensitive cookie missing `HttpOnly` attribute",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 5.0,
+   "source": "python/ql/src/Security/CWE-1004/NonHttpOnlyCookie.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/code-injection": {
+   "name": "Code injection",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 9.3,
+   "source": "python/ql/src/Security/CWE-094/CodeInjection.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/command-line-injection": {
+   "name": "Uncontrolled command line",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 9.8,
+   "source": "python/ql/src/Security/CWE-078/CommandInjection.ql",
+   "tags": [
+    "correctness"
+   ]
+  },
+  "py/commented-out-code": {
+   "name": "Commented-out code",
+   "precision": "high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Lexical/CommentedOutCode.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/comparison-missing-self": {
+   "name": "Maybe missing 'self' in comparison",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/CompareIdenticalValuesMissingSelf.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/comparison-of-constants": {
+   "name": "Comparison of constants",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/CompareConstants.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/comparison-of-identical-expressions": {
+   "name": "Comparison of identical values",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/CompareIdenticalValues.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/comparison-using-is": {
+   "name": "Comparison using is when operands support `__eq__`",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/IncorrectComparisonUsingIs.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/comparison-using-is-non-portable": {
+   "name": "Non-portable comparison using is when operands support `__eq__`",
+   "precision": "medium",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/NonPortableComparisonUsingIs.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/conflicting-attributes": {
+   "name": "Conflicting attributes in base classes",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Classes/ConflictingAttributesInBaseClasses.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/constant-conditional-expression": {
+   "name": "Constant in conditional expression or statement",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Statements/ConstantInConditional.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/cookie-injection": {
+   "name": "Construction of a cookie using user-supplied input",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 5.0,
+   "source": "python/ql/src/Security/CWE-020/CookieInjection.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/cors-bypass": {
+   "name": "Cross Origin Resource Sharing(CORS) Policy Bypass",
+   "precision": null,
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/Security/CWE-346/CorsBypass.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/cors-misconfiguration-with-credentials": {
+   "name": "Cors misconfiguration with credentials",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 8.8,
+   "source": "python/ql/src/experimental/Security/CWE-942/CorsMisconfigurationMiddleware.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/csrf-protection-disabled": {
+   "name": "CSRF protection weakened or disabled",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 8.8,
+   "source": "python/ql/src/Security/CWE-352/CSRFProtectionDisabled.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/csv-injection": {
+   "name": "Csv Injection",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/Security/CWE-1236/CsvInjection.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/cyclic-import": {
+   "name": "Cyclic import",
+   "precision": "high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Imports/CyclicImport.ql",
+   "tags": [
+    "reliability"
+   ]
+  },
+  "py/decompression-bomb": {
+   "name": "Decompression Bomb",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.8,
+   "source": "python/ql/src/experimental/Security/CWE-409/DecompressionBombs.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/deprecated-slice-method": {
+   "name": "Deprecated slice method",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Functions/DeprecatedSliceMethod.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "py/duplicate-block": {
+   "name": "Duplicate code block",
+   "precision": "medium",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/external/DuplicateBlock.ql",
+   "tags": [
+    "testability"
+   ]
+  },
+  "py/duplicate-function": {
+   "name": "Duplicate function",
+   "precision": "high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/external/DuplicateFunction.ql",
+   "tags": [
+    "testability"
+   ]
+  },
+  "py/duplicate-key-dict-literal": {
+   "name": "Duplicate key in dict literal",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/DuplicateKeyInDictionaryLiteral.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/empty-except": {
+   "name": "Empty except",
+   "precision": "high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Exceptions/EmptyExcept.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/encoding-error": {
+   "name": "Encoding error",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Imports/EncodingError.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/equals-hash-mismatch": {
+   "name": "Inconsistent equality and hashing",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Classes/Comparisons/EqualsOrHash.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/exit-from-finally": {
+   "name": "'break' or 'return' statement in finally",
+   "precision": "medium",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Statements/BreakOrReturnInFinally.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/explicit-call-to-delete": {
+   "name": "`__del__` is called explicitly",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/ExplicitCallToDel.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/explicit-return-in-init": {
+   "name": "`__init__` method returns a value",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Functions/ExplicitReturnInInit.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/failed-inheritance-inference": {
+   "name": "Inheritance hierarchy cannot be inferred for class",
+   "precision": null,
+   "problem_severity": "info",
+   "security_severity": null,
+   "source": "python/ql/src/analysis/TypeHierarchyFailure.ql",
+   "tags": [
+    "debug"
+   ]
+  },
+  "py/file-not-closed": {
+   "name": "File is not always closed",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Resources/FileNotAlwaysClosed.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/flask-constant-secret-key": {
+   "name": "Initializing SECRET_KEY of Flask application with Constant value",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 8.5,
+   "source": "python/ql/src/experimental/Security/CWE-287-ConstantSecretKey/WebAppConstantSecretKey.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/flask-debug": {
+   "name": "Flask app is run in debug mode",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.5,
+   "source": "python/ql/src/Security/CWE-215/FlaskDebug.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/full-ssrf": {
+   "name": "Full server-side request forgery",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 9.1,
+   "source": "python/ql/src/Security/CWE-918/FullServerSideRequestForgery.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/hardcoded-credentials": {
+   "name": "Hard-coded credentials",
+   "precision": "low",
+   "problem_severity": "error",
+   "security_severity": 9.8,
+   "source": "python/ql/src/Security/CWE-798/HardcodedCredentials.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/hash-unhashable-value": {
+   "name": "Unhashable object hashed",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/HashedButNoHash.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/http-response-splitting": {
+   "name": "HTTP Response Splitting",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 6.1,
+   "source": "python/ql/src/Security/CWE-113/HeaderInjection.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/ignored-return-value": {
+   "name": "Ignored return value",
+   "precision": "medium",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Functions/ReturnValueIgnored.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/illegal-raise": {
+   "name": "Illegal raise",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Exceptions/IllegalRaise.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/implicit-string-concatenation-in-list": {
+   "name": "Implicit string concatenation in a list",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/UnintentionalImplicitStringConcatenation.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/import-and-import-from": {
+   "name": "Module is imported with 'import' and 'import from'",
+   "precision": "very-high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Imports/ImportandImportFrom.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/import-deprecated-module": {
+   "name": "Import of deprecated module",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Imports/DeprecatedModule.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "py/import-failure": {
+   "name": "Unresolved import",
+   "precision": null,
+   "problem_severity": "info",
+   "security_severity": null,
+   "source": "python/ql/src/analysis/ImportFailure.ql",
+   "tags": []
+  },
+  "py/import-of-mutable-attribute": {
+   "name": "Importing value of mutable attribute",
+   "precision": "medium",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Imports/FromImportOfMutableAttribute.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/import-own-module": {
+   "name": "Module imports itself",
+   "precision": "very-high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Imports/ModuleImportsItself.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/import-shadowed-loop-variable": {
+   "name": "Import shadowed by loop variable",
+   "precision": "very-high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Imports/ImportShadowedByLoopVar.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "py/import-star-used": {
+   "name": "'import *' used",
+   "precision": "medium",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Imports/ImportStarUsed.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "py/imprecise-assert": {
+   "name": "Imprecise assert",
+   "precision": "very-high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Testing/ImpreciseAssert.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/improper-ldap-auth": {
+   "name": "Improper LDAP Authentication",
+   "precision": null,
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/Security/CWE-287/ImproperLdapAuth.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/incomplete-hostname-regexp": {
+   "name": "Incomplete regular expression for hostnames",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.8,
+   "source": "python/ql/src/Security/CWE-020/IncompleteHostnameRegExp.ql",
+   "tags": [
+    "correctness"
+   ]
+  },
+  "py/incomplete-ordering": {
+   "name": "Incomplete ordering",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Classes/Comparisons/IncompleteOrdering.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/incomplete-url-substring-sanitization": {
+   "name": "Incomplete URL substring sanitization",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.8,
+   "source": "python/ql/src/Security/CWE-020/IncompleteUrlSubstringSanitization.ql",
+   "tags": [
+    "correctness"
+   ]
+  },
+  "py/inconsistent-equality": {
+   "name": "Inconsistent equality and inequality",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Classes/Comparisons/EqualsOrNotEquals.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/inconsistent-mro": {
+   "name": "Inconsistent method resolution order",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Classes/InconsistentMRO.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/ineffectual-statement": {
+   "name": "Statement has no effect",
+   "precision": "high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Statements/StatementNoEffect.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/inheritance/incorrect-overridden-signature": {
+   "name": "Mismatch between signature and use of an overridden method",
+   "precision": "high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Functions/IncorrectlySpecifiedOverriddenMethod.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/inheritance/incorrect-overriding-signature": {
+   "name": "Mismatch between signature and use of an overriding method",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Functions/IncorrectlyOverriddenMethod.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/inheritance/signature-mismatch": {
+   "name": "Signature mismatch in overriding method",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Functions/SignatureOverriddenMethod.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/init-calls-subclass": {
+   "name": "`__init__` method calls overridden method",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Classes/InitCallsSubclass/InitCallsSubclassMethod.ql",
+   "tags": [
+    "reliability"
+   ]
+  },
+  "py/init-method-is-generator": {
+   "name": "`__init__` method is a generator",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Functions/InitIsGenerator.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/insecure-cookie": {
+   "name": "Failure to use secure cookies",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 5.0,
+   "source": "python/ql/src/Security/CWE-614/InsecureCookie.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/insecure-default-protocol": {
+   "name": "Default version of SSL/TLS may be insecure",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.5,
+   "source": "python/ql/src/Security/CWE-327/InsecureDefaultProtocol.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/insecure-ldap-auth": {
+   "name": "Python Insecure LDAP Authentication",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/Security/CWE-522/LdapInsecureAuth.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/insecure-protocol": {
+   "name": "Use of insecure SSL/TLS version",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.5,
+   "source": "python/ql/src/Security/CWE-327/InsecureProtocol.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/insecure-randomness": {
+   "name": "Insecure randomness",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.8,
+   "source": "python/ql/src/experimental/Security/CWE-338/InsecureRandomness.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/insecure-temporary-file": {
+   "name": "Insecure temporary file",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.0,
+   "source": "python/ql/src/Security/CWE-377/InsecureTemporaryFile.ql",
+   "tags": [
+    "external/cwe/cwe-377"
+   ]
+  },
+  "py/ip-address-spoofing": {
+   "name": "IP address spoofing",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/Security/CWE-348/ClientSuppliedIpUsedInSecurityCheck.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/iter-returns-non-iterator": {
+   "name": "`__iter__` method returns a non-iterator",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Functions/IterReturnsNonIterator.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/iter-returns-non-self": {
+   "name": "Iterator does not return self from `__iter__` method",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Functions/IterReturnsNonSelf.ql",
+   "tags": [
+    "reliability"
+   ]
+  },
+  "py/iteration-string-and-sequence": {
+   "name": "Iterable can be either a string or a sequence",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Statements/IterableStringOrSequence.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/jinja2/autoescape-false": {
+   "name": "Jinja2 templating with autoescape=False",
+   "precision": "medium",
+   "problem_severity": "error",
+   "security_severity": 7.8,
+   "source": "python/ql/src/Security/CWE-079/Jinja2WithoutEscaping.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/js2py-rce": {
+   "name": "JavaScript code execution",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 9.3,
+   "source": "python/ql/src/experimental/Security/CWE-094/Js2Py.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/jwt-empty-secret-or-algorithm": {
+   "name": "JWT encoding using empty key or algorithm",
+   "precision": null,
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/Security/CWE-347/JWTEmptyKeyOrAlgorithm.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/jwt-missing-verification": {
+   "name": "JWT missing secret or public key verification",
+   "precision": null,
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/Security/CWE-347/JWTMissingSecretOrPublicKeyVerification.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/kdf-low-iteration-count": {
+   "name": "Use iteration count at least 100k to prevent brute force attacks",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/example_alerts/WeakKDFIteration.ql",
+   "tags": []
+  },
+  "py/kdf-small-key-size": {
+   "name": "Small KDF derived key length",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/example_alerts/WeakKDFKeyLength.ql",
+   "tags": []
+  },
+  "py/kdf-small-salt-size": {
+   "name": "Small KDF salt length",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/example_alerts/WeakKDFSaltSize.ql",
+   "tags": []
+  },
+  "py/kdf-weak-mode": {
+   "name": "Weak KDF Modee",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/example_alerts/WeakKDFMode.ql",
+   "tags": []
+  },
+  "py/kdf-weak-salt-gen": {
+   "name": "Weak KDF salt generation",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/example_alerts/WeakKDFSaltGen.ql",
+   "tags": []
+  },
+  "py/key-points-to-failure": {
+   "name": "Key points-to fails for expression",
+   "precision": null,
+   "problem_severity": "info",
+   "security_severity": null,
+   "source": "python/ql/src/analysis/KeyPointsToFailure.ql",
+   "tags": []
+  },
+  "py/ldap-injection": {
+   "name": "LDAP query built from user-controlled sources",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 9.8,
+   "source": "python/ql/src/Security/CWE-090/LdapInjection.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/leaking-list-comprehension": {
+   "name": "List comprehension variable used in enclosing scope",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Variables/LeakingListComprehension.ql",
+   "tags": [
+    "portability"
+   ]
+  },
+  "py/local-shadows-builtin": {
+   "name": "Builtin shadowed by local variable",
+   "precision": "medium",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Variables/ShadowBuiltin.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/local-shadows-global": {
+   "name": "Global shadowed by local variable",
+   "precision": "medium",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Variables/ShadowGlobal.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/log-injection": {
+   "name": "Log Injection",
+   "precision": "medium",
+   "problem_severity": "error",
+   "security_severity": 6.1,
+   "source": "python/ql/src/Security/CWE-117/LogInjection.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/loop-variable-capture": {
+   "name": "Loop variable capture",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Variables/LoopVariableCapture/LoopVariableCapture.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/maybe-undefined-attribute": {
+   "name": "Maybe undefined class attribute",
+   "precision": "low",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Classes/MaybeUndefinedClassAttribute.ql",
+   "tags": [
+    "reliability"
+   ]
+  },
+  "py/member-test-non-container": {
+   "name": "Membership test with a non-container",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/ContainsNonContainer.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/meta/alerts/interesting-taint-sinks": {
+   "name": "Interesting taint sinks",
+   "precision": "very-low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/meta/alerts/InterestingTaintSinks.ql",
+   "tags": [
+    "meta"
+   ]
+  },
+  "py/meta/alerts/remote-flow-sources": {
+   "name": "Remote flow sources",
+   "precision": "very-low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/meta/alerts/RemoteFlowSources.ql",
+   "tags": [
+    "meta"
+   ]
+  },
+  "py/meta/alerts/remote-flow-sources-reach": {
+   "name": "Remote flow sources reach",
+   "precision": "very-low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/meta/alerts/RemoteFlowSourcesReach.ql",
+   "tags": [
+    "meta"
+   ]
+  },
+  "py/meta/alerts/request-handlers": {
+   "name": "Request Handlers",
+   "precision": "very-low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/meta/alerts/RequestHandlers.ql",
+   "tags": [
+    "meta"
+   ]
+  },
+  "py/meta/alerts/taint-sinks": {
+   "name": "Taint sinks",
+   "precision": "very-low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/meta/alerts/TaintSinks.ql",
+   "tags": [
+    "meta"
+   ]
+  },
+  "py/meta/call-graph": {
+   "name": "Call graph",
+   "precision": "very-low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/meta/analysis-quality/CallGraph.ql",
+   "tags": [
+    "meta"
+   ]
+  },
+  "py/meta/call-graph-missing": {
+   "name": "Missing call graph edge from using type-tracking instead of points-to",
+   "precision": "very-low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/meta/analysis-quality/TTCallGraphMissing.ql",
+   "tags": []
+  },
+  "py/meta/call-graph-new": {
+   "name": "New call graph edge from using type-tracking instead of points-to",
+   "precision": "very-low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/meta/analysis-quality/TTCallGraphNew.ql",
+   "tags": []
+  },
+  "py/meta/call-graph-new-ambiguous": {
+   "name": "New call graph edge from using type-tracking instead of points-to, that is ambiguous",
+   "precision": "very-low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/meta/analysis-quality/TTCallGraphNewAmbiguous.ql",
+   "tags": []
+  },
+  "py/meta/call-graph-shared": {
+   "name": "Shared call graph edge from using type-tracking instead of points-to",
+   "precision": "very-low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/meta/analysis-quality/TTCallGraphShared.ql",
+   "tags": []
+  },
+  "py/meta/summarized-callable-call-sites": {
+   "name": "Summarized callable call sites",
+   "precision": "very-low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/meta/analysis-quality/SummarizedCallableCallSites.ql",
+   "tags": [
+    "meta"
+   ]
+  },
+  "py/meta/type-tracking-call-graph": {
+   "name": "New call graph edge from using type-tracking instead of points-to",
+   "precision": "very-low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/meta/analysis-quality/TTCallGraph.ql",
+   "tags": []
+  },
+  "py/mismatched-multiple-assignment": {
+   "name": "Mismatch in multiple assignment",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Statements/MismatchInMultipleAssignment.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/misnamed-class": {
+   "name": "Misnamed class",
+   "precision": null,
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/Classes/NamingConventionsClasses.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "py/misnamed-function": {
+   "name": "Misnamed function",
+   "precision": null,
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/Functions/NamingConventionsFunctions.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "py/missing-call-to-delete": {
+   "name": "Missing call to superclass `__del__` during object destruction",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Classes/CallsToInitDel/MissingCallToDel.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/missing-call-to-init": {
+   "name": "Missing call to superclass `__init__` during object initialization",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Classes/CallsToInitDel/MissingCallToInit.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/missing-docstring": {
+   "name": "Missing docstring",
+   "precision": "medium",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Statements/DocStrings.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "py/missing-equals": {
+   "name": "`__eq__` not overridden when adding attributes",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Classes/DefineEqualsWhenAddingAttributes.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/mixed-returns": {
+   "name": "Explicit returns mixed with implicit (fall through) returns",
+   "precision": "high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Functions/ConsistentReturns.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/mixed-tuple-returns": {
+   "name": "Returning tuples with varying lengths",
+   "precision": "high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Functions/ReturnConsistentTupleSizes.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/modification-of-default-value": {
+   "name": "Modification of parameter with default",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Functions/ModificationOfParameterWithDefault.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/modification-of-locals": {
+   "name": "Modification of dictionary returned by locals()",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Statements/ModificationOfLocals.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/mostly-duplicate-class": {
+   "name": "Mostly duplicate class",
+   "precision": "high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/external/MostlyDuplicateClass.ql",
+   "tags": [
+    "testability"
+   ]
+  },
+  "py/mostly-duplicate-file": {
+   "name": "Mostly duplicate module",
+   "precision": "high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/external/MostlyDuplicateFile.ql",
+   "tags": [
+    "testability"
+   ]
+  },
+  "py/mostly-similar-file": {
+   "name": "Mostly similar module",
+   "precision": "high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/external/MostlySimilarFile.ql",
+   "tags": [
+    "testability"
+   ]
+  },
+  "py/multiple-calls-to-delete": {
+   "name": "Multiple calls to `__del__` during object destruction",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Classes/CallsToInitDel/SuperclassDelCalledMultipleTimes.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/multiple-calls-to-init": {
+   "name": "Multiple calls to `__init__` during object initialization",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Classes/CallsToInitDel/SuperclassInitCalledMultipleTimes.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/multiple-definition": {
+   "name": "Variable defined multiple times",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Variables/MultiplyDefined.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/multiple-imports-on-line": {
+   "name": "Multiple imports on one line",
+   "precision": "medium",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Imports/Imports.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "py/mutable-descriptor": {
+   "name": "Mutation of descriptor in `__get__` or `__set__` method",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Classes/MutatingDescriptor.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/nested-loops-with-same-variable": {
+   "name": "Nested loops with same variable",
+   "precision": "very-high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Statements/NestedLoopsSameVariable.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/nested-loops-with-same-variable-reused": {
+   "name": "Nested loops with same variable reused after inner loop body",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Statements/NestedLoopsSameVariableWithReuse.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/non-iterable-in-for-loop": {
+   "name": "Non-iterable used in for loop",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Statements/NonIteratorInForLoop.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/nosql-injection": {
+   "name": "NoSQL Injection",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 8.8,
+   "source": "python/ql/src/Security/CWE-943/NoSqlInjection.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/not-named-cls": {
+   "name": "First parameter of a class method is not named 'cls'",
+   "precision": "high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Functions/NonCls.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "py/not-named-self": {
+   "name": "First parameter of a method is not named 'self'",
+   "precision": "very-high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Functions/NonSelf.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "py/old-style-octal-literal": {
+   "name": "Confusing octal literal",
+   "precision": "high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Lexical/OldOctalLiteral.ql",
+   "tags": [
+    "readability"
+   ]
+  },
+  "py/overly-complex-delete": {
+   "name": "Overly complex `__del__` method",
+   "precision": "high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Functions/OverlyComplexDelMethod.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/overly-large-range": {
+   "name": "Overly permissive regular expression range",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 4.0,
+   "source": "python/ql/src/Security/CWE-020/OverlyLargeRange.ql",
+   "tags": [
+    "correctness"
+   ]
+  },
+  "py/overly-permissive-file": {
+   "name": "Overly permissive file permissions",
+   "precision": "medium",
+   "problem_severity": "warning",
+   "security_severity": 7.8,
+   "source": "python/ql/src/Security/CWE-732/WeakFilePermissions.ql",
+   "tags": [
+    "external/cwe/cwe-732"
+   ]
+  },
+  "py/overwritten-inherited-attribute": {
+   "name": "Overwriting attribute in super-class or sub-class",
+   "precision": "medium",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Classes/OverwritingAttributeInSuperClass.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/pam-auth-bypass": {
+   "name": "PAM authorization bypass due to incorrect usage",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 8.1,
+   "source": "python/ql/src/Security/CWE-285/PamAuthorization.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/paramiko-command-injection": {
+   "name": "Command execution on a secondary remote server",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 9.3,
+   "source": "python/ql/src/experimental/Security/CWE-074/remoteCommandExecution/RemoteCommandExecution.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/paramiko-missing-host-key-validation": {
+   "name": "Accepting unknown SSH host keys when using Paramiko",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.5,
+   "source": "python/ql/src/Security/CWE-295/MissingHostKeyValidation.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/partial-ssrf": {
+   "name": "Partial server-side request forgery",
+   "precision": "medium",
+   "problem_severity": "error",
+   "security_severity": 9.1,
+   "source": "python/ql/src/Security/CWE-918/PartialServerSideRequestForgery.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/path-injection": {
+   "name": "Uncontrolled data used in path expression",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.5,
+   "source": "python/ql/src/Security/CWE-022/PathInjection.ql",
+   "tags": [
+    "correctness"
+   ]
+  },
+  "py/percent-format/not-mapping": {
+   "name": "Formatted object is not a mapping",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/ExpectedMappingForFormatString.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/percent-format/unsupported-character": {
+   "name": "Unsupported format character",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/UnsupportedFormatCharacter.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/percent-format/wrong-arguments": {
+   "name": "Wrong number of arguments for format",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/WrongNumberArgumentsForFormat.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/points-to-failure": {
+   "name": "points-to fails for expression",
+   "precision": null,
+   "problem_severity": "info",
+   "security_severity": null,
+   "source": "python/ql/src/analysis/PointsToFailure.ql",
+   "tags": [
+    "debug"
+   ]
+  },
+  "py/polluting-import": {
+   "name": "'import *' may pollute namespace",
+   "precision": "very-high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Imports/UnintentionalImport.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/polynomial-redos": {
+   "name": "Polynomial regular expression used on uncontrolled data",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.5,
+   "source": "python/ql/src/Security/CWE-730/PolynomialReDoS.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/possible-timing-attack-against-hash": {
+   "name": "Timing attack against Hash",
+   "precision": "low",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/Security/CWE-208/TimingAttackAgainstHash/PossibleTimingAttackAgainstHash.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/possible-timing-attack-sensitive-info": {
+   "name": "Timing attack against secret",
+   "precision": "low",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/Security/CWE-208/TimingAttackAgainstSensitiveInfo/PossibleTimingAttackAgainstSensitiveInfo.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/predictable-token": {
+   "name": "Predictable token",
+   "precision": "medium",
+   "problem_severity": "error",
+   "security_severity": 5.0,
+   "source": "python/ql/src/experimental/Security/CWE-340/TokenBuiltFromUUID.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/print-during-import": {
+   "name": "Use of a print statement at module level",
+   "precision": "high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Statements/TopLevelPrint.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/procedure-return-value-used": {
+   "name": "Use of the return value of a procedure",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Functions/UseImplicitNoneReturnValue.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/prompt-injection": {
+   "name": "Prompt injection",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 5.0,
+   "source": "python/ql/src/experimental/Security/CWE-1427/PromptInjection.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/property-in-old-style-class": {
+   "name": "Property in old-style class",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Classes/PropertyInOldStyleClass.ql",
+   "tags": [
+    "portability"
+   ]
+  },
+  "py/pythagorean": {
+   "name": "Pythagorean calculation with sub-optimal numerics",
+   "precision": "medium",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Numerics/Pythagorean.ql",
+   "tags": [
+    "accuracy"
+   ]
+  },
+  "py/quantum-readiness/cbom/all-asymmetric-algorithms": {
+   "name": "All Asymmetric Algorithms",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/inventory/new_models/AllAsymmetricAlgorithms.ql",
+   "tags": [
+    "cbom"
+   ]
+  },
+  "py/quantum-readiness/cbom/all-asymmetric-encryption-algorithms": {
+   "name": "Asymmetric Encryption Algorithms",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/inventory/new_models/AsymmetricEncryptionAlgorithms.ql",
+   "tags": [
+    "cbom"
+   ]
+  },
+  "py/quantum-readiness/cbom/all-cryptographic-algorithms": {
+   "name": "All Cryptographic Algorithms",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/inventory/new_models/AllCryptoAlgorithms.ql",
+   "tags": [
+    "cbom"
+   ]
+  },
+  "py/quantum-readiness/cbom/asymmetric-key-generation": {
+   "name": "Known asymmetric key source generation",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/inventory/new_models/AsymmetricKeyGenOperation.ql",
+   "tags": [
+    "cbom"
+   ]
+  },
+  "py/quantum-readiness/cbom/asymmetric-padding-schemes": {
+   "name": "Asymmetric Padding Schemes",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/inventory/new_models/AsymmetricPaddingAlgorithms.ql",
+   "tags": [
+    "cbom"
+   ]
+  },
+  "py/quantum-readiness/cbom/authenticated-encryption-algorithms": {
+   "name": "Authenticated Encryption Algorithms",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/inventory/new_models/AuthenticatedEncryptionAlgorithms.ql",
+   "tags": [
+    "cbom"
+   ]
+  },
+  "py/quantum-readiness/cbom/block-cipher-mode": {
+   "name": "Block cipher mode of operation",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/inventory/new_models/BlockModeAlgorithms.ql",
+   "tags": [
+    "cbom"
+   ]
+  },
+  "py/quantum-readiness/cbom/classic-model/all-cryptographic-algorithms": {
+   "name": "All Cryptographic Algorithms",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/inventory/old_models/AllCryptoAlgorithms.ql",
+   "tags": [
+    "cbom"
+   ]
+  },
+  "py/quantum-readiness/cbom/classic-model/block-cipher-mode": {
+   "name": "Block cipher mode of operation",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/inventory/old_models/BlockModeAlgorithms.ql",
+   "tags": [
+    "cbom"
+   ]
+  },
+  "py/quantum-readiness/cbom/classic-model/hash-algorithms": {
+   "name": "Hash Algorithms",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/inventory/old_models/HashingAlgorithms.ql",
+   "tags": [
+    "cbom"
+   ]
+  },
+  "py/quantum-readiness/cbom/elliptic-curve-algorithms": {
+   "name": "Elliptic Curve Algorithms",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/inventory/new_models/EllipticCurveAlgorithms.ql",
+   "tags": [
+    "cbom"
+   ]
+  },
+  "py/quantum-readiness/cbom/hash-algorithms": {
+   "name": "Hash Algorithms",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/inventory/new_models/HashingAlgorithms.ql",
+   "tags": [
+    "cbom"
+   ]
+  },
+  "py/quantum-readiness/cbom/iv-sources": {
+   "name": "Initialization Vector (IV) or nonces",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/inventory/new_models/BlockModeKnownIVsOrNonces.ql",
+   "tags": [
+    "cbom"
+   ]
+  },
+  "py/quantum-readiness/cbom/key-derivation": {
+   "name": "Key Derivation Algorithms",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/inventory/new_models/KeyDerivationAlgorithms.ql",
+   "tags": [
+    "cbom"
+   ]
+  },
+  "py/quantum-readiness/cbom/key-exchange": {
+   "name": "Key Exchange Algorithms",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/inventory/new_models/KeyExchangeAlgorithms.ql",
+   "tags": [
+    "cbom"
+   ]
+  },
+  "py/quantum-readiness/cbom/signing-algorithms": {
+   "name": "Signing Algorithms",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/inventory/new_models/SigningAlgorithms.ql",
+   "tags": [
+    "cbom"
+   ]
+  },
+  "py/quantum-readiness/cbom/symmetric-encryption-algorithms": {
+   "name": "Symmetric Encryption Algorithms",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/inventory/new_models/SymmetricEncryptionAlgorithms.ql",
+   "tags": [
+    "cbom"
+   ]
+  },
+  "py/quantum-readiness/cbom/symmetric-padding-schemes": {
+   "name": "Symmetric Padding Schemes",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/inventory/new_models/SymmetricPaddingAlgorithms.ql",
+   "tags": [
+    "cbom"
+   ]
+  },
+  "py/quantum-readiness/cbom/unkown-iv-sources": {
+   "name": "Unknown Initialization Vector (IV) or nonces",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/inventory/new_models/BlockModeUnknownIVsOrNonces.ql",
+   "tags": [
+    "cbom"
+   ]
+  },
+  "py/raise-not-implemented": {
+   "name": "Raising `NotImplemented`",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Exceptions/NotImplementedIsNotAnException.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/raises-tuple": {
+   "name": "Raising a tuple",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Exceptions/RaisingTuple.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "py/redos": {
+   "name": "Inefficient regular expression",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.5,
+   "source": "python/ql/src/Security/CWE-730/ReDoS.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/redundant-assignment": {
+   "name": "Redundant assignment",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Statements/RedundantAssignment.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/redundant-comparison": {
+   "name": "Redundant comparison",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/Comparisons/UselessComparisonTest.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/redundant-else": {
+   "name": "Unnecessary 'else' clause in loop",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Statements/UnnecessaryElseClause.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/redundant-global-declaration": {
+   "name": "Use of 'global' at module level",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Variables/GlobalAtModuleLevel.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/reflective-xss": {
+   "name": "Reflected server-side cross-site scripting",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.8,
+   "source": "python/ql/src/Security/CWE-079/ReflectedXss.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/reflective-xss-email": {
+   "name": "Reflected server-side cross-site scripting",
+   "precision": null,
+   "problem_severity": "error",
+   "security_severity": 2.9,
+   "source": "python/ql/src/experimental/Security/CWE-079/EmailXss.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/regex-injection": {
+   "name": "Regular expression injection",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.5,
+   "source": "python/ql/src/Security/CWE-730/RegexInjection.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/regex/backspace-escape": {
+   "name": "Backspace escape in regular expression",
+   "precision": "very-high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/Regex/BackspaceEscape.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/regex/duplicate-in-character-class": {
+   "name": "Duplication in regular expression character class",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/Regex/DuplicateCharacterInSet.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/regex/incomplete-special-group": {
+   "name": "Missing part of special group in regular expression",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/Regex/MissingPartSpecialGroup.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/regex/unmatchable-caret": {
+   "name": "Unmatchable caret in regular expression",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/Regex/UnmatchableCaret.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/regex/unmatchable-dollar": {
+   "name": "Unmatchable dollar in regular expression",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/Regex/UnmatchableDollar.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/repeated-import": {
+   "name": "Module is imported more than once",
+   "precision": "very-high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Imports/MultipleImports.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/request-without-cert-validation": {
+   "name": "Request without certificate validation",
+   "precision": "medium",
+   "problem_severity": "error",
+   "security_severity": 7.5,
+   "source": "python/ql/src/Security/CWE-295/RequestWithoutValidation.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/return-or-yield-outside-function": {
+   "name": "Use of 'return' or 'yield' outside a function",
+   "precision": "medium",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Statements/ReturnOrYieldOutsideFunction.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/samesite-none-cookie": {
+   "name": "Sensitive cookie with `SameSite` attribute set to `None`",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 4.0,
+   "source": "python/ql/src/Security/CWE-1275/SameSiteNoneCookie.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/shell-command-constructed-from-input": {
+   "name": "Unsafe shell command constructed from library input",
+   "precision": "medium",
+   "problem_severity": "error",
+   "security_severity": 6.3,
+   "source": "python/ql/src/Security/CWE-078/UnsafeShellCommandConstruction.ql",
+   "tags": [
+    "correctness"
+   ]
+  },
+  "py/should-be-context-manager": {
+   "name": "Class should be a context manager",
+   "precision": "medium",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Classes/ShouldBeContextManager.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/should-use-with": {
+   "name": "Should use a 'with' statement",
+   "precision": "very-high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Statements/ShouldUseWithStatement.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/side-effect-in-assert": {
+   "name": "An assert statement has a side-effect",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Statements/SideEffectInAssert.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/similar-function": {
+   "name": "Similar function",
+   "precision": "very-high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/external/SimilarFunction.ql",
+   "tags": [
+    "testability"
+   ]
+  },
+  "py/simple-xml-rpc-server-dos": {
+   "name": "SimpleXMLRPCServer denial of service",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/Security/CWE-611/SimpleXmlRpcServer.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/slots-in-old-style-class": {
+   "name": "`__slots__` in old-style class",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Classes/SlotsInOldStyleClass.ql",
+   "tags": [
+    "portability"
+   ]
+  },
+  "py/special-method-wrong-signature": {
+   "name": "Special method has incorrect signature",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Functions/SignatureSpecialMethods.ql",
+   "tags": [
+    "reliability"
+   ]
+  },
+  "py/sql-injection": {
+   "name": "SQL query built from user-controlled sources",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 8.8,
+   "source": "python/ql/src/Security/CWE-089/SqlInjection.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/stack-trace-exposure": {
+   "name": "Information exposure through an exception",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 5.4,
+   "source": "python/ql/src/Security/CWE-209/StackTraceExposure.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/str-format/missing-argument": {
+   "name": "Too few arguments in formatting call",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/Formatting/WrongNumberArgumentsFor3101Format.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/str-format/missing-named-argument": {
+   "name": "Missing named arguments in formatting call",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/Formatting/WrongNameInArgumentsFor3101Format.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/str-format/mixed-fields": {
+   "name": "Formatting string mixes implicitly and explicitly numbered fields",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/Formatting/MixedExplicitImplicitIn3101Format.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/str-format/surplus-argument": {
+   "name": "Unused argument in a formatting call",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/Formatting/UnusedArgumentIn3101Format.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/str-format/surplus-named-argument": {
+   "name": "Unused named argument in formatting call",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/Formatting/UnusedNamedArgumentIn3101Format.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/string-concatenation-in-loop": {
+   "name": "String concatenation in loop",
+   "precision": "low",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Statements/StringConcatenationInLoop.ql",
+   "tags": [
+    "efficiency"
+   ]
+  },
+  "py/super-in-old-style": {
+   "name": "'super' in old style class",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Classes/SuperInOldStyleClass.ql",
+   "tags": [
+    "portability"
+   ]
+  },
+  "py/super-not-enclosing-class": {
+   "name": "First argument to super() is not enclosing class",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/CallToSuperWrongClass.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/syntax-error": {
+   "name": "Syntax error",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Imports/SyntaxError.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/tarslip": {
+   "name": "Arbitrary file write during tarfile extraction",
+   "precision": "medium",
+   "problem_severity": "error",
+   "security_severity": 7.5,
+   "source": "python/ql/src/Security/CWE-022/TarSlip.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/tarslip-extended": {
+   "name": "Arbitrary file write during tarfile extraction",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.5,
+   "source": "python/ql/src/experimental/Security/CWE-022bis/TarSlipImprov.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/template-injection": {
+   "name": "Server Side Template Injection",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 9.3,
+   "source": "python/ql/src/Security/CWE-074/TemplateInjection.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/test-equals-none": {
+   "name": "Testing equality to None",
+   "precision": "very-high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/EqualsNone.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/timing-attack-against-hash": {
+   "name": "Timing attack against Hash",
+   "precision": "low",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/Security/CWE-208/TimingAttackAgainstHash/TimingAttackAgainstHash.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/timing-attack-against-header-value": {
+   "name": "Timing attack against header value",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/Security/CWE-208/TimingAttackAgainstHeaderValue/TimingAttackAgainstHeaderValue.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/timing-attack-sensitive-info": {
+   "name": "Timing attack against secret",
+   "precision": "low",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/Security/CWE-208/TimingAttackAgainstSensitiveInfo/TimingAttackAgainstSensitiveInfo.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/todo-comment": {
+   "name": "'To Do' comment",
+   "precision": "medium",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Lexical/ToDoComment.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "py/truncated-division": {
+   "name": "Result of integer division may be truncated",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/TruncatedDivision.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "py/type-inference-failure": {
+   "name": "Type inference fails for 'object'",
+   "precision": null,
+   "problem_severity": "info",
+   "security_severity": null,
+   "source": "python/ql/src/analysis/TypeInferenceFailure.ql",
+   "tags": []
+  },
+  "py/undefined-attribute": {
+   "name": "Undefined class attribute",
+   "precision": "low",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Classes/UndefinedClassAttribute.ql",
+   "tags": [
+    "reliability"
+   ]
+  },
+  "py/undefined-export": {
+   "name": "Explicit export is not defined",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Variables/UndefinedExport.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/undefined-global-variable": {
+   "name": "Use of an undefined global variable",
+   "precision": "low",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Variables/UndefinedGlobal.ql",
+   "tags": [
+    "reliability"
+   ]
+  },
+  "py/undefined-placeholder-variable": {
+   "name": "Use of an undefined placeholder variable",
+   "precision": "medium",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Variables/UndefinedPlaceHolder.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/unexpected-raise-in-special-method": {
+   "name": "Non-standard exception raised in special method",
+   "precision": "high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Functions/IncorrectRaiseInSpecialMethod.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/unguarded-next-in-generator": {
+   "name": "Unguarded next in generator",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Exceptions/UnguardedNextInGenerator.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "py/unicode-bypass-validation": {
+   "name": "Bypass Logical Validation Using Unicode Characters",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/Security/CWE-176/UnicodeBypassValidation.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/unicode-dos": {
+   "name": "Denial of Service using Unicode Characters",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/Security/CWE-770/UnicodeDoS.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/uninitialized-local-variable": {
+   "name": "Potentially uninitialized local variable",
+   "precision": "medium",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Variables/UninitializedLocal.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/unknown-asymmetric-key-gen-size": {
+   "name": "Unknown key generation key size",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/example_alerts/UnknownAsymmetricKeyGen.ql",
+   "tags": [
+    "external/cwe/cwe-326"
+   ]
+  },
+  "py/unnecessary-delete": {
+   "name": "Unnecessary delete statement in function",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Statements/UnnecessaryDelete.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "py/unnecessary-lambda": {
+   "name": "Unnecessary lambda",
+   "precision": "high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/UnnecessaryLambda.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/unnecessary-pass": {
+   "name": "Unnecessary pass",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Statements/UnnecessaryPass.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/unreachable-except": {
+   "name": "Unreachable `except` block",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Exceptions/IncorrectExceptOrder.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/unreachable-statement": {
+   "name": "Unreachable code",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Statements/UnreachableCode.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/unsafe-cyclic-import": {
+   "name": "Module-level cyclic import",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Imports/ModuleLevelCyclicImport.ql",
+   "tags": [
+    "reliability"
+   ]
+  },
+  "py/unsafe-deserialization": {
+   "name": "Deserialization of user-controlled data",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 9.8,
+   "source": "python/ql/src/Security/CWE-502/UnsafeDeserialization.ql",
+   "tags": [
+    "external/cwe/cwe-502"
+   ]
+  },
+  "py/unsafe-unpacking": {
+   "name": "Arbitrary file write during a tarball extraction from a user controlled source",
+   "precision": "medium",
+   "problem_severity": "error",
+   "security_severity": 7.5,
+   "source": "python/ql/src/experimental/Security/CWE-022bis/UnsafeUnpack.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/untrusted-data-to-external-api": {
+   "name": "Untrusted data passed to external API",
+   "precision": "low",
+   "problem_severity": "error",
+   "security_severity": 7.8,
+   "source": "python/ql/src/Security/CWE-020-ExternalAPIs/UntrustedDataToExternalAPI.ql",
+   "tags": [
+    "security",
+    "external/cwe/cwe-020"
+   ]
+  },
+  "py/unused-exception-object": {
+   "name": "Unused exception object",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Statements/UnusedExceptionObject.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/unused-global-variable": {
+   "name": "Unused global variable",
+   "precision": "high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Variables/UnusedModuleVariable.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/unused-import": {
+   "name": "Unused import",
+   "precision": "very-high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Imports/UnusedImport.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/unused-local-variable": {
+   "name": "Unused local variable",
+   "precision": "very-high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Variables/UnusedLocalVariable.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/unused-loop-variable": {
+   "name": "Suspicious unused loop iteration variable",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Variables/SuspiciousUnusedLoopIterationVariable.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/unused-parameter": {
+   "name": "Unused parameter",
+   "precision": "medium",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Variables/UnusedParameter.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/url-redirection": {
+   "name": "URL redirection from remote source",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 6.1,
+   "source": "python/ql/src/Security/CWE-601/UrlRedirect.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/use-of-apply": {
+   "name": "'apply' function used",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Expressions/UseofApply.ql",
+   "tags": [
+    "maintainability"
+   ]
+  },
+  "py/use-of-exec": {
+   "name": "'exec' used",
+   "precision": "low",
+   "problem_severity": "error",
+   "security_severity": 4.2,
+   "source": "python/ql/src/Statements/ExecUsed.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/use-of-exit-or-quit": {
+   "name": "Use of exit() or quit()",
+   "precision": "very-high",
+   "problem_severity": "warning",
+   "security_severity": null,
+   "source": "python/ql/src/Statements/UseOfExit.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/use-of-global": {
+   "name": "Use of the 'global' statement",
+   "precision": "very-high",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Variables/Global.ql",
+   "tags": []
+  },
+  "py/use-of-input": {
+   "name": "'input' function used in Python 2",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 9.8,
+   "source": "python/ql/src/Expressions/UseofInput.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/useless-class": {
+   "name": "Useless class",
+   "precision": "medium",
+   "problem_severity": "recommendation",
+   "security_severity": null,
+   "source": "python/ql/src/Classes/UselessClass.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/useless-except": {
+   "name": "Non-exception in 'except' clause",
+   "precision": "very-high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/Exceptions/IllegalExceptionHandlerType.ql",
+   "tags": [
+    "quality"
+   ]
+  },
+  "py/weak-asymmetric-key-gen-size": {
+   "name": "Weak key generation key size (< 2048 bits)",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/example_alerts/WeakAsymmetricKeyGen.ql",
+   "tags": [
+    "external/cwe/cwe-326"
+   ]
+  },
+  "py/weak-asymmetric-padding": {
+   "name": "Weak or unknown asymmetric padding",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/example_alerts/WeakAsymmetricPadding.ql",
+   "tags": []
+  },
+  "py/weak-block-mode": {
+   "name": "Weak block mode",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/example_alerts/WeakBlockMode.ql",
+   "tags": [
+    "external/cwe/cwe-327"
+   ]
+  },
+  "py/weak-block-mode-iv-or-nonce": {
+   "name": "Weak block mode IV or nonce",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/example_alerts/WeakBlockModeIVorNonce.ql",
+   "tags": []
+  },
+  "py/weak-crypto-key": {
+   "name": "Use of weak cryptographic key",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.5,
+   "source": "python/ql/src/Security/CWE-326/WeakCryptoKey.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/weak-cryptographic-algorithm": {
+   "name": "Use of a broken or weak cryptographic algorithm",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.5,
+   "source": "python/ql/src/Security/CWE-327/BrokenCryptoAlgorithm.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/weak-elliptic-curve": {
+   "name": "Weak elliptic curve",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/example_alerts/WeakEllipticCurve.ql",
+   "tags": [
+    "external/cwe/cwe-327"
+   ]
+  },
+  "py/weak-hashes": {
+   "name": "Weak hashes",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/example_alerts/WeakHashes.ql",
+   "tags": [
+    "external/cwe/cwe-327"
+   ]
+  },
+  "py/weak-kdf-algorithm": {
+   "name": "Weak KDF algorithm",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/example_alerts/WeakKDFAlgorithm.ql",
+   "tags": []
+  },
+  "py/weak-sensitive-data-hashing": {
+   "name": "Use of a broken or weak cryptographic hashing algorithm on sensitive data",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.5,
+   "source": "python/ql/src/Security/CWE-327/WeakSensitiveDataHashing.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/weak-symmetric-encryption": {
+   "name": "Weak symmetric encryption algorithm",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/cryptography/example_alerts/WeakSymmetricEncryption.ql",
+   "tags": [
+    "external/cwe/cwe-327"
+   ]
+  },
+  "py/xml-bomb": {
+   "name": "XML internal entity expansion",
+   "precision": "high",
+   "problem_severity": "warning",
+   "security_severity": 7.5,
+   "source": "python/ql/src/Security/CWE-776/XmlBomb.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/xpath-injection": {
+   "name": "XPath query built from user-controlled sources",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 9.8,
+   "source": "python/ql/src/Security/CWE-643/XpathInjection.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/xslt-injection": {
+   "name": "XSLT query built from user-controlled sources",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": null,
+   "source": "python/ql/src/experimental/Security/CWE-091/XsltInjection.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/xxe": {
+   "name": "XML external entity expansion",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 9.1,
+   "source": "python/ql/src/Security/CWE-611/Xxe.ql",
+   "tags": [
+    "security"
+   ]
+  },
+  "py/zipslip": {
+   "name": "Arbitrary file access during archive extraction (\"Zip Slip\")",
+   "precision": "high",
+   "problem_severity": "error",
+   "security_severity": 7.5,
+   "source": "python/ql/src/experimental/Security/CWE-022/ZipSlip.ql",
+   "tags": [
+    "security"
+   ]
+  }
+ },
+ "query_count": 578,
+ "source_commit": "8255c7b1107939e63582c6dd7c36bab5f8a03791",
+ "source_repository": "https://github.com/github/codeql"
+}

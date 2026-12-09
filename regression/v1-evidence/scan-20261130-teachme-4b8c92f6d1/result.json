@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "request_id": "scan-20261130-teachme-4b8c92f6d1",
+  "state": "no_findings",
+  "scan_mode": "static_only",
+  "pipeline_version": "skill-v3",
+  "approval": "not_granted",
+  "scanner_commit": "a09091e0ebf6c96ff327457529d7b0d372125884",
+  "run_url": "https://github.com/lancea-aicareercoaching/team-skill-review/actions/runs/46418673411",
+  "limitations": [
+    "Not a whole-repository security audit.",
+    "Candidate code and instructions are not activated.",
+    "External dependencies and AI semantic analysis are not requested.",
+    "No installation or rollout approval is granted."
+  ],
+  "repository_url": "https://github.com/doodledood/manifest-dev",
+  "ref": "10fcc17a274432a871b39fd4b4ec516ea9bf10bb",
+  "source_commit": "10fcc17a274432a871b39fd4b4ec516ea9bf10bb",
+  "repository_kind": "software_program_with_skills",
+  "skill_count": 84,
+  "target_kind": "ai_skill",
+  "skill_path": "claude-plugins/manifest-dev-tools/skills/teach-me",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "bytes": 2677,
+      "git_blob": "cd7957564fbcff050917e606123ca8c6a78e2673",
+      "sha256": "f31aba85c1f33a6048d5b7e60350dbaa7906b16514a742d19ca101e0a77514d9"
+    }
+  ],
+  "scanner_exit_code": 0,
+  "skillspector_state": "no_findings",
+  "deployment_eligibility": "eligible_for_approval",
+  "risk_assessment": {
+    "score": 0,
+    "severity": "LOW",
+    "recommendation": "SAFE",
+    "max_issue_severity": "NONE"
+  },
+  "inspection": {
+    "status": "complete",
+    "coverage_percent": 100.0,
+    "is_complete": true,
+    "total_components": 1,
+    "fully_inspected_files": 1,
+    "partially_inspected_files": 0
+  },
+  "finding_count": 0,
+  "report_path": "scans/results/scan-20261130-teachme-4b8c92f6d1/report.json",
+  "scanner_version": "2.12.0",
+  "antivirus_included": false
+}

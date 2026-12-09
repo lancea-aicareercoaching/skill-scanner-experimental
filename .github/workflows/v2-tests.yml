@@ -1,0 +1,21 @@
+name: V2 tests and regression
+on:
+  push:
+    branches: [main]
+    paths: ['scanner_v2/**', 'pipeline/**', 'tests/**', 'regression/cases.json', 'regression/ledgers/**', 'regression/run.py', '.github/workflows/v2-tests.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+      - name: Unit tests (decision logic, severity, ranges, SARIF parsing, V1 licence policy)
+        run: pip install --quiet packaging==26.0 && python3 -m unittest discover -s tests -v
+      - name: Regression on preserved Teach Me, DeepTutor and Black evidence (live OSV, PyPI, KEV)
+        run: python3 regression/run.py --cache "$RUNNER_TEMP/net" --checkouts "$RUNNER_TEMP/candidates"
+      - name: Publish regression summary
+        if: always()
+        run: cat regression/RESULTS.md >> "$GITHUB_STEP_SUMMARY"

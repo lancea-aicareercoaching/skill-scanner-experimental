@@ -1,0 +1,133 @@
+{
+  "schema_version": 2,
+  "target_kind": "software_program",
+  "request_id": "scan-20261201-black-573c81eb-a6d9",
+  "repository_url": "https://github.com/psf/black",
+  "source_commit": "573c81eb4628d376165c6c4f6e2893801c150d0f",
+  "pipeline_version": "program-v4",
+  "scan_mode": "static_code_and_dependency",
+  "codeql": {
+    "status": "success",
+    "sarif_findings": 4
+  },
+  "osv": {
+    "status": "incomplete",
+    "vulnerabilities": null
+  },
+  "antivirus_included": false,
+  "limitations": [
+    "Dedicated antivirus scanning is not included",
+    "Not a full security guarantee",
+    "No candidate application installation, startup, tests, or build was authorized",
+    "Only supported CodeQL languages and OSV-recognized package inventories are covered",
+    "External runtime services, secrets handling, and dynamic behavior are not verified"
+  ],
+  "review_required": true,
+  "publication_approved": false,
+  "embedded_skills": {
+    "status": "none_found",
+    "discovered_count": 0,
+    "scan_limit": 12,
+    "selected_count": 0,
+    "scope": "SKILL.md instruction file only; adjacent scripts/dependencies not covered",
+    "results": []
+  },
+  "state": "incomplete",
+  "run_url": "https://github.com/lancea-aicareercoaching/team-skill-review/actions/runs/46630142375",
+  "contextual_evidence": {
+    "schema_version": 2,
+    "request_id": "scan-20261201-black-573c81eb-a6d9",
+    "source_commit": "573c81eb4628d376165c6c4f6e2893801c150d0f",
+    "codeql": {
+      "total_records": 4,
+      "included_records": 4,
+      "truncated": false,
+      "pages": [
+        {
+          "path": "evidence-codeql-000001.json",
+          "page": 1,
+          "count": 4,
+          "sha256": "e1f0d12f321cf4600db717081cd587b9f8a9325d843b35e9d8a58a9b1f22b1fc"
+        }
+      ],
+      "severity_counts": {
+        "unknown": 4
+      }
+    },
+    "osv": {
+      "total_records": 0,
+      "included_records": 0,
+      "truncated": false,
+      "pages": [],
+      "severity_counts": {}
+    },
+    "limitations": [
+      "Scanner-reported evidence, not a determination of exploitability.",
+      "Missing severity, affected ranges or dependency groups remain unknown.",
+      "Truncated evidence does not establish clearance.",
+      "Dependency declarations do not establish installed runtime versions."
+    ]
+  },
+  "advisory": "Scan coverage incomplete",
+  "advisory_reason": "One or more configured checks had missing, failed, or limited evidence.",
+  "deployment_eligibility": "blocked",
+  "triage": {
+    "codeql_unique_rule_locations": 4,
+    "codeql_levels": {
+      "unknown": 4
+    },
+    "codeql_examples": [
+      {
+        "rule": "py/stack-trace-exposure",
+        "level": "unknown",
+        "file": "candidate/src/blackd/__init__.py",
+        "line": 178,
+        "message": "[Stack trace information](1) flows to this location and may be exposed to an external user."
+      },
+      {
+        "rule": "py/stack-trace-exposure",
+        "level": "unknown",
+        "file": "candidate/src/blackd/__init__.py",
+        "line": 207,
+        "message": "[Stack trace information](1) flows to this location and may be exposed to an external user."
+      },
+      {
+        "rule": "py/stack-trace-exposure",
+        "level": "unknown",
+        "file": "candidate/src/blackd/__init__.py",
+        "line": 209,
+        "message": "[Stack trace information](1) flows to this location and may be exposed to an external user."
+      },
+      {
+        "rule": "py/stack-trace-exposure",
+        "level": "unknown",
+        "file": "candidate/src/blackd/__init__.py",
+        "line": 214,
+        "message": "[Stack trace information](1) flows to this location and may be exposed to an external user."
+      }
+    ],
+    "osv_distinct_vulnerability_ids": 0,
+    "osv_examples": [],
+    "embedded_skill_findings": 0
+  },
+  "advisory_scope": "Advisory assessment of configured static checks only; never automatic installation or publication.",
+  "distribution_verification": {
+    "scan_id": "scan-20261201-black-573c81eb-a6d9",
+    "source_commit": "573c81eb4628d376165c6c4f6e2893801c150d0f",
+    "repository": "psf/black",
+    "status": "screened_no_pattern_matches",
+    "limitations": [
+      "Pattern-based screening is not proof of absence of secrets, private data or malware.",
+      "Redistribution rights and uncertain content require evidence-based review; no candidate code executed."
+    ],
+    "flags": [],
+    "archive_sha256": "90a262524f38bcb9df0d59de1613db4f48c63edcba728d4a7577dffcfa0f870c",
+    "license_files": [
+      "LICENSE"
+    ],
+    "license_blob_ids": {
+      "LICENSE": "7a9b891f713e1d0a522f042a28f28ba0c5f390d4"
+    },
+    "files_examined": 579
+  }
+}

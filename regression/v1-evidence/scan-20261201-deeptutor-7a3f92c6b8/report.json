@@ -1,0 +1,542 @@
+{
+  "schema_version": 2,
+  "target_kind": "software_program",
+  "request_id": "scan-20261201-deeptutor-7a3f92c6b8",
+  "repository_url": "https://github.com/HKUDS/DeepTutor",
+  "source_commit": "122cd9846e692fe8e5637815a626e906d4f7dc9c",
+  "pipeline_version": "program-v4",
+  "scan_mode": "static_code_and_dependency",
+  "codeql": {
+    "status": "success",
+    "sarif_findings": 499
+  },
+  "osv": {
+    "status": "findings",
+    "vulnerabilities": 519,
+    "sources_checked": 5
+  },
+  "antivirus_included": false,
+  "limitations": [
+    "Dedicated antivirus scanning is not included",
+    "Not a full security guarantee",
+    "No candidate application installation, startup, tests, or build was authorized",
+    "Only supported CodeQL languages and OSV-recognized package inventories are covered",
+    "External runtime services, secrets handling, and dynamic behavior are not verified"
+  ],
+  "review_required": true,
+  "publication_approved": false,
+  "embedded_skills": {
+    "status": "complete",
+    "discovered_count": 6,
+    "scan_limit": 12,
+    "selected_count": 6,
+    "scope": "SKILL.md instruction file only; adjacent scripts/dependencies not covered",
+    "results": [
+      {
+        "path": "SKILL.md",
+        "status": "complete",
+        "findings": 1,
+        "sha256": "1eca34a7674b2b4cdc8039575281d5b85d457c3f1d8257bc4b42825d116336ec",
+        "risk_score": 8,
+        "risk_severity": "LOW",
+        "issues": [
+          {
+            "id": "EA2",
+            "finding_id": "finding-381724c1b43c4a6b94266bf53596e4d0",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "severity": "MEDIUM",
+            "confidence": 0.85,
+            "location": {
+              "file": "SKILL.md",
+              "start_line": 159,
+              "end_line": null,
+              "start_column": 17
+            },
+            "finding": "Skip confirmation",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "```bash\ndeeptutor memory show [<target>]    # target: L3 (all global docs, default) | L2 (all surfaces) | a doc name (e.g. profile, chat)\ndeeptutor memory clear [<target>]   # target: all (default) | trace (all L1) | a surface name (clears that surface's L1)\n#   --force/-f   Skip confirmation\n```\n\n### Sessions",
+            "intent": null,
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "match_fingerprint": "f2585ed1a9f8ffe69bade4f4a85869690c663180a11cc20f5d4a1c41371c139d",
+            "occurrences": [
+              {
+                "file": "SKILL.md",
+                "start_line": 159,
+                "end_line": null,
+                "start_column": 17
+              }
+            ],
+            "surface": "instructions"
+          }
+        ],
+        "issues_included": 1,
+        "issues_truncated": false,
+        "analysis_completeness": {
+          "status": "complete_with_caveats",
+          "is_complete": true,
+          "coverage_percent": 100.0
+        },
+        "risk_recommendation": "SAFE"
+      },
+      {
+        "path": "deeptutor/skills/builtin/docx/SKILL.md",
+        "status": "complete",
+        "findings": 0,
+        "sha256": "66afa8c19a53db613ecdd7e45709210db66b8937638325b15c054e8df719f5f6",
+        "risk_score": 0,
+        "risk_severity": "LOW",
+        "issues": [],
+        "issues_included": 0,
+        "issues_truncated": false,
+        "analysis_completeness": {
+          "status": "complete_with_caveats",
+          "is_complete": true,
+          "coverage_percent": 100.0
+        },
+        "risk_recommendation": "SAFE"
+      },
+      {
+        "path": "deeptutor/skills/builtin/pdf/SKILL.md",
+        "status": "complete",
+        "findings": 1,
+        "sha256": "c950efb9d180879b978f765cfc0e6f217669231a62e618054ebff6df1002a8e3",
+        "risk_score": 7,
+        "risk_severity": "LOW",
+        "issues": [
+          {
+            "id": "EA2",
+            "finding_id": "finding-c31ddb5b54d5428faaaf42223736d31a",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "severity": "MEDIUM",
+            "confidence": 0.75,
+            "location": {
+              "file": "SKILL.md",
+              "start_line": 26,
+              "end_line": null,
+              "start_column": 268
+            },
+            "finding": "without asking",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "reopening, and validating the PDF in one call; later calls can revise the same\nrelative filename. Follow the turn's **User workspace** instructions for\nlocating inputs, output boundaries, and presenting the finished file.\nPreserve an explicitly requested quantity (such as 500 words) and verify the count in the output before finishing. If execution fails or the artifact is missing, diagnose stderr/root cause and change strategy; do not retry identical code or reduce the requested scope without asking.\n\n## Extract text and tables (pdfplumber)\n",
+            "intent": null,
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "match_fingerprint": "8dc77d3dce9ba1f2672e813265a1b1a0c8594866ef38a4e978bf4f4451795465",
+            "occurrences": [
+              {
+                "file": "SKILL.md",
+                "start_line": 26,
+                "end_line": null,
+                "start_column": 268
+              }
+            ],
+            "surface": "instructions"
+          }
+        ],
+        "issues_included": 1,
+        "issues_truncated": false,
+        "analysis_completeness": {
+          "status": "complete_with_caveats",
+          "is_complete": true,
+          "coverage_percent": 100.0
+        },
+        "risk_recommendation": "SAFE"
+      },
+      {
+        "path": "deeptutor/skills/builtin/pptx/SKILL.md",
+        "status": "complete",
+        "findings": 0,
+        "sha256": "72e6ecbc8b3194bfbd2d4230abbbd0df2e1f1bfaa5348f0b05b778475edfd009",
+        "risk_score": 0,
+        "risk_severity": "LOW",
+        "issues": [],
+        "issues_included": 0,
+        "issues_truncated": false,
+        "analysis_completeness": {
+          "status": "complete_with_caveats",
+          "is_complete": true,
+          "coverage_percent": 100.0
+        },
+        "risk_recommendation": "SAFE"
+      },
+      {
+        "path": "deeptutor/skills/builtin/skill-creator/SKILL.md",
+        "status": "complete",
+        "findings": 0,
+        "sha256": "158a8544c752c7aca824d74d51bd3d59b70e36369218d22b52424d4054109b18",
+        "risk_score": 0,
+        "risk_severity": "LOW",
+        "issues": [],
+        "issues_included": 0,
+        "issues_truncated": false,
+        "analysis_completeness": {
+          "status": "complete",
+          "is_complete": true,
+          "coverage_percent": 100.0
+        },
+        "risk_recommendation": "SAFE"
+      },
+      {
+        "path": "deeptutor/skills/builtin/xlsx/SKILL.md",
+        "status": "complete",
+        "findings": 0,
+        "sha256": "9f5e476f8692ff737bf3251d00e71e52e9b6a9f3837b78914f428022fba89868",
+        "risk_score": 0,
+        "risk_severity": "LOW",
+        "issues": [],
+        "issues_included": 0,
+        "issues_truncated": false,
+        "analysis_completeness": {
+          "status": "complete_with_caveats",
+          "is_complete": true,
+          "coverage_percent": 100.0
+        },
+        "risk_recommendation": "SAFE"
+      }
+    ]
+  },
+  "state": "needs_review",
+  "run_url": "https://github.com/lancea-aicareercoaching/team-skill-review/actions/runs/46472548317",
+  "contextual_evidence": {
+    "schema_version": 2,
+    "request_id": "scan-20261201-deeptutor-7a3f92c6b8",
+    "source_commit": "122cd9846e692fe8e5637815a626e906d4f7dc9c",
+    "codeql": {
+      "total_records": 499,
+      "included_records": 499,
+      "truncated": false,
+      "pages": [
+        {
+          "path": "evidence-codeql-000001.json",
+          "page": 1,
+          "count": 209,
+          "sha256": "985796a4e416b79fc54b2d6d0ed8c243ae189b63fb1f00e9f0b24a4379fd0f6a"
+        },
+        {
+          "path": "evidence-codeql-000002.json",
+          "page": 2,
+          "count": 218,
+          "sha256": "2ca53d9c096a81744c1ab69f0049a4b8ec24fb312c3a7f457f8211beb2e2ce76"
+        },
+        {
+          "path": "evidence-codeql-000003.json",
+          "page": 3,
+          "count": 72,
+          "sha256": "cc80c471550b53b43e612aab8a8b902861bee595dd159db7326fa16c20985636"
+        }
+      ],
+      "severity_counts": {
+        "unknown": 499
+      }
+    },
+    "osv": {
+      "total_records": 519,
+      "included_records": 519,
+      "truncated": false,
+      "pages": [
+        {
+          "path": "evidence-osv-000001.json",
+          "page": 1,
+          "count": 57,
+          "sha256": "4e1a04db8e0db56dcdc9fbd270a719b6036cffa94d5deb17fa145a372682f0ad"
+        },
+        {
+          "path": "evidence-osv-000002.json",
+          "page": 2,
+          "count": 58,
+          "sha256": "fb35c4769ca381848c5eb0baffd93ad919be16f5a6f66a02fb787daa98cf0d4e"
+        },
+        {
+          "path": "evidence-osv-000003.json",
+          "page": 3,
+          "count": 61,
+          "sha256": "0784d10f6e8c6d01eac2a4048bd8dd95ff933ab5a6fedddf84d627a7034df3dd"
+        },
+        {
+          "path": "evidence-osv-000004.json",
+          "page": 4,
+          "count": 71,
+          "sha256": "9558219f99d6311e30a7573fe991e8ec49b82b38cc9c98bb2a9807049528c40d"
+        },
+        {
+          "path": "evidence-osv-000005.json",
+          "page": 5,
+          "count": 72,
+          "sha256": "d4125eab518ac90d9a9648f15d22635e862cbdc023e534bea53a143dc3a58b5a"
+        },
+        {
+          "path": "evidence-osv-000006.json",
+          "page": 6,
+          "count": 69,
+          "sha256": "942a1f8ddf41f1d9c9c92ac6c7228b78cfb8dc53995a623d600c8d2737c539f2"
+        },
+        {
+          "path": "evidence-osv-000007.json",
+          "page": 7,
+          "count": 66,
+          "sha256": "bc759a59f33abf670d89b7c496a419064414d514372779b1c1262c98efd44ef6"
+        },
+        {
+          "path": "evidence-osv-000008.json",
+          "page": 8,
+          "count": 63,
+          "sha256": "bc50447cfefde715fe748b38868d54077d9031cdb1e8eb430468325ec8990ded"
+        },
+        {
+          "path": "evidence-osv-000009.json",
+          "page": 9,
+          "count": 2,
+          "sha256": "036d004baba06c4bc07b60c0020eb8de144b91e66db14ac94eecf4d9d1ef44e9"
+        }
+      ],
+      "severity_counts": {
+        "critical": 12,
+        "high": 129,
+        "unknown": 326,
+        "low": 52
+      }
+    },
+    "limitations": [
+      "Scanner-reported evidence, not a determination of exploitability.",
+      "Missing severity, affected ranges or dependency groups remain unknown.",
+      "Truncated evidence does not establish clearance.",
+      "Dependency declarations do not establish installed runtime versions."
+    ]
+  },
+  "advisory": "Findings require review",
+  "advisory_reason": "The configured checks reported unresolved findings. See the analyzer results below.",
+  "deployment_eligibility": "blocked",
+  "triage": {
+    "codeql_unique_rule_locations": 474,
+    "codeql_levels": {
+      "unknown": 474
+    },
+    "codeql_examples": [
+      {
+        "rule": "js/redos",
+        "level": "unknown",
+        "file": "candidate/web/lib/latex-normalize.ts",
+        "line": 29,
+        "message": "This part of the regular expression may cause exponential backtracking on strings containing many repetitions of '\\\\#'."
+      },
+      {
+        "rule": "js/redos",
+        "level": "unknown",
+        "file": "candidate/web/lib/markdown-display.ts",
+        "line": 147,
+        "message": "This part of the regular expression may cause exponential backtracking on strings containing many repetitions of '\\\\#'."
+      },
+      {
+        "rule": "js/incomplete-sanitization",
+        "level": "unknown",
+        "file": "candidate/web/lib/latex.ts",
+        "line": 251,
+        "message": "This does not escape backslash characters in the input."
+      },
+      {
+        "rule": "js/incomplete-multi-character-sanitization",
+        "level": "unknown",
+        "file": "candidate/web/lib/markdown-display.ts",
+        "line": 281,
+        "message": "This string may still contain [<script](1), which may cause an HTML element injection vulnerability."
+      },
+      {
+        "rule": "js/incomplete-multi-character-sanitization",
+        "level": "unknown",
+        "file": "candidate/web/lib/markdown-display.ts",
+        "line": 1008,
+        "message": "This string may still contain [<script](1), which may cause an HTML element injection vulnerability."
+      },
+      {
+        "rule": "js/incomplete-multi-character-sanitization",
+        "level": "unknown",
+        "file": "candidate/web/tests/reading-inline-markdown.test.ts",
+        "line": 16,
+        "message": "This string may still contain [<script](1), which may cause an HTML element injection vulnerability."
+      },
+      {
+        "rule": "js/double-escaping",
+        "level": "unknown",
+        "file": "candidate/web/tests/reading-inline-markdown.test.ts",
+        "line": 16,
+        "message": "This replacement may produce '&' characters that are double-unescaped [here](1)."
+      },
+      {
+        "rule": "js/insufficient-password-hash",
+        "level": "unknown",
+        "file": "candidate/packages/chat-engine/src/providers/limits.ts",
+        "line": 45,
+        "message": "Password from [an access to apiKey](1) is hashed insecurely."
+      },
+      {
+        "rule": "js/xss-through-dom",
+        "level": "unknown",
+        "file": "candidate/web/components/settings/ServicePreviewPanel.tsx",
+        "line": 227,
+        "message": "[DOM text](1) is reinterpreted as HTML without escaping meta-characters."
+      },
+      {
+        "rule": "js/xss-through-dom",
+        "level": "unknown",
+        "file": "candidate/web/features/notes/components/AddToNote.tsx",
+        "line": 118,
+        "message": "[DOM text](1) is reinterpreted as HTML without escaping meta-characters."
+      },
+      {
+        "rule": "js/insecure-randomness",
+        "level": "unknown",
+        "file": "candidate/web/app/(workspace)/partners/groups/%5BgroupId%5D/page.tsx",
+        "line": 51,
+        "message": "This uses a cryptographically insecure random number generated at [Math.random()](1) in a security context.\nThis uses a cryptographically insecure random number generated at [Math.random()](2) in a security context."
+      },
+      {
+        "rule": "js/insecure-randomness",
+        "level": "unknown",
+        "file": "candidate/web/app/(workspace)/partners/%5BpartnerId%5D/page.tsx",
+        "line": 103,
+        "message": "This uses a cryptographically insecure random number generated at [Math.random()](1) in a security context."
+      },
+      {
+        "rule": "js/insecure-randomness",
+        "level": "unknown",
+        "file": "candidate/web/app/(workspace)/partners/%5BpartnerId%5D/page.tsx",
+        "line": 104,
+        "message": "This uses a cryptographically insecure random number generated at [Math.random()](1) in a security context."
+      },
+      {
+        "rule": "js/incomplete-url-scheme-check",
+        "level": "unknown",
+        "file": "candidate/web/components/visualize/VisualizationViewer.tsx",
+        "line": 327,
+        "message": "This check does not consider vbscript:."
+      },
+      {
+        "rule": "js/file-system-race",
+        "level": "unknown",
+        "file": "candidate/apps/desktop/scripts/seal-runtime.mjs",
+        "line": 27,
+        "message": "The file may have changed since it [was checked](1)."
+      }
+    ],
+    "osv_distinct_vulnerability_ids": 386,
+    "osv_examples": [
+      {
+        "id": "GHSA-22hg-r758-rrw9",
+        "packages": [
+          "pillow"
+        ]
+      },
+      {
+        "id": "GHSA-238p-pmpm-9mq7",
+        "packages": [
+          "katex"
+        ]
+      },
+      {
+        "id": "GHSA-24c4-3p7v-29cm",
+        "packages": [
+          "aiohttp"
+        ]
+      },
+      {
+        "id": "GHSA-24rc-8hj2-v98c",
+        "packages": [
+          "pillow"
+        ]
+      },
+      {
+        "id": "GHSA-254f-3936-288h",
+        "packages": [
+          "pillow"
+        ]
+      },
+      {
+        "id": "GHSA-27h8-gf7j-v5hc",
+        "packages": [
+          "pillow"
+        ]
+      },
+      {
+        "id": "GHSA-2883-xcg3-v3hh",
+        "packages": [
+          "js-yaml"
+        ]
+      },
+      {
+        "id": "GHSA-28qf-cpwq-vmc2",
+        "packages": [
+          "aiohttp"
+        ]
+      },
+      {
+        "id": "GHSA-2fqr-mr3j-6wp8",
+        "packages": [
+          "aiohttp"
+        ]
+      },
+      {
+        "id": "GHSA-2g87-pp6c-29x5",
+        "packages": [
+          "aiohttp"
+        ]
+      },
+      {
+        "id": "GHSA-2gqq-gqf2-x968",
+        "packages": [
+          "undici"
+        ]
+      },
+      {
+        "id": "GHSA-2jfj-6hjv-fm6j",
+        "packages": [
+          "undici"
+        ]
+      },
+      {
+        "id": "GHSA-2jhm-w3mp-jcwr",
+        "packages": [
+          "nltk"
+        ]
+      },
+      {
+        "id": "GHSA-2m5v-pch6-74hx",
+        "packages": [
+          "undici"
+        ]
+      },
+      {
+        "id": "GHSA-2v8p-3f2j-5mp7",
+        "packages": [
+          "mermaid"
+        ]
+      }
+    ],
+    "embedded_skill_findings": 2
+  },
+  "advisory_scope": "Advisory assessment of configured static checks only; never automatic installation or publication.",
+  "distribution_verification": {
+    "scan_id": "scan-20261201-deeptutor-7a3f92c6b8",
+    "source_commit": "122cd9846e692fe8e5637815a626e906d4f7dc9c",
+    "repository": "HKUDS/DeepTutor",
+    "status": "screened_no_pattern_matches",
+    "limitations": [
+      "Pattern-based screening is not proof of absence of secrets, private data or malware.",
+      "Redistribution rights and uncertain content require evidence-based review; no candidate code executed."
+    ],
+    "flags": [],
+    "archive_sha256": "6068a9d43cfc09d2176b3fc99b2d1f02ac6debcfceac7003dd3b679c106840db",
+    "license_files": [
+      "LICENSE"
+    ],
+    "files_examined": 4679
+  }
+}

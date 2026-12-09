@@ -1,0 +1,30 @@
+{
+  "reviewer": "Claude (automated investigation, V2 experiment) - citations verified by the engine",
+  "source_commit": "122cd9846e692fe8e5637815a626e906d4f7dc9c",
+  "entries": [
+    {
+      "key": "GHSA-3qf3-8w2g-rqmx:PyPI/python-jose@3.5.0",
+      "disposition": "not_applicable",
+      "rationale": "The advisory is an algorithm-confusion bypass that needs the verifier to hold an asymmetric (DER-encoded) public key. DeepTutor signs and verifies JWTs only with a server-side HMAC secret and a fixed HS256 allow-list, and its JWE tickets use direct symmetric encryption ('dir'), so the vulnerable path is not used.",
+      "evidence": [
+        {"path": "deeptutor/services/auth.py", "lines": [55, 55], "contains": "_ALGORITHM = \"HS256\""},
+        {"path": "deeptutor/services/auth.py", "lines": [318, 318], "contains": "algorithms=[_ALGORITHM]"},
+        {"path": "deeptutor/multi_user/session_handoff.py", "lines": [161, 165], "contains": "algorithm=\"dir\""}
+      ]
+    },
+    {
+      "key": "PYSEC-2026-4298:PyPI/python-jose@3.5.0",
+      "disposition": "not_applicable",
+      "rationale": "Same vulnerability as GHSA-3qf3-8w2g-rqmx (alias); same evidence.",
+      "evidence": [
+        {"path": "deeptutor/services/auth.py", "lines": [318, 318], "contains": "algorithms=[_ALGORITHM]"}
+      ]
+    },
+    {
+      "key": "GHSA-3qf3-8w2g-rqmx:PyPI/python-jose@3.5.0-INVALID",
+      "disposition": "false_positive",
+      "rationale": "Deliberately invalid entry to prove that unknown keys are rejected.",
+      "evidence": [{"path": "deeptutor/services/auth.py", "lines": [1, 1], "contains": "this text is not there"}]
+    }
+  ]
+}

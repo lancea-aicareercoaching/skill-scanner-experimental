@@ -1,0 +1,236 @@
+name: V2 scan software program
+# Start from GitHub's web UI: Actions > "V2 scan software program" > Run workflow,
+# or add requests/scan/<scan-id>.json with {"repository_url": "...", "ref": "optional"}.
+on:
+  push:
+    branches: [main]
+    paths: ['requests/scan/*.json']
+  workflow_dispatch:
+    inputs:
+      request_id:
+        description: Unique lowercase scan ID, e.g. scan-20261209-black-01
+        required: true
+        type: string
+      repository_url:
+        description: Public GitHub repository root URL
+        required: true
+        type: string
+      ref:
+        description: Branch, tag or commit (HEAD = default branch)
+        required: false
+        default: HEAD
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: v2-scan-${{ github.run_id }}
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      request_id: ${{ steps.req.outputs.request_id }}
+      repository: ${{ steps.req.outputs.repository }}
+      source_commit: ${{ steps.req.outputs.source_commit }}
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with: {fetch-depth: 2, persist-credentials: false}
+      - name: Validate request and pin the source commit
+        id: req
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+          SCAN_REQUEST_ID: ${{ inputs.request_id }}
+          SCAN_REPOSITORY_URL: ${{ inputs.repository_url }}
+          SCAN_REF: ${{ inputs.ref }}
+        run: pip install --quiet packaging==26.0 && python3 pipeline/v2_scan.py validate
+      - name: Licence and content screening (unchanged V1 policy)
+        env:
+          REQUEST_ID: ${{ steps.req.outputs.request_id }}
+          SOURCE_COMMIT: ${{ steps.req.outputs.source_commit }}
+          SOURCE_REPOSITORY: ${{ steps.req.outputs.repository }}
+        run: |
+          python3 pipeline/distribution_check.py
+          mv "program-results/$REQUEST_ID/distribution.json" "v2-results/$REQUEST_ID/distribution.json"
+      - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with: {name: 'v2-${{ github.run_id }}-request', path: v2-results/, retention-days: 7}
+
+  codeql:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      status: ${{ steps.final.outputs.status }}
+      languages: ${{ steps.lang.outputs.languages }}
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with: {persist-credentials: false}
+      - name: Check out pinned candidate as data
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          repository: ${{ needs.prepare.outputs.repository }}
+          ref: ${{ needs.prepare.outputs.source_commit }}
+          path: candidate
+          submodules: false
+          lfs: false
+          persist-credentials: false
+      - name: Detect languages (no candidate code runs)
+        id: lang
+        run: |
+          python3 - <<'PY'
+          import os, subprocess, pathlib
+          files = subprocess.check_output(["git","-C","candidate","ls-files","-z"]).decode("utf-8","surrogateescape").split("\0")
+          ext = {pathlib.PurePosixPath(p).suffix.lower() for p in files if p}
+          m = [("python",{".py",".pyw"}),("javascript-typescript",{".js",".jsx",".mjs",".cjs",".ts",".tsx",".mts",".cts"}),
+               ("ruby",{".rb"}),("java-kotlin",{".java",".kt"}),("csharp",{".cs"})]
+          langs = [n for n, e in m if ext & e]
+          open(os.environ["GITHUB_OUTPUT"],"a").write("languages="+",".join(langs)+"\n")
+          PY
+      - name: Initialize CodeQL (build-mode none; candidate is never built)
+        id: init
+        if: steps.lang.outputs.languages != ''
+        continue-on-error: true
+        uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ steps.lang.outputs.languages }}
+          build-mode: none
+          config: |
+            paths: [candidate/**]
+            queries: [{uses: security-extended}]
+      - name: Analyze
+        id: analyze
+        if: steps.init.outcome == 'success'
+        continue-on-error: true
+        uses: github/codeql-action/analyze@v4
+        with:
+          upload: never
+          output: v2-results/${{ needs.prepare.outputs.request_id }}/sarif
+      - name: Record status
+        id: final
+        if: always()
+        env: {I: '${{ steps.init.outcome }}', A: '${{ steps.analyze.outcome }}', L: '${{ steps.lang.outputs.languages }}'}
+        run: |
+          if [ -z "$L" ]; then echo status=not_applicable >> "$GITHUB_OUTPUT"
+          elif [ "$I" = success ] && [ "$A" = success ]; then echo status=success >> "$GITHUB_OUTPUT"
+          else echo status=incomplete >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        if: always()
+        with: {name: 'v2-${{ github.run_id }}-codeql', path: v2-results/, if-no-files-found: ignore, retention-days: 7}
+
+  osv:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      status: ${{ steps.osv.outputs.status }}
+    steps:
+      - name: Check out pinned candidate as data
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          repository: ${{ needs.prepare.outputs.repository }}
+          ref: ${{ needs.prepare.outputs.source_commit }}
+          path: candidate
+          submodules: false
+          lfs: false
+          persist-credentials: false
+      - name: Install pinned OSV-Scanner (official tool, not candidate)
+        id: install
+        continue-on-error: true
+        run: go install github.com/google/osv-scanner/v2/cmd/osv-scanner@v2.7.1 && echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: Scan dependency inventories
+        id: osv
+        if: steps.install.outcome == 'success'
+        env: {REQUEST_ID: '${{ needs.prepare.outputs.request_id }}'}
+        run: |
+          mkdir -p "v2-results/$REQUEST_ID"
+          set +e
+          osv-scanner scan source --format=json --output-file "v2-results/$REQUEST_ID/osv.json" -r candidate
+          code=$?
+          if [ $code -eq 0 ]; then s=success
+          elif [ $code -eq 1 ] && [ -s "v2-results/$REQUEST_ID/osv.json" ]; then s=findings
+          elif [ $code -eq 128 ]; then s=no_inventory
+          else s=incomplete; fi
+          echo "osv-scanner exit $code -> $s"
+          echo status=$s >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        if: always()
+        with: {name: 'v2-${{ github.run_id }}-osv', path: v2-results/, if-no-files-found: ignore, retention-days: 7}
+
+  embedded_skills:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      status: ${{ steps.skills.outcome }}
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with: {persist-credentials: false}
+      - name: Check out pinned candidate as data
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          repository: ${{ needs.prepare.outputs.repository }}
+          ref: ${{ needs.prepare.outputs.source_commit }}
+          path: candidate
+          submodules: false
+          lfs: false
+          persist-credentials: false
+      - name: Install pinned SkillSpector (same commit as V1)
+        id: install
+        continue-on-error: true
+        run: |
+          python3 -m venv "$RUNNER_TEMP/ss"
+          "$RUNNER_TEMP/ss/bin/pip" install --quiet "git+https://github.com/NVIDIA/skillspector.git@a09091e0ebf6c96ff327457529d7b0d372125884"
+          echo "$RUNNER_TEMP/ss/bin" >> "$GITHUB_PATH"
+      - name: Scan embedded skill folders
+        id: skills
+        if: steps.install.outcome == 'success'
+        continue-on-error: true
+        env: {REQUEST_ID: '${{ needs.prepare.outputs.request_id }}'}
+        run: python3 pipeline/embedded_skills.py
+      - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        if: always()
+        with: {name: 'v2-${{ github.run_id }}-skills', path: v2-results/, if-no-files-found: ignore, retention-days: 7}
+
+  assess:
+    needs: [prepare, codeql, osv, embedded_skills]
+    if: always() && needs.prepare.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with: {fetch-depth: 0}
+      - name: Check out pinned candidate as data (read only, never executed)
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          repository: ${{ needs.prepare.outputs.repository }}
+          ref: ${{ needs.prepare.outputs.source_commit }}
+          path: .candidate
+          submodules: false
+          lfs: false
+          persist-credentials: false
+      - uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3
+        with: {pattern: 'v2-${{ github.run_id }}-*', merge-multiple: true, path: v2-results}
+      - name: Build evidence report (fixed CodeQL/OSV evidence capture)
+        env:
+          REQUEST_ID: ${{ needs.prepare.outputs.request_id }}
+          CODEQL_STATUS: ${{ needs.codeql.outputs.status }}
+          CODEQL_LANGUAGES: ${{ needs.codeql.outputs.languages }}
+          OSV_STATUS: ${{ needs.osv.outputs.status }}
+          EMBEDDED_STATUS: ${{ needs.embedded_skills.outputs.status }}
+        run: pip install --quiet packaging==26.0 && python3 pipeline/v2_scan.py summarize
+      - name: Automated investigation and decision (V2 engine)
+        env: {REQUEST_ID: '${{ needs.prepare.outputs.request_id }}'}
+        run: |
+          rm -rf "v2-results/$REQUEST_ID/sarif-raw" && mkdir -p "results/$REQUEST_ID"
+          cp -r "v2-results/$REQUEST_ID/." "results/$REQUEST_ID/"
+          python3 -m scanner_v2 "results/$REQUEST_ID" --out "results/$REQUEST_ID" --source-dir .candidate
+          cat "results/$REQUEST_ID/decision-v2.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Save results to this private repository
+        env: {REQUEST_ID: '${{ needs.prepare.outputs.request_id }}'}
+        run: |
+          git config user.name "skill-scanner-v2-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "results/$REQUEST_ID"
+          git commit -m "V2 scan result $REQUEST_ID"
+          for i in 1 2 3; do git pull --rebase --quiet origin main && git push origin HEAD:main && exit 0; sleep 5; done; exit 1

@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "target_kind": "software_program",
+  "request_id": "scan-20261201-deeptutor-7a3f92c6b8",
+  "repository_url": "https://github.com/HKUDS/DeepTutor",
+  "source_commit": "122cd9846e692fe8e5637815a626e906d4f7dc9c",
+  "scan_mode": "static_code_and_dependency",
+  "state": "needs_review",
+  "codeql": {
+    "status": "success",
+    "sarif_findings": 499
+  },
+  "osv": {
+    "status": "findings",
+    "vulnerabilities": 519,
+    "sources_checked": 5
+  },
+  "antivirus_included": false,
+  "review_required": true,
+  "publication_approved": false,
+  "embedded_skills": {
+    "status": "complete",
+    "discovered_count": 6,
+    "selected_count": 6,
+    "findings": 2
+  },
+  "pipeline_version": "program-v4",
+  "report_path": "scans/results/scan-20261201-deeptutor-7a3f92c6b8/report.json",
+  "run_url": "https://github.com/lancea-aicareercoaching/team-skill-review/actions/runs/46472548317",
+  "advisory": "Findings require review",
+  "advisory_reason": "The configured checks reported unresolved findings. See the analyzer results below.",
+  "deployment_eligibility": "blocked",
+  "triage": {
+    "codeql_unique_rule_locations": 474,
+    "osv_distinct_vulnerability_ids": 386,
+    "embedded_skill_findings": 2
+  },
+  "contextual_evidence_version": 2,
+  "distribution_verification": {
+    "scan_id": "scan-20261201-deeptutor-7a3f92c6b8",
+    "source_commit": "122cd9846e692fe8e5637815a626e906d4f7dc9c",
+    "repository": "HKUDS/DeepTutor",
+    "status": "screened_no_pattern_matches",
+    "limitations": [
+      "Pattern-based screening is not proof of absence of secrets, private data or malware.",
+      "Redistribution rights and uncertain content require evidence-based review; no candidate code executed."
+    ],
+    "flags": [],
+    "archive_sha256": "6068a9d43cfc09d2176b3fc99b2d1f02ac6debcfceac7003dd3b679c106840db",
+    "license_files": [
+      "LICENSE"
+    ],
+    "files_examined": 4679
+  }
+}

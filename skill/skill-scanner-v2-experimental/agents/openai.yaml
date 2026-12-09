@@ -1,0 +1,7 @@
+interface:
+  display_name: Skill Scanner V2 - Experimental
+  short_description: Experimental scanner. Runs CodeQL/OSV/SkillSpector in a private GitHub repo, investigates findings automatically and returns one deterministic recommendation with a verified ledger. Never installs or publishes candidates.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: false

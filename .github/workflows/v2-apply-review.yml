@@ -1,0 +1,45 @@
+name: V2 apply review ledger
+# Add reviews/<scan-id>/<any-name>.json (a review ledger with source citations).
+# The engine verifies every citation against the pinned source and re-decides.
+on:
+  push:
+    branches: [main]
+    paths: ['reviews/*/*.json']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with: {fetch-depth: 2}
+      - name: Locate ledger and evidence
+        run: |
+          f=$(git diff-tree --no-commit-id --name-only --diff-filter=AM -r "$GITHUB_SHA" | grep -E '^reviews/[a-z0-9-]+/[A-Za-z0-9_.-]+\.json$' | head -1)
+          test -n "$f" || { echo "no ledger"; exit 1; }
+          scan=$(echo "$f" | cut -d/ -f2)
+          if [ -f "results/$scan/result.json" ]; then ev="results/$scan"; out="results/$scan"
+          elif [ -f "results/v1-assessed/$scan/v1-evidence/result.json" ]; then ev="results/v1-assessed/$scan/v1-evidence"; out="results/v1-assessed/$scan"
+          else echo "no saved evidence for $scan"; exit 1; fi
+          repo=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["repository_url"].removeprefix("https://github.com/"))' "$ev/result.json")
+          sha=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["source_commit"])' "$ev/result.json")
+          printf 'LEDGER=%s\nEV=%s\nOUT=%s\nCAND_REPO=%s\nCAND_SHA=%s\nSCAN=%s\n' "$f" "$ev" "$out" "$repo" "$sha" "$scan" >> "$GITHUB_ENV"
+      - name: Check out pinned candidate as data
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          repository: ${{ env.CAND_REPO }}
+          ref: ${{ env.CAND_SHA }}
+          path: .candidate
+          submodules: false
+          lfs: false
+          persist-credentials: false
+      - name: Re-decide with verified ledger
+        run: |
+          pip install --quiet packaging==26.0
+          python3 -m scanner_v2 "$EV" --out "$OUT" --source-dir .candidate --review-ledger "$LEDGER"
+          cat "$OUT/decision-v2.md" >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "skill-scanner-v2-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT" && git commit -m "V2 decision for $SCAN with review ledger $LEDGER"
+          for i in 1 2 3; do git pull --rebase --quiet origin main && git push origin HEAD:main && exit 0; sleep 5; done; exit 1

@@ -1,0 +1,63 @@
+name: V2 scan AI skill
+# Actions > "V2 scan AI skill" > Run workflow. Scans one skill folder with pinned SkillSpector
+# (static, no LLM) and applies the V2 decision engine. Candidate files are data only.
+on:
+  workflow_dispatch:
+    inputs:
+      request_id: {description: 'Unique lowercase ID, e.g. scan-20261209-teachme-01', required: true, type: string}
+      repository_url: {description: 'Public GitHub repository root URL', required: true, type: string}
+      ref: {description: 'Branch, tag or commit', required: false, default: HEAD, type: string}
+      skill_path: {description: 'Folder containing SKILL.md (. for root)', required: true, type: string}
+permissions:
+  contents: write
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+      - id: req
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+          SCAN_REQUEST_ID: ${{ inputs.request_id }}
+          SCAN_REPOSITORY_URL: ${{ inputs.repository_url }}
+          SCAN_REF: ${{ inputs.ref }}
+          SCAN_SKILL_PATH: ${{ inputs.skill_path }}
+        run: python3 pipeline/skill_scan.py validate
+      - name: Check out pinned candidate as data
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          repository: ${{ steps.req.outputs.repository }}
+          ref: ${{ steps.req.outputs.source_commit }}
+          path: .candidate
+          submodules: false
+          lfs: false
+          persist-credentials: false
+      - name: Install pinned SkillSpector (same commit as V1)
+        run: |
+          python3 -m venv "$RUNNER_TEMP/ss" && "$RUNNER_TEMP/ss/bin/pip" install --quiet packaging==26.0 "git+https://github.com/NVIDIA/skillspector.git@a09091e0ebf6c96ff327457529d7b0d372125884"
+      - name: Scan the selected folder (bounded copy, symlinks rejected)
+        env: {REQUEST_ID: '${{ steps.req.outputs.request_id }}', SKILL_PATH: '${{ steps.req.outputs.skill_path }}'}
+        run: |
+          set -eu
+          test -f ".candidate/$SKILL_PATH/SKILL.md" || { echo "SKILL.md not found at $SKILL_PATH"; exit 1; }
+          mkdir -p "v2-results/$REQUEST_ID" "$RUNNER_TEMP/skill"
+          (cd ".candidate/$SKILL_PATH" && find . -type f -not -path './.git/*' | head -150 | tar -cf - -T - ) | tar -xf - -C "$RUNNER_TEMP/skill"
+          set +e
+          "$RUNNER_TEMP/ss/bin/skillspector" scan "$RUNNER_TEMP/skill" --no-llm --format json --output "v2-results/$REQUEST_ID/skillspector.json"
+          echo "skillspector exit $?"
+      - name: Decide
+        env:
+          REQUEST_ID: ${{ steps.req.outputs.request_id }}
+          REPOSITORY: ${{ steps.req.outputs.repository }}
+          SOURCE_COMMIT: ${{ steps.req.outputs.source_commit }}
+          SKILL_PATH: ${{ steps.req.outputs.skill_path }}
+        run: |
+          python3 pipeline/skill_scan.py wrap
+          mkdir -p results && cp -r "v2-results/$REQUEST_ID" "results/$REQUEST_ID"
+          "$RUNNER_TEMP/ss/bin/python" -m scanner_v2 "results/$REQUEST_ID" --out "results/$REQUEST_ID"
+          cat "results/$REQUEST_ID/decision-v2.md" >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "skill-scanner-v2-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "results/$REQUEST_ID" && git commit -m "V2 skill scan $REQUEST_ID"
+          for i in 1 2 3; do git pull --rebase --quiet origin main && git push origin HEAD:main && exit 0; sleep 5; done; exit 1

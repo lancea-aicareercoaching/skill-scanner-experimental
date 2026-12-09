@@ -1,0 +1,15 @@
+{
+  "status": "advisory_eligible",
+  "policy": "bounded-advisory-v1",
+  "scan_id": "scan-20261201-deeptutor-7a3f92c6b8",
+  "source_commit": "122cd9846e692fe8e5637815a626e906d4f7dc9c",
+  "archive_sha256": "6068a9d43cfc09d2176b3fc99b2d1f02ac6debcfceac7003dd3b679c106840db",
+  "license": "Apache-2.0",
+  "license_blob": "ae1dbfc5e74c6c9ebb3e46ea9ea8dde8a4a04ed8",
+  "scope": "Unapproved public source only; retain all notices; no installation clearance",
+  "limitations": [
+    "Pattern-based screening is not proof of absence of secrets, private data or malware.",
+    "Redistribution rights and uncertain content require evidence-based review; no candidate code executed."
+  ],
+  "basis": "Existing recorded bounded screening with no flags and pinned Apache-2.0 license text. Security findings remain unresolved; not malware clearance."
+}

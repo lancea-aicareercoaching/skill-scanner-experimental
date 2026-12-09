@@ -1,0 +1,6 @@
+.cache/
+__pycache__/
+*.pyc
+.candidate/
+v2-results/
+program-results/

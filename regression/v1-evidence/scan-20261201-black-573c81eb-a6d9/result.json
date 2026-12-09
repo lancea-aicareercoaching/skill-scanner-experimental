@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "target_kind": "software_program",
+  "request_id": "scan-20261201-black-573c81eb-a6d9",
+  "repository_url": "https://github.com/psf/black",
+  "source_commit": "573c81eb4628d376165c6c4f6e2893801c150d0f",
+  "scan_mode": "static_code_and_dependency",
+  "state": "incomplete",
+  "codeql": {
+    "status": "success",
+    "sarif_findings": 4
+  },
+  "osv": {
+    "status": "incomplete",
+    "vulnerabilities": null
+  },
+  "antivirus_included": false,
+  "review_required": true,
+  "publication_approved": false,
+  "embedded_skills": {
+    "status": "none_found",
+    "discovered_count": 0,
+    "selected_count": 0,
+    "findings": 0
+  },
+  "pipeline_version": "program-v4",
+  "report_path": "scans/results/scan-20261201-black-573c81eb-a6d9/report.json",
+  "run_url": "https://github.com/lancea-aicareercoaching/team-skill-review/actions/runs/46630142375",
+  "advisory": "Scan coverage incomplete",
+  "advisory_reason": "One or more configured checks had missing, failed, or limited evidence.",
+  "deployment_eligibility": "blocked",
+  "triage": {
+    "codeql_unique_rule_locations": 4,
+    "osv_distinct_vulnerability_ids": 0,
+    "embedded_skill_findings": 0
+  },
+  "contextual_evidence_version": 2,
+  "distribution_verification": {
+    "scan_id": "scan-20261201-black-573c81eb-a6d9",
+    "source_commit": "573c81eb4628d376165c6c4f6e2893801c150d0f",
+    "repository": "psf/black",
+    "status": "screened_no_pattern_matches",
+    "limitations": [
+      "Pattern-based screening is not proof of absence of secrets, private data or malware.",
+      "Redistribution rights and uncertain content require evidence-based review; no candidate code executed."
+    ],
+    "flags": [],
+    "archive_sha256": "90a262524f38bcb9df0d59de1613db4f48c63edcba728d4a7577dffcfa0f870c",
+    "license_files": [
+      "LICENSE"
+    ],
+    "license_blob_ids": {
+      "LICENSE": "7a9b891f713e1d0a522f042a28f28ba0c5f390d4"
+    },
+    "files_examined": 579
+  }
+}
