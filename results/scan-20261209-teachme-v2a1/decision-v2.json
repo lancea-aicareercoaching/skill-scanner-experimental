@@ -1,0 +1,50 @@
+{
+ "engine_version": "2.0.0-exp.1",
+ "assessed_at": "2026-12-09T15:26:42+00:00",
+ "scan_id": "scan-20261209-teachme-v2a1",
+ "target_kind": "ai_skill",
+ "repository_url": "https://github.com/doodledood/manifest-dev",
+ "source_commit": "10fcc17a274432a871b39fd4b4ec516ea9bf10bb",
+ "skill_path": "claude-plugins/manifest-dev-tools/skills/teach-me",
+ "original_evidence": {
+  "folder": "results/scan-20261209-teachme-v2a1",
+  "sha256": {
+   "report.json": "045efb5dc8da5574365ea722b10b499955456ee56c535f3354b2ecb90a6f8b28",
+   "result.json": "ad033626299a169d8dc9f72df62153f8072100d66d1b41b5abe00f57f3af7568"
+  },
+  "pages_verified": 0,
+  "problems": []
+ },
+ "v1": {
+  "state": "no_findings",
+  "advisory": null,
+  "deployment_eligibility": null,
+  "recommendation": null
+ },
+ "coverage": [],
+ "notes": [
+  "AI skill: SkillSpector static analysis of the selected folder only"
+ ],
+ "decision": {
+  "policy": "decision-policy-v2-exp",
+  "recommendation": "Okay to install",
+  "recommendation_key": "okay",
+  "reason_code": "no_unresolved_risk_in_scope",
+  "disposition_counts": {},
+  "material_coverage_gaps": [],
+  "nonmaterial_limitations": [],
+  "investigation_required": []
+ },
+ "severity_before": {},
+ "severity_after": {},
+ "severity_after_groups": {},
+ "ledger": [],
+ "candidate_files_read_as_text": [],
+ "limitations": [
+  "Static evidence only; no candidate code executed or installed.",
+  "Dispositions are automated and evidence-bounded; probable_material is not a confirmed exploit.",
+  "Default-install versions reflect registry state at assessment time.",
+  "Path context is heuristic and recorded per finding."
+ ],
+ "provenance": []
+}

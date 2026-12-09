@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "request_id": "scan-20261209-teachme-v2a1",
+  "target_kind": "ai_skill",
+  "pipeline_version": "skill-v2exp",
+  "repository_url": "https://github.com/doodledood/manifest-dev",
+  "source_commit": "10fcc17a274432a871b39fd4b4ec516ea9bf10bb",
+  "skill_path": "claude-plugins/manifest-dev-tools/skills/teach-me",
+  "state": "no_findings",
+  "inspection": {
+    "status": "complete",
+    "is_complete": true,
+    "coverage_percent": 100.0
+  },
+  "finding_count": 0,
+  "risk_assessment": {
+    "score": 0,
+    "severity": "LOW",
+    "recommendation": "SAFE",
+    "max_issue_severity": "NONE"
+  },
+  "scanner_commit": "a09091e0ebf6c96ff327457529d7b0d372125884",
+  "run_url": "https://github.com/lancea-aicareercoaching/skill-scanner-experimental/actions/runs/48336222664"
+}
