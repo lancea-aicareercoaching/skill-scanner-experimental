@@ -1,7 +1,7 @@
 # Proceed with caution
 
 **Target:** https://github.com/HKUDS/DeepTutor @ `122cd9846e692fe8e5637815a626e906d4f7dc9c`
-**Scan:** `scan-20261209-deeptutor-v2a1` · engine 2.0.0-exp.1 · reason `unresolved_material_uncertainty`
+**Scan:** `scan-20261209-deeptutor-v2a1` · engine 2.0.0-exp.2 · reason `confirmed_material_risk_with_required_mitigation`
 
 **V1 record:** state `needs_review`, advisory “None”, V1 recommendation: not recorded
 
@@ -9,39 +9,38 @@
 
 | Disposition | Groups |
 |---|---|
-| not_applicable | 327 |
+| not_applicable | 343 |
 | nonblocking_concern | 138 |
 | duplicate | 119 |
-| probable_material | 84 |
-| unresolved | 18 |
+| false_positive | 53 |
+| probable_material | 14 |
+| confirmed_risk | 12 |
+| unresolved | 8 |
 
 ## Material or unresolved items (first 25)
 
-- **probable_material** · critical · `py/command-line-injection@deeptutor/services/parsing/engines/mineru/models.py` — high-precision dataflow alert from an untrusted source in runtime code
-- **probable_material** · critical · `py/command-line-injection@deeptutor/services/sandbox/runner/server.py` — high-precision dataflow alert from an untrusted source in runtime code
-- **probable_material** · critical · `py/full-ssrf@deeptutor/services/llm/local_provider.py` — high-precision dataflow alert from an untrusted source in runtime code
-- **probable_material** · high · `js/insufficient-password-hash@packages/chat-engine/src/providers/limits.ts` — high-precision dataflow alert from an untrusted source in runtime code
-- **probable_material** · high · `js/insecure-randomness@web/app/(workspace)/partners/groups/%5BgroupId%5D/page.tsx` — high-precision dataflow alert from an untrusted source in runtime code
-- **probable_material** · high · `js/insecure-randomness@web/app/(workspace)/partners/%5BpartnerId%5D/page.tsx` — high-precision dataflow alert from an untrusted source in runtime code
 - **probable_material** · high · `js/xss-through-dom@web/components/settings/ServicePreviewPanel.tsx` — high-precision dataflow alert from an untrusted source in runtime code
 - **probable_material** · high · `js/xss-through-dom@web/features/notes/components/AddToNote.tsx` — high-precision dataflow alert from an untrusted source in runtime code
-- **probable_material** · high · `py/path-injection@deeptutor/knowledge/add_documents.py` — high-precision dataflow alert from an untrusted source in runtime code
-- **probable_material** · high · `py/path-injection@deeptutor/services/parsing/engines/mineru/backend.py` — high-precision dataflow alert from an untrusted source in runtime code
-- **probable_material** · high · `py/path-injection@deeptutor/services/workspace/catalog.py` — high-precision dataflow alert from an untrusted source in runtime code
-- **probable_material** · high · `py/path-injection@deeptutor/services/web_source/crawler.py` — high-precision dataflow alert from an untrusted source in runtime code
-- **probable_material** · high · `py/path-injection@deeptutor/services/setup/data_volume.py` — high-precision dataflow alert from an untrusted source in runtime code
-- **probable_material** · high · `py/path-injection@deeptutor/services/workspace/data_migration.py` — high-precision dataflow alert from an untrusted source in runtime code
-- **probable_material** · high · `py/path-injection@deeptutor/services/rag/pipelines/lightrag/engine.py` — high-precision dataflow alert from an untrusted source in runtime code
-- **probable_material** · high · `py/path-injection@deeptutor/services/file_io.py` — high-precision dataflow alert from an untrusted source in runtime code
-- **probable_material** · high · `py/path-injection@deeptutor/utils/file_types.py` — high-precision dataflow alert from an untrusted source in runtime code
-- **probable_material** · high · `py/path-injection@deeptutor/services/rag/index_probe.py` — high-precision dataflow alert from an untrusted source in runtime code
-- **probable_material** · high · `py/path-injection@deeptutor/services/rag/index_versioning.py` — high-precision dataflow alert from an untrusted source in runtime code
-- **probable_material** · high · `py/path-injection@deeptutor/knowledge/indexing_run.py` — high-precision dataflow alert from an untrusted source in runtime code
-- **probable_material** · high · `py/path-injection@deeptutor/services/config/knowledge_base_config.py` — high-precision dataflow alert from an untrusted source in runtime code
-- **probable_material** · high · `py/path-injection@deeptutor/api/routers/knowledge.py` — high-precision dataflow alert from an untrusted source in runtime code
-- **probable_material** · high · `py/path-injection@deeptutor/plugins/lifecycle.py` — high-precision dataflow alert from an untrusted source in runtime code
-- **probable_material** · high · `py/path-injection@deeptutor/services/rag/linked_kb.py` — high-precision dataflow alert from an untrusted source in runtime code
-- **probable_material** · high · `py/path-injection@deeptutor/knowledge/manager.py` — high-precision dataflow alert from an untrusted source in runtime code
+- **probable_material** · high · `py/polynomial-redos@deeptutor/services/voice/base.py` — high-precision dataflow alert from an untrusted source in runtime code
+- **probable_material** · high · `py/polynomial-redos@deeptutor/reading/ingestion.py` — high-precision dataflow alert from an untrusted source in runtime code
+- **probable_material** · high · `py/polynomial-redos@deeptutor/services/memory/consolidator/parse.py` — high-precision dataflow alert from an untrusted source in runtime code
+- **probable_material** · high · `py/polynomial-redos@deeptutor/services/skill/service.py` — high-precision dataflow alert from an untrusted source in runtime code
+- **probable_material** · high · `py/polynomial-redos@deeptutor/video_learning/service.py` — high-precision dataflow alert from an untrusted source in runtime code
+- **probable_material** · high · `py/polynomial-redos@deeptutor/services/persona/service.py` — high-precision dataflow alert from an untrusted source in runtime code
+- **probable_material** · high · `py/polynomial-redos@deeptutor/services/voice/speech_text.py` — high-precision dataflow alert from an untrusted source in runtime code
+- **probable_material** · high · `py/polynomial-redos@deeptutor/services/llm/utils.py` — high-precision dataflow alert from an untrusted source in runtime code
+- **probable_material** · high · `GHSA-hrxw-jjj6-2g2j:npm/dompurify@3.4.0` — high advisory affects dompurify 3.4.0, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 3.5.0
+- **probable_material** · high · `GHSA-68fv-2mgg-jv7q:npm/source-map-js@1.2.1` — high advisory affects source-map-js 1.2.1, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 1.2.2
+- **probable_material** · high · `GHSA-w5hq-g745-h8pq:npm/uuid@11.1.0` — high advisory affects uuid 11.1.0, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 11.1.1, 12.0.1, 13.0.1
+- **probable_material** · high · `GHSA-w5hq-g745-h8pq:npm/uuid@8.3.2` — high advisory affects uuid 8.3.2, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 11.1.1, 12.0.1, 13.0.1
+- **unresolved** · critical · `py/partial-ssrf@deeptutor/video_learning/invidious_account_client.py` — critical severity with medium precision; needs code review
+- **unresolved** · high · `js/incomplete-multi-character-sanitization@web/lib/markdown-display.ts` — high severity with high precision; needs code review
+- **unresolved** · high · `js/incomplete-sanitization@web/lib/latex.ts` — high severity with high precision; needs code review
+- **unresolved** · high · `js/incomplete-url-scheme-check@web/components/visualize/VisualizationViewer.tsx` — high severity with high precision; needs code review
+- **unresolved** · high · `js/redos@web/lib/latex-normalize.ts` — high severity with high precision; needs code review
+- **unresolved** · high · `js/redos@web/lib/markdown-display.ts` — high severity with high precision; needs code review
+- **unresolved** · high · `js/regex/missing-regexp-anchor@web/lib/markdown-display.ts` — high severity with medium precision; needs code review
+- **unresolved** · high · `py/redos@deeptutor/services/session/_turn_runtime_shared.py` — high severity with high precision; needs code review
 
 ## Coverage
 
