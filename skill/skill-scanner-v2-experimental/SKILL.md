@@ -1,6 +1,6 @@
 ---
 name: skill-scanner-v2-experimental
-description: Experimental V2 of Skill Scanner. Use only when the user explicitly asks for Skill Scanner V2, the experimental scanner, or to compare V1 with V2. Scans public GitHub skills and software via the private skill-scanner-experimental repo, investigates findings automatically and returns one deterministic recommendation. Never installs or publishes candidates.
+description: Experimental V2 of Skill Scanner. Use only when the user explicitly asks for Skill Scanner V2, the experimental scanner, or to compare V1 with V2. Never installs or publishes candidates.
 ---
 
 # Skill Scanner V2 - Experimental
