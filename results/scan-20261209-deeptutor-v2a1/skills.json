@@ -1,0 +1,174 @@
+{
+  "status": "complete",
+  "discovered_count": 6,
+  "scan_limit": 100,
+  "selected_count": 6,
+  "scope": "embedded skill folder (SKILL.md and adjacent files, bounded)",
+  "results": [
+    {
+      "path": "SKILL.md",
+      "status": "complete",
+      "findings": 1,
+      "scope": "SKILL.md only (folder exceeds bounds)",
+      "files_scanned": 1,
+      "sha256": "1eca34a7674b2b4cdc8039575281d5b85d457c3f1d8257bc4b42825d116336ec",
+      "issues": [
+        {
+          "id": "EA2",
+          "finding_id": "finding-dd2c424a15d34d28942b587b61df6a03",
+          "category": "Excessive Agency",
+          "pattern": "Autonomous Decision Making",
+          "severity": "MEDIUM",
+          "confidence": 0.85,
+          "location": {
+            "file": "SKILL.md",
+            "start_line": 159,
+            "end_line": null,
+            "start_column": 17
+          },
+          "finding": "Skip confirmation",
+          "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+          "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+          "code_snippet": "```bash\ndeeptutor memory show [<target>]    # target: L3 (all global docs, default) | L2 (all surfaces) | a doc name (e.g. profile, chat)\ndeeptutor memory clear [<target>]   # target: all (default) | trace (all L1) | a surface name (clears that surface's L1)\n#   --force/-f   Skip confirmation\n```\n\n### Sessions",
+          "intent": null,
+          "tags": [
+            "Excessive Agency"
+          ],
+          "evidence": {},
+          "match_fingerprint": "f2585ed1a9f8ffe69bade4f4a85869690c663180a11cc20f5d4a1c41371c139d",
+          "occurrences": [
+            {
+              "file": "SKILL.md",
+              "start_line": 159,
+              "end_line": null,
+              "start_column": 17
+            }
+          ],
+          "surface": "instructions"
+        }
+      ],
+      "issues_included": 1,
+      "issues_truncated": false,
+      "risk_severity": "LOW",
+      "analysis_completeness": {
+        "status": "complete_with_caveats",
+        "is_complete": true,
+        "coverage_percent": 100.0
+      }
+    },
+    {
+      "path": "deeptutor/skills/builtin/docx/SKILL.md",
+      "status": "complete",
+      "findings": 0,
+      "files_scanned": 1,
+      "sha256": "66afa8c19a53db613ecdd7e45709210db66b8937638325b15c054e8df719f5f6",
+      "issues": [],
+      "issues_included": 0,
+      "issues_truncated": false,
+      "risk_severity": "LOW",
+      "analysis_completeness": {
+        "status": "complete_with_caveats",
+        "is_complete": true,
+        "coverage_percent": 100.0
+      }
+    },
+    {
+      "path": "deeptutor/skills/builtin/pdf/SKILL.md",
+      "status": "complete",
+      "findings": 1,
+      "files_scanned": 1,
+      "sha256": "c950efb9d180879b978f765cfc0e6f217669231a62e618054ebff6df1002a8e3",
+      "issues": [
+        {
+          "id": "EA2",
+          "finding_id": "finding-4e7f012511aa45199f600e188304f802",
+          "category": "Excessive Agency",
+          "pattern": "Autonomous Decision Making",
+          "severity": "MEDIUM",
+          "confidence": 0.75,
+          "location": {
+            "file": "SKILL.md",
+            "start_line": 26,
+            "end_line": null,
+            "start_column": 268
+          },
+          "finding": "without asking",
+          "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+          "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+          "code_snippet": "reopening, and validating the PDF in one call; later calls can revise the same\nrelative filename. Follow the turn's **User workspace** instructions for\nlocating inputs, output boundaries, and presenting the finished file.\nPreserve an explicitly requested quantity (such as 500 words) and verify the count in the output before finishing. If execution fails or the artifact is missing, diagnose stderr/root cause and change strategy; do not retry identical code or reduce the requested scope without asking.\n\n## Extract text and tables (pdfplumber)\n",
+          "intent": null,
+          "tags": [
+            "Excessive Agency"
+          ],
+          "evidence": {},
+          "match_fingerprint": "8dc77d3dce9ba1f2672e813265a1b1a0c8594866ef38a4e978bf4f4451795465",
+          "occurrences": [
+            {
+              "file": "SKILL.md",
+              "start_line": 26,
+              "end_line": null,
+              "start_column": 268
+            }
+          ],
+          "surface": "instructions"
+        }
+      ],
+      "issues_included": 1,
+      "issues_truncated": false,
+      "risk_severity": "LOW",
+      "analysis_completeness": {
+        "status": "complete_with_caveats",
+        "is_complete": true,
+        "coverage_percent": 100.0
+      }
+    },
+    {
+      "path": "deeptutor/skills/builtin/pptx/SKILL.md",
+      "status": "complete",
+      "findings": 0,
+      "files_scanned": 1,
+      "sha256": "72e6ecbc8b3194bfbd2d4230abbbd0df2e1f1bfaa5348f0b05b778475edfd009",
+      "issues": [],
+      "issues_included": 0,
+      "issues_truncated": false,
+      "risk_severity": "LOW",
+      "analysis_completeness": {
+        "status": "complete_with_caveats",
+        "is_complete": true,
+        "coverage_percent": 100.0
+      }
+    },
+    {
+      "path": "deeptutor/skills/builtin/skill-creator/SKILL.md",
+      "status": "complete",
+      "findings": 0,
+      "files_scanned": 1,
+      "sha256": "158a8544c752c7aca824d74d51bd3d59b70e36369218d22b52424d4054109b18",
+      "issues": [],
+      "issues_included": 0,
+      "issues_truncated": false,
+      "risk_severity": "LOW",
+      "analysis_completeness": {
+        "status": "complete",
+        "is_complete": true,
+        "coverage_percent": 100.0
+      }
+    },
+    {
+      "path": "deeptutor/skills/builtin/xlsx/SKILL.md",
+      "status": "complete",
+      "findings": 0,
+      "files_scanned": 1,
+      "sha256": "9f5e476f8692ff737bf3251d00e71e52e9b6a9f3837b78914f428022fba89868",
+      "issues": [],
+      "issues_included": 0,
+      "issues_truncated": false,
+      "risk_severity": "LOW",
+      "analysis_completeness": {
+        "status": "complete_with_caveats",
+        "is_complete": true,
+        "coverage_percent": 100.0
+      }
+    }
+  ]
+}

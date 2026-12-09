@@ -1,0 +1,43 @@
+{
+  "scan_id": "scan-20261209-deeptutor-v2a1",
+  "source_commit": "122cd9846e692fe8e5637815a626e906d4f7dc9c",
+  "repository": "HKUDS/DeepTutor",
+  "status": "screened_no_pattern_matches",
+  "limitations": [
+    "Pattern-based screening is not proof of absence of secrets, private data or malware.",
+    "Redistribution rights and uncertain content require evidence-based review; no candidate code executed."
+  ],
+  "flags": [],
+  "archive_sha256": "6068a9d43cfc09d2176b3fc99b2d1f02ac6debcfceac7003dd3b679c106840db",
+  "license_files": [
+    "LICENSE"
+  ],
+  "license_blob_ids": {
+    "LICENSE": "ae1dbfc5e74c6c9ebb3e46ea9ea8dde8a4a04ed8"
+  },
+  "files_examined": 4679,
+  "distribution_decision": {
+    "status": "review_required",
+    "policy": "bounded-advisory-v2",
+    "scan_id": "scan-20261209-deeptutor-v2a1",
+    "repository": "HKUDS/DeepTutor",
+    "source_commit": "122cd9846e692fe8e5637815a626e906d4f7dc9c",
+    "archive_sha256": "6068a9d43cfc09d2176b3fc99b2d1f02ac6debcfceac7003dd3b679c106840db",
+    "license_files": {
+      "LICENSE": "ae1dbfc5e74c6c9ebb3e46ea9ea8dde8a4a04ed8"
+    },
+    "identified_licenses": {
+      "LICENSE": null
+    },
+    "scope": "Unapproved unchanged public source only; retain all original licenses and notices; no installation clearance",
+    "limitations": [
+      "Pattern-based screening is not proof of absence of secrets, private data or malware.",
+      "Redistribution rights and uncertain content require evidence-based review; no candidate code executed."
+    ],
+    "reference_commit": "cc4fe1ac462bd3ad3c81a07234baf7d9541ee871",
+    "license": null,
+    "license_file": "LICENSE",
+    "license_blob": "ae1dbfc5e74c6c9ebb3e46ea9ea8dde8a4a04ed8",
+    "reason": "Unknown, modified or custom license text requires review"
+  }
+}

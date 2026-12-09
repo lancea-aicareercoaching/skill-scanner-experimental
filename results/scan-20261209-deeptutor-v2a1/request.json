@@ -1,0 +1,7 @@
+{
+  "request_id": "scan-20261209-deeptutor-v2a1",
+  "repository_url": "https://github.com/HKUDS/DeepTutor",
+  "requested_ref": "122cd9846e692fe8e5637815a626e906d4f7dc9c",
+  "source_commit": "122cd9846e692fe8e5637815a626e906d4f7dc9c",
+  "pipeline_version": "program-v2exp"
+}
