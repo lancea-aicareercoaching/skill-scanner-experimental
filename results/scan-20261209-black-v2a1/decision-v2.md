@@ -1,7 +1,7 @@
 # Okay to install with caution
 
 **Target:** https://github.com/psf/black @ `573c81eb4628d376165c6c4f6e2893801c150d0f`
-**Scan:** `scan-20261209-black-v2a1` · engine 2.0.0-exp.1 · reason `nonmaterial_limitations_only`
+**Scan:** `scan-20261209-black-v2a1` · engine 2.0.0-exp.2 · reason `minor_findings_or_nonmaterial_limitations`
 
 **V1 record:** state `needs_review`, advisory “None”, V1 recommendation: not recorded
 
@@ -9,11 +9,7 @@
 
 | Disposition | Groups |
 |---|---|
-| nonblocking_concern | 1 |
-
-## Coverage
-
-- osv_transitive (limitation): declared dependencies checked at default-install versions; transitive dependencies not resolved without a lockfile
+| confirmed_risk | 1 |
 
 ## Publication gate (bounded-advisory-v3-experimental): `advisory_eligible_with_warnings`
 
