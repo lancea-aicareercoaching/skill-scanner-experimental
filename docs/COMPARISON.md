@@ -53,4 +53,4 @@ Limits on that conclusion:
 
 - Resolution targets Python 3.12 on Linux x86_64. Other platforms can resolve differently.
 - CVSS v4-only advisories with no label or alias stay unknown (1 DeepTutor record).
-- Fresh cloud scans on 9 Dec 2026 all succeeded (tests, Teach Me, Black, DeepTutor). DeepTutor's 534 OSV matches are 15 more than V1's 519, because new advisories were published after 1 Dec.
+- Cloud verification, 9 Dec 2026: the tests workflow passed (34 unit tests, 10 of 10 regression cases); both review ledgers were applied by the cloud workflow with 0 rejected entries and the same results as locally; a fresh Black scan with the uv resolver gave the same outcome. DeepTutor's 534 OSV matches are 15 more than V1's 519, because new advisories were published after 1 Dec.
