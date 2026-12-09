@@ -36,7 +36,7 @@ jobs:
           persist-credentials: false
       - name: Re-decide with verified ledger
         run: |
-          pip install --quiet packaging==26.0
+          pip install --quiet packaging==26.0 uv==0.11.32
           python3 -m scanner_v2 "$EV" --out "$OUT" --source-dir .candidate --review-ledger "$LEDGER"
           cat "$OUT/decision-v2.md" >> "$GITHUB_STEP_SUMMARY"
           git config user.name "skill-scanner-v2-bot"

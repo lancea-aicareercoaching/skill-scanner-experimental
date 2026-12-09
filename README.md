@@ -9,9 +9,12 @@ An isolated experiment that re-engineers how Skill Scanner V1 turns scanner outp
 - **Deterministic four-way recommendation**: saved with a full per-finding ledger (`decision-v2.json`) and a plain summary (`decision-v2.md`).
 - **Publication gate**: keeps V1's licence and integrity policy unchanged and adds a security gate. Unresolved material findings hold publication, and confirmed risks block it.
 - **Coverage classified by cause**: "no lockfile" is handled by checking the declared dependencies, which is different from "analyzer failed".
-- **Review ledger**: AI or human investigation can resolve items, but only with source citations that the engine verifies.
+- **Every finding ends in one evidence state**: confirmed risk, false positive, not applicable, or unresolved.
+- **Exact dependency versions**: declared Python dependencies are resolved with `uv` from wheel metadata only (no build, no candidate code), including transitive packages.
+- **Investigation packets**: every CodeQL data-flow source with its route handler, flow steps and guard hints, and npm dependency paths, so a reviewer starts from evidence.
+- **Review ledger**: AI or human investigation can resolve items, but only with quoted source citations that the engine verifies, covering every data-flow source. Reviews can also add risks and cite user-applicable mitigations.
 
-See [docs/V1-REVIEW.md](docs/V1-REVIEW.md), [docs/DECISION-POLICY.md](docs/DECISION-POLICY.md) and [regression/RESULTS.md](regression/RESULTS.md).
+See [docs/COMPARISON.md](docs/COMPARISON.md), [docs/V1-REVIEW.md](docs/V1-REVIEW.md), [docs/DECISION-POLICY.md](docs/DECISION-POLICY.md) and [regression/RESULTS.md](regression/RESULTS.md).
 
 ## Use it without a terminal (GitHub web UI)
 
@@ -21,6 +24,7 @@ See [docs/V1-REVIEW.md](docs/V1-REVIEW.md), [docs/DECISION-POLICY.md](docs/DECIS
 | Scan one AI skill folder | **Actions → V2 scan AI skill → Run workflow** (repo URL, ref, folder containing SKILL.md). |
 | Re-assess an existing V1 scan without rescanning | **Actions → V2 re-assess an existing V1 scan → Run workflow** with the V1 scan ID. V1 files are copied read-only, with Git blob checks. |
 | Re-run tests and regression | **Actions → V2 tests and regression → Run workflow**. |
+| Apply an evidence review | Add `reviews/<scan-id>/ledger.json` (**Add file → Create new file**). The **V2 apply review ledger** workflow verifies it and re-decides. |
 
 Results are committed to `results/<scan-id>/`. Open `decision-v2.md` for the summary, or read the run's summary page.
 
@@ -35,7 +39,8 @@ Results are committed to `results/<scan-id>/`. Open `decision-v2.md` for the sum
 ## Limitations
 
 - Static evidence only. `probable_material` is a strong signal, not a demonstrated exploit, and data-flow alerts still need code review, through the ledger or a person.
-- Range resolution uses the newest release the declared constraints allow, at the time of the assessment. Transitive constraints from parent packages are not solved without a lockfile.
+- Dependency resolution targets Python 3.12 on Linux x86_64 at the time of the assessment; other platforms can resolve differently. If `uv` is unavailable, the engine falls back to the newest release the declared range allows and records that as a limitation.
+- The review step needs an investigator (in this experiment, Claude in chat). Running it unattended in the cloud would need an LLM API key, which is a paid service.
 - CVSS v4-only advisories rely on labels or aliases. One DeepTutor record stays unknown.
 - Path context is heuristic and is recorded on every finding so it can be audited.
 - CodeQL covers Python, JS/TS, Ruby, Java/Kotlin and C# in `build-mode: none`. Go, Rust and C/C++ are reported as coverage gaps.

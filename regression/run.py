@@ -32,16 +32,16 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     rows, failures = [], 0
     for c in cases:
-        folder = ROOT / "regression" / "v1-evidence" / c["scan_id"]
-        before = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in folder.iterdir()}
+        folder = ROOT / c["folder"] if c.get("folder") else ROOT / "regression" / "v1-evidence" / c["scan_id"]
+        before = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in folder.iterdir() if p.is_file() and not p.name.startswith("decision-v2")}
         cand = c.get("candidate")
         src_dir = checkout(pathlib.Path(a.checkouts), cand["repo"], cand["commit"]) if cand else None
         ledger = json.loads((ROOT / c["ledger"]).read_text()) if c.get("ledger") else None
-        slug = c["scan_id"] + ("-ledger" if ledger else "")
+        slug = c.get("slug") or (c["scan_id"] + ("-ledger" if ledger else ""))
         commit = json.loads((folder / "result.json").read_text()).get("source_commit")
         d = engine.assess(str(folder.relative_to(ROOT)), Sources(a.cache, False, src_dir, commit), out_dir / slug,
                           c["v1"]["recommendation"], ledger)
-        after = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in folder.iterdir()}
+        after = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in folder.iterdir() if p.is_file() and not p.name.startswith("decision-v2")}
         got = {"recommendation": d["decision"].get("recommendation"), "publication": (d.get("publication") or {}).get("status")}
         checks = {"evidence_unchanged": before == after,
                   "recommendation": got["recommendation"] == c["expected"]["recommendation"],
@@ -58,6 +58,8 @@ def main():
                      "findings_v1_records": sum(d["severity_before"].values()), "ledger_groups": len(led),
                      "material_coverage_gaps": d["decision"].get("material_coverage_gaps"),
                      "investigation_required": len(d["decision"].get("investigation_required") or []),
+                     "state_counts": d["decision"].get("state_counts"),
+                     "required_mitigations": [m["key"] for m in d["decision"].get("required_mitigations") or []],
                      "review_ledger": rev})
     md = [f"# Regression results (engine {ENGINE_VERSION})", "",
           "| Case | V1 recommendation | V2 recommendation | V1 publication | V2 publication gate | Unknown severity V1 → V2 | Items needing investigation | Pass |",
@@ -67,9 +69,11 @@ def main():
                   f"{r['severity_unknown_v1']} → {r['severity_unknown_v2']} | {r['investigation_required']} | {'PASS' if r['passed'] else 'FAIL'} |")
     md += ["", "Disposition counts per case:", ""]
     for r in rows:
-        md.append(f"- **{r['name']}**: {json.dumps(r['dispositions'])}; material coverage gaps: {r['material_coverage_gaps'] or 'none'}")
+        md.append(f"- **{r['name']}**: states {json.dumps(r['state_counts'])}; material coverage gaps: {r['material_coverage_gaps'] or 'none'}"
+                  + (f"; required mitigations: {r['required_mitigations']}" if r.get('required_mitigations') else ""))
         if r["review_ledger"]:
-            md.append(f"  - review ledger applied {r['review_ledger']['applied']}; rejected {r['review_ledger']['rejected']}")
+            ap = r['review_ledger']['applied']
+            md.append(f"  - review ledger applied {len(ap) if len(ap) > 8 else ap}; rejected {r['review_ledger']['rejected']}")
     (ROOT / "regression" / "RESULTS.md").write_text("\n".join(md) + "\n")
     (ROOT / "regression" / "results.json").write_text(json.dumps(rows, indent=1) + "\n")
     print("\n".join(md))

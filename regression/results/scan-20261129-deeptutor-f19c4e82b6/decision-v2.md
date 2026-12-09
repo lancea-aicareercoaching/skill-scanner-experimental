@@ -1,7 +1,7 @@
 # Proceed with caution
 
 **Target:** https://github.com/HKUDS/DeepTutor @ `122cd9846e692fe8e5637815a626e906d4f7dc9c`
-**Scan:** `scan-20261129-deeptutor-f19c4e82b6` · engine 2.0.0-exp.1 · reason `unresolved_material_uncertainty`
+**Scan:** `scan-20261129-deeptutor-f19c4e82b6` · engine 2.0.0-exp.2 · reason `unresolved_material_findings_or_gaps`
 
 **V1 record:** state `needs_review`, advisory “Findings require review”, V1 recommendation: Proceed with caution
 

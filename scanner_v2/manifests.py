@@ -88,3 +88,34 @@ def parse_package_lock(text):
         entry["dev"] = entry["dev"] and bool(meta.get("dev") or meta.get("devOptional"))
         entry["optional"] = entry["optional"] and bool(meta.get("optional"))
     return out
+
+def npm_dependency_chains(text, name, limit=3, max_depth=10):
+    """Shortest parent chains (root first) that pull `name` into a package-lock.json v2/v3 tree."""
+    try:
+        pk = json.loads(text).get("packages") or {}
+    except ValueError:
+        return []
+    def pname(path):
+        return path.split("node_modules/")[-1] if path else "<root>"
+    parents = {}
+    for path, meta in pk.items():
+        for field in ("dependencies", "optionalDependencies", "peerDependencies", "devDependencies" if not path else "_"):
+            for dep in (meta.get(field) or {}):
+                parents.setdefault(dep, set()).add(pname(path) + (" (dev)" if field == "devDependencies" else ""))
+    out, frontier = [], [[name]]
+    seen = {name}
+    for _ in range(max_depth):
+        nxt = []
+        for chain in frontier:
+            for p in sorted(parents.get(chain[0].replace(" (dev)", ""), [])):
+                if p.startswith("<root>"):
+                    out.append(["<root>" + p[6:]] + chain)
+                    if len(out) >= limit:
+                        return out
+                elif p not in seen:
+                    seen.add(p)
+                    nxt.append([p] + chain)
+        frontier = nxt
+        if not frontier:
+            break
+    return out

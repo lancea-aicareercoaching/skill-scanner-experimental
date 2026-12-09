@@ -1,11 +1,24 @@
 """Deterministic recommendation and publication gate.
 
+Every finding ends in exactly one evidence state:
+  confirmed_risk   applicability AND exploit relevance established (malicious package, CISA KEV,
+                   or a verified review-ledger confirmation with source citations)
+  false_positive   authoritative evidence the finding is wrong (withdrawn advisory, verified ledger)
+  not_applicable   evidence it cannot affect a default install (test-only path, version not affected,
+                   duplicate, verified ledger)
+  unresolved       everything else, split by materiality (critical/high/unknown = material)
+Materiality uses a cited review ledger's assessed_severity when present (contextual impact,
+like a CVSS environmental score), otherwise the tool severity.
+
 Order of precedence (first match wins):
-  1. Do not install            any material_risk, or flagged credential material
-  2. Proceed with caution      any probable_material / unresolved finding, or a material coverage gap
-  3. Okay to install with caution   only nonblocking concerns or nonmaterial limitations remain
-  4. Okay to install           complete applicable coverage; every finding resolved as
-                               not_applicable / false_positive / duplicate with no residual
+  1. Do not install                 any material confirmed_risk without a cited user-applicable mitigation
+  2. Proceed with caution           a material confirmed_risk whose cited mitigation must be applied
+                                    (listed as required_mitigations), any material unresolved finding,
+                                    or a material coverage gap
+  3. Okay to install with caution   only minor (medium/low) confirmed or unresolved findings,
+                                    or non-material limitations
+  4. Okay to install                complete applicable coverage and every finding is
+                                    false_positive or not_applicable with no residual
 Popularity, stars and licence never change the outcome.
 """
 from . import DECISION_POLICY, PUBLICATION_POLICY
@@ -16,34 +29,57 @@ LABELS = {
     "okay_with_caution": "Okay to install with caution",
     "okay": "Okay to install",
 }
+MATERIAL = {"critical", "high", "unknown"}
+
+def final_state(g):
+    d = g["disposition"]
+    if d in ("material_risk", "confirmed_risk"):
+        return "confirmed_risk"
+    if d == "false_positive":
+        return "false_positive"
+    if d in ("not_applicable", "duplicate"):
+        return "not_applicable"
+    return "unresolved"
 
 def recommend(groups, coverage):
-    counts = {}
+    counts, states = {}, {}
     for g in groups:
+        g["state"] = final_state(g)
+        reduced = g.get("context") == "build_tooling" or g.get("scope") in ("build_time", "optional")
+        sev = g.get("assessed_severity") or g["severity"]
+        g["material"] = sev in MATERIAL and not (reduced and sev != "critical")
         counts[g["disposition"]] = counts.get(g["disposition"], 0) + 1
+        k = g["state"] + ("_material" if g["material"] and g["state"] in ("confirmed_risk", "unresolved") else "")
+        states[k] = states.get(k, 0) + 1
     material_gaps = [c for c in coverage if c["material"]]
     minor_gaps = [c for c in coverage if not c["material"]]
     residual = [g for g in groups if g["disposition"] == "not_applicable" and g.get("analyzer") == "osv"]
-    if counts.get("material_risk"):
-        key, reason = "do_not_install", "confirmed_applicable_material_risk"
-    elif counts.get("probable_material") or counts.get("unresolved") or material_gaps:
-        key, reason = "proceed_with_caution", "unresolved_material_uncertainty"
-    elif counts.get("nonblocking_concern") or minor_gaps or residual:
-        key, reason = "okay_with_caution", "nonmaterial_limitations_only"
+    confirmed_material = [g for g in groups if g["state"] == "confirmed_risk" and g["material"]]
+    unmitigated = [g for g in confirmed_material if not g.get("mitigation")]
+    if unmitigated:
+        key, reason = "do_not_install", "confirmed_material_risk"
+    elif confirmed_material:
+        key, reason = "proceed_with_caution", "confirmed_material_risk_with_required_mitigation"
+    elif states.get("unresolved_material") or material_gaps:
+        key, reason = "proceed_with_caution", "unresolved_material_findings_or_gaps"
+    elif states.get("confirmed_risk") or states.get("unresolved") or minor_gaps or residual:
+        key, reason = "okay_with_caution", "minor_findings_or_nonmaterial_limitations"
     else:
         key, reason = "okay", "no_unresolved_risk_in_scope"
     investigation = [
         {"key": g["key"], "analyzer": g["analyzer"], "severity": g["severity"], "disposition": g["disposition"],
          "next_step": _next_step(g)}
-        for g in groups if g["disposition"] in ("probable_material", "unresolved")]
+        for g in groups if g["state"] == "unresolved" and g["material"]]
     investigation += [{"key": c["check"], "analyzer": c["check"], "severity": "coverage", "disposition": "coverage_gap",
                        "next_step": c.get("next_step", "re-run the analyzer")} for c in material_gaps]
     return {"policy": DECISION_POLICY, "recommendation": LABELS[key], "recommendation_key": key,
-            "reason_code": reason, "disposition_counts": counts,
+            "reason_code": reason, "disposition_counts": counts, "state_counts": states,
             "material_coverage_gaps": [c["check"] for c in material_gaps],
             "nonmaterial_limitations": [c["check"] for c in minor_gaps] +
                                        (["unpinned_dependency_ranges_allow_vulnerable_versions"] if residual else []),
-            "investigation_required": investigation}
+            "investigation_required": investigation,
+            "required_mitigations": [{"key": g["key"], "finding": g.get("rule") or g.get("advisory"),
+                                      "mitigation": g["mitigation"]["text"]} for g in confirmed_material if g.get("mitigation")]}
 
 def _next_step(g):
     if g["analyzer"] == "codeql":

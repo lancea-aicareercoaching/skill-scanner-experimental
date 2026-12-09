@@ -59,6 +59,15 @@ class DependencyContext:
         self._cache, self.declared, self.optional, self.locks = {}, {}, {}, {}
         self.files_read = []
         self.usage, self.usage_cache = None, {}
+        self.resolved, self.resolution_note = None, None
+
+    def resolve(self):
+        """Exact default-install versions from a uv resolution of the runtime declarations."""
+        from . import resolver
+        runtime = {k: v for k, v in self.declared.items()
+                   if not all(DEV_MANIFEST.search(f) or paths.classify(f) in paths.NON_RUNTIME for _, f, _ in v)}
+        self.resolved, self.resolution_note = resolver.resolve(runtime)
+        return self.resolved
 
     def fetch(self, path):
         if path not in self._cache:
@@ -91,6 +100,8 @@ class DependencyContext:
         releases = self.src.releases(ecosystem, name)
         if not releases:
             return None, "registry unavailable"
+        if ecosystem == "PyPI" and self.resolved and manifests.pep503(name) in self.resolved:
+            return self.resolved[manifests.pep503(name)], f"exact version from {self.resolution_note}"
         if ecosystem == "PyPI":
             specs = [s for s, _, marker in self.declared.get(manifests.pep503(name), []) if s]
             spec = ",".join(specs)
@@ -143,6 +154,7 @@ def _kev_hit(rec, ctx):
 def _install_phrase(kind):
     return {"locked": "pinned by the lockfile", "pinned": "pinned by the manifest",
             "range": "a fresh install selects (newest release allowed by the declared range)",
+            "resolved": "uv resolves for a default install (all constraints applied)",
             "transitive": "a fresh install selects for this transitive dependency (parent constraints not verified)"}.get(kind, "reported")
 
 DEV_MANIFEST = re.compile(r"(^|[/_.-])(dev|test|tests|testing|docs?|lint|ci|typing|bench)([/_.-]|$)", re.I)
@@ -175,6 +187,10 @@ def osv_groups(records, ctx):
                 "aliases": rec.get("aliases"), "package": name, "ecosystem": eco, "version": ver,
                 "inventory": inv, "inventory_kind": kind, "scope": scope, "severity": band, "score": score,
                 "severity_source": source, "summary": rec.get("summary"), "count": 1}
+        if kind == "locked" and eco == "npm" and hasattr(ctx, "fetch") and posixpath.basename(inv) == "package-lock.json":
+            text = ctx.fetch(inv)
+            if text:
+                base["dependency_paths"] = [" > ".join(c) for c in manifests.npm_dependency_chains(text, name)]
         own = _own_affected(rec, eco, name)
         if (not own or rec.get("affected_truncated")) and ctx is not None:
             full = ctx.src.osv_vuln(eco, rec.get("id"))
@@ -201,8 +217,8 @@ def osv_groups(records, ctx):
             hit = versions.affected(eco, latest, own) if latest else None
             if hit is False:
                 out.append(dict(base, disposition="not_applicable", applicability="not_affected_at_default_install",
-                                rationale=f"reported {ver} is a resolver floor, not a pinned install; {how} is {latest}, outside the affected range"
-                                          + ("; transitive constraint from parent packages not verified" if kind == "transitive" else "")))
+                                rationale=f"reported {ver} is not what a default install gets; {how} is {latest}, outside the affected range"
+                                          + ("; transitive constraint from parent packages not verified" if kind == "transitive" and "uv" not in how else "")))
                 continue
             if hit is None:
                 disp = "unresolved" if band in MATERIAL | {"unknown"} else "nonblocking_concern"
@@ -220,11 +236,11 @@ def osv_groups(records, ctx):
             disp = "unresolved" if band in MATERIAL | {"unknown"} else "nonblocking_concern"
             why = "dependency scope could not be established"
         elif str(rec.get("id", "")).startswith("MAL-"):
-            disp, why = "material_risk", f"malicious-package advisory for {name} {applicable_ver}, the version {_install_phrase(kind)}"
+            disp, why = "material_risk", f"malicious-package advisory for {name} {applicable_ver}, the version {_install_phrase('resolved' if 'uv' in base.get('default_install_basis', '') else kind)}"
         elif _kev_hit(rec, ctx):
-            disp, why = "material_risk", f"{band} advisory listed in CISA KEV (known exploited) affects {name} {applicable_ver}, the version {_install_phrase(kind)}"
+            disp, why = "material_risk", f"{band} advisory listed in CISA KEV (known exploited) affects {name} {applicable_ver}, the version {_install_phrase('resolved' if 'uv' in base.get('default_install_basis', '') else kind)}"
         elif band in MATERIAL:
-            disp, why = "probable_material", f"{band} advisory affects {name} {applicable_ver}, the version {_install_phrase(kind)}; exploitability in this program not established"
+            disp, why = "probable_material", f"{band} advisory affects {name} {applicable_ver}, the version {_install_phrase('resolved' if 'uv' in base.get('default_install_basis', '') else kind)}; exploitability in this program not established"
         elif band == "unknown":
             disp, why = "unresolved", "applicable but severity unavailable"
         else:
@@ -270,6 +286,8 @@ def declared_dependency_check(ctx, src):
     out, checked, unavailable, checked_list = [], 0, [], []
     names = [(n, "runtime", ctx.declared[n]) for n in sorted(ctx.declared)]
     names += [(n, "optional", ctx.optional[n]) for n in sorted(ctx.optional) if n not in ctx.declared]
+    if ctx.resolved:
+        names += [(n, "transitive", []) for n in sorted(ctx.resolved) if n not in ctx.declared and n not in ctx.optional]
     for name, scope, specs in names:
         if scope == "optional":
             releases = src.releases("PyPI", name)
@@ -297,9 +315,12 @@ def declared_dependency_check(ctx, src):
                 if str(v.get("id", "")).startswith("MAL-") or _kev_hit(v, ctx):
                     disp = "material_risk"
             out.append({"analyzer": "osv-declared", "key": f"{v.get('id')}:PyPI/{name}@{latest}", "advisory": v.get("id"),
-                        "package": name, "ecosystem": "PyPI", "version": latest, "inventory_kind": "range",
-                        "inventory": sorted({f for _, f, _ in specs}), "scope": scope, "severity": band, "score": score,
+                        "package": name, "ecosystem": "PyPI", "version": latest,
+                        "inventory_kind": "transitive" if scope == "transitive" else "range",
+                        "inventory": sorted({f for _, f, _ in specs}) or ["uv resolution"],
+                        "scope": "runtime" if scope == "transitive" else scope, "severity": band, "score": score,
                         "severity_source": source, "osv_source": via, "count": 1, "disposition": disp,
                         "applicability": "applicable", "rationale": f"default-install release {latest} is affected ({how})"})
-    return out, {"dependencies_declared": len(names), "checked": checked, "unavailable": unavailable,
+    return out, {"dependencies_declared": len(names), "resolution": ctx.resolution_note,
+                 "resolved_packages": len(ctx.resolved or {}), "checked": checked, "unavailable": unavailable,
                  "packages": checked_list}

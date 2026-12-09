@@ -3,6 +3,6 @@
 Processes scanner JSON and pinned manifest *text* only. Candidate code is
 never imported, built, installed or executed.
 """
-ENGINE_VERSION = "2.0.0-exp.1"
+ENGINE_VERSION = "2.0.0-exp.2"
 DECISION_POLICY = "decision-policy-v2-exp"
 PUBLICATION_POLICY = "bounded-advisory-v3-experimental"

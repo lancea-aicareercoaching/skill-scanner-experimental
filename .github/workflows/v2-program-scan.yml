@@ -218,7 +218,7 @@ jobs:
           CODEQL_LANGUAGES: ${{ needs.codeql.outputs.languages }}
           OSV_STATUS: ${{ needs.osv.outputs.status }}
           EMBEDDED_STATUS: ${{ needs.embedded_skills.outputs.status }}
-        run: pip install --quiet packaging==26.0 && python3 pipeline/v2_scan.py summarize
+        run: pip install --quiet packaging==26.0 uv==0.11.32 && python3 pipeline/v2_scan.py summarize
       - name: Automated investigation and decision (V2 engine)
         env: {REQUEST_ID: '${{ needs.prepare.outputs.request_id }}'}
         run: |

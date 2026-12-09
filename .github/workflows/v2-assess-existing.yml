@@ -67,7 +67,7 @@ jobs:
           persist-credentials: false
       - name: Run V2 decision engine
         run: |
-          pip install --quiet packaging==26.0
+          pip install --quiet packaging==26.0 uv==0.11.32
           python3 -m scanner_v2 "results/v1-assessed/$SCAN_ID/v1-evidence" --out "results/v1-assessed/$SCAN_ID" --source-dir .candidate
           cat "results/v1-assessed/$SCAN_ID/decision-v2.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Save to this repository

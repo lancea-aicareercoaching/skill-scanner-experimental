@@ -1,34 +1,56 @@
 # V1 vs V2 - short comparison
 
-Evidence: `regression/RESULTS.md` and `regression/results/*/decision-v2.json`, which are reproduced by the **V2 tests and regression** workflow. There are 26 unit tests, including V1's own licence-policy tests run against the unchanged copy. The 6 regression cases all pass, and the preserved V1 evidence was confirmed unchanged by hash before and after each run.
+Evidence: `regression/RESULTS.md` and `regression/results/*/decision-v2.json`, reproduced by the **V2 tests and regression** workflow (34 unit tests, including V1's own licence-policy tests against the unchanged copy; 10 regression cases, preserved evidence hash-checked before and after every run).
 
-| | V1 (v1.4.13) | V2 experimental |
-|---|---|---|
-| Teach Me (AI skill) | Okay to install (eligible) | Okay to install, the same verdict |
-| DeepTutor | Proceed with caution, **published** as advisory source | Proceed with caution, publication **held** (99 named items need investigation) |
-| Black | Proceed with caution, **published** | Okay to install with caution, eligible with warnings |
-| Records with unknown severity (DeepTutor / Black) | 825 / 4 | 1 / 0 |
-| DeepTutor OSV records resolved by evidence | 0 | 315 not affected at the version a fresh install selects (each checked independently against OSV, 0 mismatches), 116 duplicates |
-| Recommendation recorded and reproducible | No (made in chat) | Yes (deterministic engine plus per-finding ledger) |
-| Publication considers security | No | Yes (held or blocked unless the recommendation is one of the two "Okay" outcomes) |
-| Clean program scan publishable | No (V1 gate defect) | Yes |
+## Outcomes
 
-## What V1 could not resolve
+| | V1 (v1.4.13) | V2 automated only | V2 + verified evidence review |
+|---|---|---|---|
+| Teach Me (AI skill) | Okay to install | Okay to install | no findings to review |
+| DeepTutor | Proceed with caution, **published** | Proceed with caution, held, 102 material items open | **Proceed with caution**, held, 2 confirmed risks with required mitigations, 22 material items still open |
+| Black | Proceed with caution, **published** | Okay to install with caution | **Okay to install with caution**, every finding in a final state (1 confirmed low-impact risk) |
 
-- Severity of all CodeQL findings, and most OSV findings (metadata lost or labels not mapped).
-- Whether a reported dependency version is actually installed. Most of DeepTutor's 519 OSV matches are resolver floors.
-- "OSV incomplete" for repositories without lockfiles, such as Black.
-- Which findings remain material. Nothing records the chat-side adjudication.
+## How many findings reach a final evidence state
+
+A final state is confirmed risk, false positive or not applicable, each backed by evidence. Counted per finding group (one CodeQL rule per file, or one advisory per package version).
+
+| DeepTutor (686 finding groups) | V1 | V2 automated | V2 + review |
+|---|---|---|---|
+| Final evidence state | 0 (V1 records no per-finding state) | 446 (65%) | 527 (77%) |
+| Material (high/critical/unknown) still open | not tracked | 102 | 22 |
+| False positive | – | 0 | 53 |
+| Confirmed risk | – | 0 | 12 (2 material, 10 low impact) |
+
+Black: 1 finding group (V1: 4 records with unknown severity). V2 automated: 1 open minor item. V2 + review: 1 of 1 in a final state.
+
+## What changed to get there (no outcome was relaxed)
+
+1. **Exact dependency versions.** Declared Python dependencies are resolved with `uv` from published wheel metadata (nothing built or run). 319 DeepTutor advisories are now judged at the exact version a default install gets, not a guess.
+2. **Context for every open alert.** For each CodeQL finding V2 records every data-flow source, its route handler, the flow steps and guard-like code. For npm advisories it records the dependency path from the project root.
+3. **A stricter review ledger.** Each cleared finding must quote the guarding code at the pinned commit and must list every data-flow source CodeQL reported. A tamper test with one skipped source and one misquoted line is rejected. Reviews can also add risks that the tools missed.
+4. **Mitigation-aware decision.** A confirmed material risk stays "Do not install" unless a cited, user-applicable setting removes it. In that case the outcome is "Proceed with caution" and the required mitigation is listed.
+
+## What the DeepTutor review found
+
+- 53 CodeQL findings are false positives. The code validates names against a registry or a strict pattern, checks paths stay inside their folder, or takes the path as an intended user setting. CodeQL does not model these guards.
+- 15 dependency advisories do not apply. For example, python-jose and ecdsa are never used for asymmetric signing (HS256 only), unzipper and brace-expansion are reached only through a browser-side previewer, fflate only through test code, and cross-spawn only through a desktop packaging tool.
+- **Confirmed, material, with a mitigation:** the API runs with authentication off and listens on all network interfaces by default. Anyone who can reach the port has admin rights, by design. Mitigation: enable authentication or bind to 127.0.0.1.
+- **Confirmed, material, with a mitigation:** the partner-assets route builds file paths from unvalidated skill and notebook names. A user who can manage a partner can copy files from, and create files in, locations outside the partner workspace. Mitigation: single-user use only, or no untrusted accounts. This should be reported privately to the DeepTutor maintainers.
+- 10 low-impact confirmed path issues (one directory level, read-only probes of fixed file names).
+- **Still open (22):** 11 ReDoS-type regex alerts, 6 front-end sanitisation and XSS alerts and 1 partial SSRF that this pass did not review, plus 4 npm advisories (uuid, dompurify, source-map-js) whose impact depends on code inside third-party packages, which a citation to the pinned repository cannot show.
 
 ## Is V2 more reliable?
 
-On these three cases, yes. Two of its improvements are measurable and independently verified: severity restoration, and the 315 not-applicable dependency dispositions, which were re-checked against OSV with 0 mismatches. The Black change from "Proceed with caution" to "Okay to install with caution" rests on V2 checking all 12 declared dependencies, with none affected, and on the 4 CodeQL findings being medium severity (5.4), in the optional `blackd` server. DeepTutor keeps its caution verdict, but publication is now held, and the 99 open items are named.
+On these cases, V2 reaches a defensible, evidence-backed state for more findings, and it does so without softening a single outcome. DeepTutor stays "Proceed with caution", now for named reasons with concrete mitigations instead of 102 unexamined alerts. Black stays "Okay to install with caution" because one low-impact risk is real. The evidence is checkable: every applied review entry quotes code that the engine verified at the pinned commit.
 
-Three cases are a small sample. They cannot show that V2 performs better across all repositories.
+Limits on that conclusion:
 
-## Limitations that remain
+- The review was done by an AI investigator (Claude). The engine proves the quoted code exists and that every flow source was covered. It does not prove the reasoning is right. A human spot check of the false-positive and confirmed-risk calls is advisable before relying on them.
+- Three repositories are a small sample.
+- The review step is not yet automatic in the cloud. Running it without a person would need an LLM API key, which is a paid service and needs your approval.
 
-- 82 DeepTutor items are `probable_material` (high/critical static alerts or vulnerable installed dependencies). V2 cannot confirm or dismiss exploitability without code review. The python-jose example shows the review-ledger route: the critical advisory needs an asymmetric key, DeepTutor uses HS256 with a server secret, and the ledger entry was applied only after its citations were verified.
-- Range resolution assumes a fresh install today. Transitive constraints are not solved without a lockfile.
-- CVSS v4-only advisories with no label or alias stay unknown (1 record).
-- Cloud runs on 9 Dec 2026, all successful: the tests and regression workflow, plus fresh V2 scans of Teach Me (Okay to install), Black (Okay to install with caution, OSV `no_inventory` handled, CodeQL severities read directly from SARIF) and DeepTutor (Proceed with caution, publication held, 102 items to investigate). DeepTutor's 534 OSV matches are 15 more than V1's 519, because new advisories were published after 1 Dec. The live Black SARIF has 0 rules under `tool.driver` and 50 under `tool.extensions`, which confirms V1 defect #1.
+## Remaining limitations
+
+- Resolution targets Python 3.12 on Linux x86_64. Other platforms can resolve differently.
+- CVSS v4-only advisories with no label or alias stay unknown (1 DeepTutor record).
+- Fresh cloud scans on 9 Dec 2026 all succeeded (tests, Teach Me, Black, DeepTutor). DeepTutor's 534 OSV matches are 15 more than V1's 519, because new advisories were published after 1 Dec.

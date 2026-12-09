@@ -1,6 +1,6 @@
 {
- "engine_version": "2.0.0-exp.1",
- "assessed_at": "2026-12-09T09:48:27+00:00",
+ "engine_version": "2.0.0-exp.2",
+ "assessed_at": "2026-12-09T16:21:57+00:00",
  "scan_id": "scan-20261206-black-ffc2ab3e-91d4",
  "target_kind": "software_program",
  "repository_url": "https://github.com/psf/black",
@@ -23,21 +23,16 @@
   "deployment_eligibility": "blocked",
   "recommendation": "not recorded (advisory: Scan coverage incomplete)"
  },
- "coverage": [
-  {
-   "check": "osv_transitive",
-   "status": "limitation",
-   "material": false,
-   "detail": "declared dependencies checked at default-install versions; transitive dependencies not resolved without a lockfile",
-   "next_step": null
-  }
- ],
+ "coverage": [],
  "notes": [
   "language inventory from pinned tree: {'python': 57}",
+  "Python dependencies resolved to 6 exact versions: uv runtime resolution for Python 3.12 on x86_64-manylinux_2_28 (wheel metadata only, nothing built)",
   "OSV produced no inventory; V2 checked 12 of 12 declared PyPI dependencies at their default-install versions",
   {
    "declared_dependency_check": {
     "dependencies_declared": 12,
+    "resolution": "uv runtime resolution for Python 3.12 on x86_64-manylinux_2_28 (wheel metadata only, nothing built)",
+    "resolved_packages": 6,
     "checked": 12,
     "unavailable": [],
     "packages": [
@@ -127,21 +122,24 @@
      }
     ]
    }
-  }
+  },
+  "no SARIF in the scan folder; data-flow sources not recorded (V1 evidence keeps none)"
  ],
  "decision": {
   "policy": "decision-policy-v2-exp",
   "recommendation": "Okay to install with caution",
   "recommendation_key": "okay_with_caution",
-  "reason_code": "nonmaterial_limitations_only",
+  "reason_code": "minor_findings_or_nonmaterial_limitations",
   "disposition_counts": {
    "nonblocking_concern": 1
   },
+  "state_counts": {
+   "unresolved": 1
+  },
   "material_coverage_gaps": [],
-  "nonmaterial_limitations": [
-   "osv_transitive"
-  ],
-  "investigation_required": []
+  "nonmaterial_limitations": [],
+  "investigation_required": [],
+  "required_mitigations": []
  },
  "severity_before": {
   "unknown": 4
@@ -172,7 +170,9 @@
    "context": "runtime",
    "code_flow": true,
    "disposition": "nonblocking_concern",
-   "rationale": "medium severity"
+   "rationale": "medium severity",
+   "state": "unresolved",
+   "material": false
   }
  ],
  "candidate_files_read_as_text": [

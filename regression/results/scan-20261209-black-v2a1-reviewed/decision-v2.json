@@ -1,0 +1,468 @@
+{
+ "engine_version": "2.0.0-exp.2",
+ "assessed_at": "2026-12-09T16:22:14+00:00",
+ "scan_id": "scan-20261209-black-v2a1",
+ "target_kind": "software_program",
+ "repository_url": "https://github.com/psf/black",
+ "source_commit": "573c81eb4628d376165c6c4f6e2893801c150d0f",
+ "skill_path": null,
+ "original_evidence": {
+  "folder": "results/scan-20261209-black-v2a1",
+  "sha256": {
+   "decision-v2.json": "78a0c1510a3a164ba36317a489ad26fb578a3d21af444d055cc15f3149163b1e",
+   "decision-v2.md": "769c8eacced6b2d69d9769af47d247eadecf0c94405863e604320d8de73d5d35",
+   "distribution.json": "0fa5941fab16a05045dc6827449e0ebe3f6d38a03e47ba4979eaa2a105760287",
+   "evidence-codeql-000001.json": "0ff4d94bf1f209626395184d5de5902a8946e1a0a03f9f96341553638e9ca63d",
+   "report.json": "280d1a504c0a05d4e6dad308c9a9f74488bfd059d00d473949cb0fc12f26426b",
+   "request.json": "7fa8739f840fc04fb2a53d67374a86909d837956e55527bb3d0d49124e7f5de8",
+   "result.json": "4a8146e2dd2600d2f457e5e85e19cd383dc2884cc20db9de2af73ea4b7b6000b",
+   "skills.json": "7b8f543e058224b18747524ab2950477f82d74f0fd71d7d54a2a5196d9d04ced"
+  },
+  "pages_verified": 1,
+  "problems": []
+ },
+ "v1": {
+  "state": "needs_review",
+  "advisory": null,
+  "deployment_eligibility": null,
+  "recommendation": "Proceed with caution"
+ },
+ "coverage": [],
+ "notes": [
+  "language inventory from pinned tree: {'python': 57}",
+  "Python dependencies resolved to 6 exact versions: uv runtime resolution for Python 3.12 on x86_64-manylinux_2_28 (wheel metadata only, nothing built)",
+  "OSV produced no inventory; V2 checked 12 of 12 declared PyPI dependencies at their default-install versions",
+  {
+   "declared_dependency_check": {
+    "dependencies_declared": 12,
+    "resolution": "uv runtime resolution for Python 3.12 on x86_64-manylinux_2_28 (wheel metadata only, nothing built)",
+    "resolved_packages": 6,
+    "checked": 12,
+    "unavailable": [],
+    "packages": [
+     {
+      "package": "click",
+      "version": "8.5.1",
+      "scope": "runtime",
+      "advisories": 0,
+      "osv_source": "osv-vulnerabilities.storage.googleapis.com"
+     },
+     {
+      "package": "mypy-extensions",
+      "version": "1.2.0",
+      "scope": "runtime",
+      "advisories": 0,
+      "osv_source": "osv-vulnerabilities.storage.googleapis.com"
+     },
+     {
+      "package": "packaging",
+      "version": "26.4",
+      "scope": "runtime",
+      "advisories": 0,
+      "osv_source": "osv-vulnerabilities.storage.googleapis.com"
+     },
+     {
+      "package": "pathspec",
+      "version": "1.1.1",
+      "scope": "runtime",
+      "advisories": 0,
+      "osv_source": "osv-vulnerabilities.storage.googleapis.com"
+     },
+     {
+      "package": "platformdirs",
+      "version": "4.14.10",
+      "scope": "runtime",
+      "advisories": 0,
+      "osv_source": "osv-vulnerabilities.storage.googleapis.com"
+     },
+     {
+      "package": "pytokens",
+      "version": "0.4.1",
+      "scope": "runtime",
+      "advisories": 0,
+      "osv_source": "osv-vulnerabilities.storage.googleapis.com"
+     },
+     {
+      "package": "aiohttp",
+      "version": "3.14.5",
+      "scope": "optional",
+      "advisories": 0,
+      "osv_source": "osv-vulnerabilities.storage.googleapis.com"
+     },
+     {
+      "package": "colorama",
+      "version": "0.4.6",
+      "scope": "optional",
+      "advisories": 0,
+      "osv_source": "osv-vulnerabilities.storage.googleapis.com"
+     },
+     {
+      "package": "ipython",
+      "version": "9.19.1",
+      "scope": "optional",
+      "advisories": 0,
+      "osv_source": "osv-vulnerabilities.storage.googleapis.com"
+     },
+     {
+      "package": "tokenize-rt",
+      "version": "6.2.0",
+      "scope": "optional",
+      "advisories": 0,
+      "osv_source": "osv-vulnerabilities.storage.googleapis.com"
+     },
+     {
+      "package": "uvloop",
+      "version": "0.24.0",
+      "scope": "optional",
+      "advisories": 0,
+      "osv_source": "osv-vulnerabilities.storage.googleapis.com"
+     },
+     {
+      "package": "winloop",
+      "version": "0.8.4",
+      "scope": "optional",
+      "advisories": 0,
+      "osv_source": "osv-vulnerabilities.storage.googleapis.com"
+     }
+    ]
+   }
+  },
+  "data-flow sources recorded from 1 SARIF file(s); investigation packets attached to 0 open CodeQL groups"
+ ],
+ "decision": {
+  "policy": "decision-policy-v2-exp",
+  "recommendation": "Okay to install with caution",
+  "recommendation_key": "okay_with_caution",
+  "reason_code": "minor_findings_or_nonmaterial_limitations",
+  "disposition_counts": {
+   "confirmed_risk": 1
+  },
+  "state_counts": {
+   "confirmed_risk": 1
+  },
+  "material_coverage_gaps": [],
+  "nonmaterial_limitations": [],
+  "investigation_required": [],
+  "required_mitigations": [],
+  "review_ledger": {
+   "applied": [
+    "py/stack-trace-exposure@src/blackd/__init__.py"
+   ],
+   "rejected": [],
+   "reviewer": "Claude (AI investigator, V2 experiment). Citations are re-verified by the engine; entries that fail are rejected."
+  }
+ },
+ "severity_before": {
+  "medium": 4
+ },
+ "severity_after": {
+  "medium": 4
+ },
+ "severity_after_groups": {
+  "medium": 1
+ },
+ "ledger": [
+  {
+   "analyzer": "codeql",
+   "key": "py/stack-trace-exposure@src/blackd/__init__.py",
+   "rule": "py/stack-trace-exposure",
+   "file": "src/blackd/__init__.py",
+   "lines": [
+    178,
+    207,
+    209,
+    214
+   ],
+   "count": 4,
+   "severity": "medium",
+   "score": 5.4,
+   "severity_source": "sarif_rule_metadata",
+   "precision": "high",
+   "context": "runtime",
+   "code_flow": true,
+   "disposition": "confirmed_risk",
+   "rationale": "No traceback is returned anywhere; the responses carry exception messages. Three of the four (decode error, InvalidInput, SourceASTParseError) are intended 400 messages about the caller's own source text. The catch-all returns str(e) of any unexpected exception, which can reveal internal detail to the caller. Impact is low: it is only in the optional blackd server (installed with the 'd' extra), which binds to localhost by default.",
+   "flow_sources": [
+    "src/blackd/__init__.py:177",
+    "src/blackd/__init__.py:206",
+    "src/blackd/__init__.py:208",
+    "src/blackd/__init__.py:212"
+   ],
+   "flow_source_handlers": {
+    "src/blackd/__init__.py:177": "handle",
+    "src/blackd/__init__.py:206": "handle",
+    "src/blackd/__init__.py:208": "handle",
+    "src/blackd/__init__.py:212": "handle"
+   },
+   "automated_disposition": "nonblocking_concern",
+   "review_evidence": [
+    {
+     "path": "src/blackd/__init__.py",
+     "lines": [
+      178,
+      178
+     ],
+     "contains": "return web.Response(status=400, headers=headers, text=str(e))"
+    },
+    {
+     "path": "src/blackd/__init__.py",
+     "lines": [
+      213,
+      213
+     ],
+     "contains": "logging.exception(\"Exception during handling a request\")"
+    },
+    {
+     "path": "src/blackd/__init__.py",
+     "lines": [
+      214,
+      214
+     ],
+     "contains": "return web.Response(status=500, headers=headers, text=str(e))"
+    },
+    {
+     "path": "src/blackd/__init__.py",
+     "lines": [
+      76,
+      76
+     ],
+     "contains": "default=\"localhost\","
+    },
+    {
+     "path": "pyproject.toml",
+     "lines": [
+      71,
+      71
+     ],
+     "contains": "d = [\"aiohttp>=3.10\"]"
+    },
+    {
+     "path": "pyproject.toml",
+     "lines": [
+      112,
+      112
+     ],
+     "contains": "blackd = \"blackd:patched_main [d]\""
+    }
+   ],
+   "disposition_source": "review_ledger",
+   "assessed_severity": "low",
+   "state": "confirmed_risk",
+   "material": false
+  }
+ ],
+ "candidate_files_read_as_text": [
+  "pyproject.toml"
+ ],
+ "limitations": [
+  "Static evidence only; no candidate code executed or installed.",
+  "Dispositions are automated and evidence-bounded; probable_material is not a confirmed exploit.",
+  "Default-install versions reflect registry state at assessment time.",
+  "Path context is heuristic and recorded per finding."
+ ],
+ "publication": {
+  "policy": "bounded-advisory-v3-experimental",
+  "status": "advisory_eligible_with_warnings",
+  "failed_checks": [],
+  "checks": [
+   {
+    "check": "terminal_scan",
+    "passed": true,
+    "detail": "state=needs_review (clean 'review_required' scans are accepted; V1 rejected them)"
+   },
+   {
+    "check": "screening_clean",
+    "passed": true,
+    "detail": "screening=screened_no_pattern_matches, flags=0"
+   },
+   {
+    "check": "distribution_decision_identity",
+    "passed": true,
+    "detail": "decision scan/commit/archive digest match the scan"
+   },
+   {
+    "check": "licence_current_policy",
+    "passed": true,
+    "detail": "policy=bounded-advisory-v2, status=advisory_eligible, licence=MIT"
+   },
+   {
+    "check": "security_gate",
+    "passed": true,
+    "detail": "recommendation=Okay to install with caution"
+   }
+  ],
+  "note": "Evaluation only. The experimental repository never publishes candidate source."
+ },
+ "provenance": [
+  {
+   "url": "checkout:pyproject.toml",
+   "status": 200
+  },
+  {
+   "url": "https://pypi.org/pypi/click/json",
+   "status": 200,
+   "cache": true,
+   "sha256": "e509b359020b9623596f4e086c6092c94e6986dad55fd02b067e0e221e151110"
+  },
+  {
+   "url": "https://api.osv.dev/v1/query",
+   "status": "error",
+   "error": "URLError"
+  },
+  {
+   "url": "https://osv-vulnerabilities.storage.googleapis.com/PyPI/all.zip",
+   "status": 200,
+   "cache": true,
+   "sha256": "8231f097a55da1ff43da2110f7f07c45c4cf8844d2dcdddd9673ddecb22d3ec0"
+  },
+  {
+   "url": "https://pypi.org/pypi/mypy-extensions/json",
+   "status": 200,
+   "cache": true,
+   "sha256": "f1fdc8aff5a485ef7d25f80a8cfd6a19f40fbd8ee520c1a3a3c8d13ba5a85c17"
+  },
+  {
+   "url": "https://api.osv.dev/v1/query",
+   "status": "error",
+   "error": "URLError"
+  },
+  {
+   "url": "https://pypi.org/pypi/packaging/json",
+   "status": 200,
+   "cache": true,
+   "sha256": "d7fdd48d52e059be8ccdfba3e0a0cb4809809e2a27fd7c84ea1f9a5ccce33c69"
+  },
+  {
+   "url": "https://api.osv.dev/v1/query",
+   "status": "error",
+   "error": "URLError"
+  },
+  {
+   "url": "https://pypi.org/pypi/pathspec/json",
+   "status": 200,
+   "cache": true,
+   "sha256": "df109cf06c88402cc0907de428b352e676ce059ed5eb51c87a8732c0fb9e90a6"
+  },
+  {
+   "url": "https://api.osv.dev/v1/query",
+   "status": "error",
+   "error": "URLError"
+  },
+  {
+   "url": "https://pypi.org/pypi/platformdirs/json",
+   "status": 200,
+   "cache": true,
+   "sha256": "e7778e3b15881031983094cd493b8062ef6ada3c84992b8c3deeb903d55ce2fe"
+  },
+  {
+   "url": "https://api.osv.dev/v1/query",
+   "status": "error",
+   "error": "URLError"
+  },
+  {
+   "url": "https://pypi.org/pypi/pytokens/json",
+   "status": 200,
+   "cache": true,
+   "sha256": "05f23feac21babbef5acf4c7b3c36b07154609fc34354d6012e2340a047d64d0"
+  },
+  {
+   "url": "https://api.osv.dev/v1/query",
+   "status": "error",
+   "error": "URLError"
+  },
+  {
+   "url": "https://pypi.org/pypi/aiohttp/json",
+   "status": 200,
+   "cache": true,
+   "sha256": "cfcf228e6b87f966a0c34e2eb65ae8fc372fe22df276ada678c266c6501ad796"
+  },
+  {
+   "url": "https://api.osv.dev/v1/query",
+   "status": "error",
+   "error": "URLError"
+  },
+  {
+   "url": "https://pypi.org/pypi/colorama/json",
+   "status": 200,
+   "cache": true,
+   "sha256": "91d65e313ddffe647e53485367394d6b784d5631b77a6e68836367ec14ff8cf7"
+  },
+  {
+   "url": "https://api.osv.dev/v1/query",
+   "status": "error",
+   "error": "URLError"
+  },
+  {
+   "url": "https://pypi.org/pypi/ipython/json",
+   "status": 200,
+   "cache": true,
+   "sha256": "c6ee7800909203cd58464ef7d9d5675663f304b5f6ab15730a7fd59643bdd204"
+  },
+  {
+   "url": "https://api.osv.dev/v1/query",
+   "status": "error",
+   "error": "URLError"
+  },
+  {
+   "url": "https://pypi.org/pypi/tokenize-rt/json",
+   "status": 200,
+   "cache": true,
+   "sha256": "da01ab8321b9314f4967c5725b220dc9489fddc379dbdea940d46a59b1332aaa"
+  },
+  {
+   "url": "https://api.osv.dev/v1/query",
+   "status": "error",
+   "error": "URLError"
+  },
+  {
+   "url": "https://pypi.org/pypi/uvloop/json",
+   "status": 200,
+   "cache": true,
+   "sha256": "bb520b7a11a7062d041e6e615063ee2d72e1c949a71b5c2519ba47407e52e4f4"
+  },
+  {
+   "url": "https://api.osv.dev/v1/query",
+   "status": "error",
+   "error": "URLError"
+  },
+  {
+   "url": "https://pypi.org/pypi/winloop/json",
+   "status": 200,
+   "cache": true,
+   "sha256": "59887733a8f9a9a2fd7d476248f53c95cb78d8ca94e1e61490cd7aee94874c7a"
+  },
+  {
+   "url": "https://api.osv.dev/v1/query",
+   "status": "error",
+   "error": "URLError"
+  },
+  {
+   "url": "checkout:src/blackd/__init__.py",
+   "status": 200
+  },
+  {
+   "url": "checkout:src/blackd/__init__.py",
+   "status": 200
+  },
+  {
+   "url": "checkout:src/blackd/__init__.py",
+   "status": 200
+  },
+  {
+   "url": "checkout:src/blackd/__init__.py",
+   "status": 200
+  },
+  {
+   "url": "checkout:src/blackd/__init__.py",
+   "status": 200
+  },
+  {
+   "url": "checkout:pyproject.toml",
+   "status": 200
+  },
+  {
+   "url": "checkout:pyproject.toml",
+   "status": 200
+  }
+ ]
+}

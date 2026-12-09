@@ -27,6 +27,8 @@
   "ledger_groups": 0,
   "material_coverage_gaps": [],
   "investigation_required": 0,
+  "state_counts": {},
+  "required_mitigations": [],
   "review_ledger": null
  },
  {
@@ -63,6 +65,12 @@
   "ledger_groups": 671,
   "material_coverage_gaps": [],
   "investigation_required": 99,
+  "state_counts": {
+   "unresolved_material": 99,
+   "not_applicable": 443,
+   "unresolved": 129
+  },
+  "required_mitigations": [],
   "review_ledger": null
  },
  {
@@ -102,6 +110,12 @@
   "ledger_groups": 671,
   "material_coverage_gaps": [],
   "investigation_required": 97,
+  "state_counts": {
+   "unresolved_material": 97,
+   "not_applicable": 445,
+   "unresolved": 129
+  },
+  "required_mitigations": [],
   "review_ledger": {
    "applied": [
     "GHSA-3qf3-8w2g-rqmx:PyPI/python-jose@3.5.0",
@@ -150,6 +164,12 @@
   "ledger_groups": 671,
   "material_coverage_gaps": [],
   "investigation_required": 99,
+  "state_counts": {
+   "unresolved_material": 99,
+   "not_applicable": 443,
+   "unresolved": 129
+  },
+  "required_mitigations": [],
   "review_ledger": null
  },
  {
@@ -182,6 +202,10 @@
   "ledger_groups": 1,
   "material_coverage_gaps": [],
   "investigation_required": 0,
+  "state_counts": {
+   "unresolved": 1
+  },
+  "required_mitigations": [],
   "review_ledger": null
  },
  {
@@ -214,6 +238,294 @@
   "ledger_groups": 1,
   "material_coverage_gaps": [],
   "investigation_required": 0,
+  "state_counts": {
+   "unresolved": 1
+  },
+  "required_mitigations": [],
   "review_ledger": null
+ },
+ {
+  "name": "DeepTutor fresh V2 scan (no review)",
+  "scan_id": "scan-20261209-deeptutor-v2a1",
+  "v1": {
+   "recommendation": "Proceed with caution",
+   "publication": "published"
+  },
+  "v2": {
+   "recommendation": "Proceed with caution",
+   "publication": "held_investigation_required"
+  },
+  "expected": {
+   "recommendation": "Proceed with caution",
+   "publication": "held_investigation_required"
+  },
+  "passed": true,
+  "checks": {
+   "evidence_unchanged": true,
+   "recommendation": true,
+   "publication": true
+  },
+  "dispositions": {
+   "probable_material": 84,
+   "unresolved": 18,
+   "not_applicable": 327,
+   "nonblocking_concern": 138,
+   "duplicate": 119
+  },
+  "severity_unknown_v1": 56,
+  "severity_unknown_v2": 1,
+  "findings_v1_records": 1033,
+  "ledger_groups": 686,
+  "material_coverage_gaps": [],
+  "investigation_required": 102,
+  "state_counts": {
+   "unresolved_material": 102,
+   "not_applicable": 446,
+   "unresolved": 138
+  },
+  "required_mitigations": [],
+  "review_ledger": null
+ },
+ {
+  "name": "DeepTutor fresh V2 scan + full evidence review",
+  "scan_id": "scan-20261209-deeptutor-v2a1",
+  "v1": {
+   "recommendation": "Proceed with caution",
+   "publication": "published"
+  },
+  "v2": {
+   "recommendation": "Proceed with caution",
+   "publication": "held_investigation_required"
+  },
+  "expected": {
+   "recommendation": "Proceed with caution",
+   "publication": "held_investigation_required",
+   "ledger_applied": 81,
+   "ledger_rejected": 0
+  },
+  "passed": true,
+  "checks": {
+   "evidence_unchanged": true,
+   "recommendation": true,
+   "publication": true,
+   "ledger": true
+  },
+  "dispositions": {
+   "false_positive": 53,
+   "unresolved": 8,
+   "not_applicable": 343,
+   "probable_material": 14,
+   "nonblocking_concern": 138,
+   "confirmed_risk": 12,
+   "duplicate": 119
+  },
+  "severity_unknown_v1": 56,
+  "severity_unknown_v2": 1,
+  "findings_v1_records": 1033,
+  "ledger_groups": 687,
+  "material_coverage_gaps": [],
+  "investigation_required": 22,
+  "state_counts": {
+   "false_positive": 53,
+   "unresolved_material": 22,
+   "not_applicable": 462,
+   "unresolved": 138,
+   "confirmed_risk": 10,
+   "confirmed_risk_material": 2
+  },
+  "required_mitigations": [
+   "py/path-injection@deeptutor/services/partners/workspace.py",
+   "review:default-network-exposure"
+  ],
+  "review_ledger": {
+   "applied": [
+    "py/command-line-injection@deeptutor/services/parsing/engines/mineru/models.py",
+    "py/command-line-injection@deeptutor/services/sandbox/runner/server.py",
+    "py/full-ssrf@deeptutor/services/llm/local_provider.py",
+    "py/partial-ssrf@deeptutor/services/rag/pipelines/kiwix/client.py",
+    "py/partial-ssrf@deeptutor/services/llm/cloud_provider.py",
+    "py/partial-ssrf@deeptutor/services/llm/local_provider.py",
+    "js/insufficient-password-hash@packages/chat-engine/src/providers/limits.ts",
+    "js/insecure-randomness@web/app/(workspace)/partners/groups/%5BgroupId%5D/page.tsx",
+    "js/insecure-randomness@web/app/(workspace)/partners/%5BpartnerId%5D/page.tsx",
+    "py/path-injection@deeptutor/knowledge/add_documents.py",
+    "py/path-injection@deeptutor/services/parsing/engines/mineru/backend.py",
+    "py/path-injection@deeptutor/services/workspace/catalog.py",
+    "py/path-injection@deeptutor/services/web_source/crawler.py",
+    "py/path-injection@deeptutor/services/setup/data_volume.py",
+    "py/path-injection@deeptutor/services/workspace/data_migration.py",
+    "py/path-injection@deeptutor/services/rag/pipelines/lightrag/engine.py",
+    "py/path-injection@deeptutor/services/file_io.py",
+    "py/path-injection@deeptutor/utils/file_types.py",
+    "py/path-injection@deeptutor/services/rag/index_probe.py",
+    "py/path-injection@deeptutor/services/rag/index_versioning.py",
+    "py/path-injection@deeptutor/knowledge/indexing_run.py",
+    "py/path-injection@deeptutor/services/config/knowledge_base_config.py",
+    "py/path-injection@deeptutor/api/routers/knowledge.py",
+    "py/path-injection@deeptutor/plugins/lifecycle.py",
+    "py/path-injection@deeptutor/services/rag/linked_kb.py",
+    "py/path-injection@deeptutor/knowledge/manager.py",
+    "py/path-injection@deeptutor/knowledge/manifest.py",
+    "py/path-injection@deeptutor/services/parsing/engines/mineru/models.py",
+    "py/path-injection@deeptutor/api/routers/multi_user.py",
+    "py/path-injection@deeptutor/api/routers/outputs.py",
+    "py/path-injection@deeptutor/services/path_service.py",
+    "py/path-injection@deeptutor/knowledge/progress_tracker.py",
+    "py/path-injection@deeptutor/services/rag/provider_binding.py",
+    "py/path-injection@deeptutor/api/routers/question.py",
+    "py/path-injection@deeptutor/services/skill/service.py",
+    "py/path-injection@deeptutor/video_learning/service.py",
+    "py/path-injection@deeptutor/services/persona/service.py",
+    "py/path-injection@deeptutor/services/workspace/service.py",
+    "py/path-injection@deeptutor/services/rag/source_visuals.py",
+    "py/path-injection@deeptutor/knowledge/staging.py",
+    "py/path-injection@deeptutor/services/rag/pipelines/pageindex/storage.py",
+    "py/path-injection@deeptutor/services/rag/pipelines/llamaindex/storage.py",
+    "py/path-injection@deeptutor/learning/storage.py",
+    "py/path-injection@deeptutor/services/rag/pipelines/graphrag/storage.py",
+    "py/path-injection@deeptutor/services/rag/pipelines/lightrag/storage.py",
+    "py/path-injection@deeptutor/visualizers/store.py",
+    "py/path-injection@deeptutor/services/web_source/sync.py",
+    "py/path-injection@deeptutor/services/github_source/sync.py",
+    "py/path-injection@deeptutor/services/rag/visual_assets.py",
+    "py/path-injection@deeptutor/api/routers/visualizers.py",
+    "py/path-injection@deeptutor/api/routers/workspace.py",
+    "py/path-injection@deeptutor/services/partners/workspace.py",
+    "py/path-injection@deeptutor/services/rag/pipelines/lightrag/write_lock.py",
+    "py/incomplete-url-substring-sanitization@deeptutor/runtime/agentic/client.py",
+    "py/incomplete-url-substring-sanitization@deeptutor/runtime/ts_engine/config.py",
+    "py/incomplete-url-substring-sanitization@deeptutor/knowledge/manager.py",
+    "py/incomplete-url-substring-sanitization@deeptutor/services/llm/provider_core/openai_compat_provider.py",
+    "py/incomplete-url-substring-sanitization@deeptutor/services/rag/pipelines/graphrag/provider.py",
+    "py/clear-text-logging-sensitive-data@deeptutor/services/mcp/secrets.py",
+    "py/clear-text-logging-sensitive-data@deeptutor/api/security_guard.py",
+    "py/clear-text-logging-sensitive-data@deeptutor/services/codex_auth/service.py",
+    "py/weak-sensitive-data-hashing@deeptutor/learning/assessment.py",
+    "py/weak-sensitive-data-hashing@deeptutor/runtime/agentic/client.py",
+    "py/weak-sensitive-data-hashing@deeptutor/services/llm/provider_factory.py",
+    "py/weak-cryptographic-algorithm@deeptutor/partners/channels/weixin.py",
+    "GHSA-ghv9-86vm-4v8m:npm/cross-spawn@7.0.6",
+    "PYSEC-2026-4298:PyPI/python-jose@3.5.0",
+    "GHSA-3qf3-8w2g-rqmx:PyPI/python-jose@3.5.0",
+    "PYSEC-2026-1325:PyPI/ecdsa@0.9.0",
+    "GHSA-wj6h-64fc-37mp:PyPI/ecdsa@0.9.0",
+    "GHSA-6j4f-fj2g-mc7p:npm/brace-expansion@1.1.14",
+    "GHSA-mh99-v99m-4gvg:npm/brace-expansion@1.1.14",
+    "GHSA-qhr7-859c-m2p7:npm/brace-expansion@1.1.14",
+    "GHSA-rgw5-rvv9-x895:npm/brace-expansion@1.1.14",
+    "GHSA-6j4f-fj2g-mc7p:npm/brace-expansion@2.1.1",
+    "GHSA-mh99-v99m-4gvg:npm/brace-expansion@2.1.1",
+    "GHSA-qhr7-859c-m2p7:npm/brace-expansion@2.1.1",
+    "GHSA-rgw5-rvv9-x895:npm/brace-expansion@2.1.1",
+    "GHSA-px8p-9vwx-vf98:npm/fflate@0.8.2",
+    "GHSA-2756-j7rr-9464:npm/unzipper@0.10.14",
+    "review:default-network-exposure"
+   ],
+   "rejected": [],
+   "reviewer": "Claude (AI investigator, V2 experiment). Citations are re-verified by the engine; entries that fail are rejected."
+  }
+ },
+ {
+  "name": "Black fresh V2 scan + evidence review",
+  "scan_id": "scan-20261209-black-v2a1",
+  "v1": {
+   "recommendation": "Proceed with caution",
+   "publication": "published"
+  },
+  "v2": {
+   "recommendation": "Okay to install with caution",
+   "publication": "advisory_eligible_with_warnings"
+  },
+  "expected": {
+   "recommendation": "Okay to install with caution",
+   "publication": "advisory_eligible_with_warnings",
+   "ledger_applied": 1,
+   "ledger_rejected": 0
+  },
+  "passed": true,
+  "checks": {
+   "evidence_unchanged": true,
+   "recommendation": true,
+   "publication": true,
+   "ledger": true
+  },
+  "dispositions": {
+   "confirmed_risk": 1
+  },
+  "severity_unknown_v1": 0,
+  "severity_unknown_v2": 0,
+  "findings_v1_records": 4,
+  "ledger_groups": 1,
+  "material_coverage_gaps": [],
+  "investigation_required": 0,
+  "state_counts": {
+   "confirmed_risk": 1
+  },
+  "required_mitigations": [],
+  "review_ledger": {
+   "applied": [
+    "py/stack-trace-exposure@src/blackd/__init__.py"
+   ],
+   "rejected": [],
+   "reviewer": "Claude (AI investigator, V2 experiment). Citations are re-verified by the engine; entries that fail are rejected."
+  }
+ },
+ {
+  "name": "Tamper test: ledger skips a flow source and misquotes code",
+  "scan_id": "scan-20261209-deeptutor-v2a1",
+  "v1": {
+   "recommendation": "Proceed with caution",
+   "publication": "published"
+  },
+  "v2": {
+   "recommendation": "Proceed with caution",
+   "publication": "held_investigation_required"
+  },
+  "expected": {
+   "recommendation": "Proceed with caution",
+   "publication": "held_investigation_required",
+   "ledger_applied": 0,
+   "ledger_rejected": 2
+  },
+  "passed": true,
+  "checks": {
+   "evidence_unchanged": true,
+   "recommendation": true,
+   "publication": true,
+   "ledger": true
+  },
+  "dispositions": {
+   "probable_material": 84,
+   "unresolved": 18,
+   "not_applicable": 327,
+   "nonblocking_concern": 138,
+   "duplicate": 119
+  },
+  "severity_unknown_v1": 56,
+  "severity_unknown_v2": 1,
+  "findings_v1_records": 1033,
+  "ledger_groups": 686,
+  "material_coverage_gaps": [],
+  "investigation_required": 102,
+  "state_counts": {
+   "unresolved_material": 102,
+   "not_applicable": 446,
+   "unresolved": 138
+  },
+  "required_mitigations": [],
+  "review_ledger": {
+   "applied": [],
+   "rejected": [
+    {
+     "key": "py/path-injection@deeptutor/knowledge/add_documents.py",
+     "reason": "1 data-flow source(s) not reviewed, e.g. ['deeptutor/api/routers/knowledge.py:5245']"
+    },
+    {
+     "key": "py/weak-sensitive-data-hashing@deeptutor/learning/assessment.py",
+     "reason": "citation text not found at deeptutor/learning/assessment.py:211-211"
+    }
+   ],
+   "reviewer": "tamper test"
+  }
  }
 ]

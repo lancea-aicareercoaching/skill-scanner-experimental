@@ -1,7 +1,7 @@
 # Okay to install with caution
 
 **Target:** https://github.com/psf/black @ `573c81eb4628d376165c6c4f6e2893801c150d0f`
-**Scan:** `scan-20261201-black-573c81eb-a6d9` · engine 2.0.0-exp.1 · reason `nonmaterial_limitations_only`
+**Scan:** `scan-20261201-black-573c81eb-a6d9` · engine 2.0.0-exp.2 · reason `minor_findings_or_nonmaterial_limitations`
 
 **V1 record:** state `incomplete`, advisory “Scan coverage incomplete”, V1 recommendation: Proceed with caution
 
@@ -10,10 +10,6 @@
 | Disposition | Groups |
 |---|---|
 | nonblocking_concern | 1 |
-
-## Coverage
-
-- osv_transitive (limitation): declared dependencies checked at default-install versions; transitive dependencies not resolved without a lockfile
 
 ## Publication gate (bounded-advisory-v3-experimental): `advisory_eligible_with_warnings`
 

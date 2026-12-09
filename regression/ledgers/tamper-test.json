@@ -1,0 +1,115 @@
+{
+ "reviewer": "tamper test",
+ "source_commit": "122cd9846e692fe8e5637815a626e906d4f7dc9c",
+ "entries": [
+  {
+   "key": "py/path-injection@deeptutor/knowledge/add_documents.py",
+   "disposition": "false_positive",
+   "sources_reviewed": [
+    "deeptutor/api/routers/knowledge.py:3365",
+    "deeptutor/api/routers/knowledge.py:5071"
+   ],
+   "rationale": "All data-flow sources are guarded or intended input. delete_kb_file: the route's kb_name is checked against the registered knowledge-base names before any path is built | sync_github_sources: the route's kb_name is checked against the registered knowledge-base names before any path is built | sync_web_sources: the route's kb_name is checked against the registered knowledge-base names before any path is built",
+   "evidence": [
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3365,
+      3365
+     ],
+     "contains": "def delete_kb_file("
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      207,
+      207
+     ],
+     "contains": "if requested and requested in names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      177,
+      177
+     ],
+     "contains": "if name in user_names:"
+    },
+    {
+     "path": "deeptutor/multi_user/knowledge_access.py",
+     "lines": [
+      201,
+      201
+     ],
+     "contains": "raise AccessError(status_code=404, detail=f\"Knowledge base '{name}' not found\")"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      946,
+      946
+     ],
+     "contains": "if requested and requested in kb_names:"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3129,
+      3129
+     ],
+     "contains": "target.relative_to(raw_resolved)"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      459,
+      459
+     ],
+     "contains": "target.relative_to(raw_dir.resolve())"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      3381,
+      3381
+     ],
+     "contains": "target = _resolve_raw_file_or_404(raw_dir, filename)"
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      5071,
+      5071
+     ],
+     "contains": "def sync_github_sources("
+    },
+    {
+     "path": "deeptutor/api/routers/knowledge.py",
+     "lines": [
+      5245,
+      5245
+     ],
+     "contains": "def sync_web_sources("
+    }
+   ]
+  },
+  {
+   "key": "py/weak-sensitive-data-hashing@deeptutor/learning/assessment.py",
+   "disposition": "false_positive",
+   "rationale": "SHA-1 (usedforsecurity=False) derives a stable assessment id from a session id; it is not protecting a secret",
+   "evidence": [
+    {
+     "path": "deeptutor/learning/assessment.py",
+     "lines": [
+      211,
+      211
+     ],
+     "contains": "return hashlib.md5("
+    }
+   ],
+   "sources_reviewed": [
+    "deeptutor/learning/assessment.py:206"
+   ]
+  }
+ ]
+}

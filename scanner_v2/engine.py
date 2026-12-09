@@ -1,5 +1,5 @@
 """Assess one existing scan folder and write decision-v2.json / decision-v2.md."""
-import collections, datetime, json, pathlib, posixpath, re
+import collections, os, datetime, json, pathlib, posixpath, re
 from . import ENGINE_VERSION, decide, ingest, investigate, manifests, paths, render
 
 CODE_EXT = {".py": "python", ".pyw": "python", ".js": "js", ".jsx": "js", ".mjs": "js", ".cjs": "js", ".ts": "js",
@@ -61,6 +61,13 @@ def assess_program(ev, src):
     from .usage import UsageIndex
     ctx.usage = UsageIndex(src, repo, commit, tree)
     ctx.load(sorted(set(manifest_paths) | set(inv_paths)))
+    if ctx.declared and not os.environ.get("V2_NO_RESOLVE"):
+        pins = ctx.resolve()
+        if pins is None:
+            coverage.append(_gap("python_resolution", False, f"exact resolution unavailable ({ctx.resolution_note}); newest-allowed heuristic used",
+                                 status="limitation"))
+        else:
+            notes.append(f"Python dependencies resolved to {len(pins)} exact versions: {ctx.resolution_note}")
     groups = investigate.codeql_groups(records["codeql"])
     osv = report.get("osv") or {}
     if osv.get("status") in ("success", "findings"):
@@ -78,8 +85,9 @@ def assess_program(ev, src):
             groups += dgroups
             notes.append(f"OSV produced no inventory; V2 checked {info['checked']} of {info['dependencies_declared']} declared PyPI dependencies at their default-install versions")
             out_extra["declared_dependency_check"] = info
-            coverage.append(_gap("osv_transitive", False, "declared dependencies checked at default-install versions; transitive dependencies not resolved without a lockfile",
-                                 status="limitation"))
+            if not ctx.resolved:
+                coverage.append(_gap("osv_transitive", False, "declared dependencies checked at default-install versions; transitive dependencies not resolved without a lockfile",
+                                     status="limitation"))
             if info["unavailable"]:
                 coverage.append(_gap("osv_declared_unavailable", True, f"could not check: {info['unavailable']}", "retry with OSV/registry access"))
             if other:
@@ -139,6 +147,7 @@ def assess(folder, src, out_dir=None, v1_recommendation=None, review_ledger=None
             groups, coverage, notes, files = assess_skill(ev)
         else:
             groups, coverage, notes, files = assess_program(ev, src)
+            notes.append(_attach_flow_packets(folder, groups, src, result))
         review = None
         if review_ledger:
             from . import review as _review
@@ -164,6 +173,35 @@ def assess(folder, src, out_dir=None, v1_recommendation=None, review_ledger=None
         (d / "decision-v2.json").write_text(json.dumps(out, indent=1, default=list) + "\n")
         (d / "decision-v2.md").write_text(render.markdown(out))
     return out
+
+def _attach_flow_packets(folder, groups, src, result):
+    """Record every CodeQL data-flow source per group (so a review must cover all of them) and attach
+    an investigation packet to each open material CodeQL group. Needs the SARIF kept by V2 scans."""
+    sarifs = sorted(pathlib.Path(folder).glob("sarif/*.sarif"))
+    if not sarifs:
+        return "no SARIF in the scan folder; data-flow sources not recorded (V1 evidence keeps none)"
+    from .flows import Packets
+    repo = re.sub(r"^https://github.com/", "", result.get("repository_url", ""))
+    commit = result.get("source_commit")
+    P = Packets([json.loads(p.read_text()) for p in sarifs], lambda path: src.source_file(repo, commit, path))
+    with_packets = 0
+    for g in groups:
+        if g["analyzer"] != "codeql":
+            continue
+        sources, packets = {}, []
+        for line in g.get("lines") or []:
+            pk = P.packet(g["rule"], g["file"], line)
+            for s in pk["sources"]:
+                sources[f"{s['path']}:{s['line']}"] = (s.get("handler") or {}).get("name")
+            packets.append(pk)
+        g["flow_sources"] = sorted(sources)
+        g["flow_source_handlers"] = dict(sorted(sources.items()))
+        if g["disposition"] in ("probable_material", "unresolved") and packets:
+            g["investigation_packet"] = [{"sink": pk["sink"], "sources": [
+                {k: s[k] for k in ("path", "line", "text", "kind", "handler")} | {"guard_hints": s["guard_hints"][:8]}
+                for s in pk["sources"]]} for pk in packets[:20]]
+            with_packets += 1
+    return f"data-flow sources recorded from {len(sarifs)} SARIF file(s); investigation packets attached to {with_packets} open CodeQL groups"
 
 def _severity_by_records(groups):
     c = collections.Counter()

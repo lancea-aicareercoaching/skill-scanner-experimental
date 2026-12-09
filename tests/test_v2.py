@@ -42,7 +42,10 @@ class Decision(unittest.TestCase):
     def test_precedence(self):
         self.assertEqual(self.rec([g("material_risk"), g("unresolved")]), "Do not install")
         self.assertEqual(self.rec([g("probable_material"), g("nonblocking_concern")]), "Proceed with caution")
-        self.assertEqual(self.rec([g("nonblocking_concern")]), "Okay to install with caution")
+        self.assertEqual(self.rec([g("nonblocking_concern", sev="medium")]), "Okay to install with caution")
+        self.assertEqual(self.rec([dict(g("nonblocking_concern"), scope="build_time")]), "Okay to install with caution")
+        self.assertEqual(self.rec([g("nonblocking_concern")]), "Proceed with caution")  # unreviewed high = material unresolved
+        self.assertEqual(self.rec([g("confirmed_risk", sev="medium")]), "Okay to install with caution")
         self.assertEqual(self.rec([g("not_applicable"), g("duplicate"), g("false_positive")]), "Okay to install")
     def test_material_gap_never_okay(self):
         self.assertEqual(self.rec([], [{"check": "codeql", "material": True, "status": "gap"}]), "Proceed with caution")
@@ -119,3 +122,86 @@ class SkillScan(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EvidenceReviewTests(unittest.TestCase):
+    """Ledger rules added for evidence-based resolution."""
+
+    class Src:
+        def __init__(self, files):
+            self.files = files
+        def source_file(self, repo, commit, path):
+            return self.files.get(path)
+
+    def _group(self, **kw):
+        g = {"analyzer": "codeql", "key": "py/path-injection@a.py", "rule": "py/path-injection", "file": "a.py",
+             "severity": "high", "disposition": "probable_material", "flow_sources": ["r.py:1", "r.py:5"]}
+        g.update(kw)
+        return g
+
+    def test_all_flow_sources_must_be_reviewed(self):
+        from scanner_v2 import review
+        src = self.Src({"r.py": "def h(name):\n    check(name)\n"})
+        cite = [{"path": "r.py", "lines": [2, 2], "contains": "check(name)"}]
+        g = self._group()
+        led = {"source_commit": "c", "entries": [{"key": g["key"], "disposition": "false_positive", "rationale": "guarded",
+                                                    "evidence": cite, "sources_reviewed": ["r.py:1"]}]}
+        applied, rejected = review.apply([g], led, src, "o/r", "c")
+        self.assertEqual(applied, [])
+        self.assertIn("not reviewed", rejected[0]["reason"])
+        led["entries"][0]["sources_reviewed"] = ["r.py:1", "r.py:5"]
+        applied, rejected = review.apply([g], led, src, "o/r", "c")
+        self.assertEqual(applied, [g["key"]])
+        self.assertEqual(g["disposition"], "false_positive")
+
+    def test_citation_needs_quoted_text(self):
+        from scanner_v2 import review
+        src = self.Src({"r.py": "x = 1\n"})
+        g = self._group(flow_sources=[])
+        led = {"source_commit": "c", "entries": [{"key": g["key"], "disposition": "false_positive", "rationale": "r",
+                                                    "evidence": [{"path": "r.py", "lines": [1, 1]}]}]}
+        _, rejected = review.apply([g], led, src, "o/r", "c")
+        self.assertIn("without quoted text", rejected[0]["reason"])
+
+    def test_confirmed_material_without_mitigation_blocks(self):
+        g = self._group(disposition="confirmed_risk")
+        self.assertEqual(decide.recommend([g], [])["recommendation"], "Do not install")
+
+    def test_confirmed_material_with_cited_mitigation_is_proceed_with_caution(self):
+        g = self._group(disposition="confirmed_risk", mitigation={"text": "bind to localhost", "evidence": []})
+        d = decide.recommend([g], [])
+        self.assertEqual(d["recommendation"], "Proceed with caution")
+        self.assertEqual(d["required_mitigations"][0]["mitigation"], "bind to localhost")
+
+    def test_assessed_severity_sets_materiality(self):
+        g = self._group(disposition="confirmed_risk", assessed_severity="low")
+        self.assertEqual(decide.recommend([g], [])["recommendation"], "Okay to install with caution")
+
+    def test_reviewer_raised_finding_enters_assessment(self):
+        from scanner_v2 import review
+        src = self.Src({"s.py": 'host="0.0.0.0"\n'})
+        groups = []
+        led = {"source_commit": "c", "entries": [], "additional_findings": [
+            {"id": "exposure", "title": "listens on all interfaces", "severity": "high", "disposition": "confirmed_risk",
+             "rationale": "default bind", "evidence": [{"path": "s.py", "lines": [1, 1], "contains": '0.0.0.0'}]}]}
+        applied, rejected = review.apply(groups, led, src, "o/r", "c")
+        self.assertEqual(applied, ["review:exposure"])
+        self.assertEqual(decide.recommend(groups, [])["recommendation"], "Do not install")
+
+    def test_npm_dependency_chain(self):
+        from scanner_v2 import manifests
+        lock = json.dumps({"packages": {"": {"dependencies": {"a": "1"}, "devDependencies": {"d": "1"}},
+                                         "node_modules/a": {"dependencies": {"b": "1"}},
+                                         "node_modules/b": {}, "node_modules/d": {"dependencies": {"b": "1"}}}})
+        chains = manifests.npm_dependency_chains(lock, "b")
+        self.assertIn("<root> > a > b", [" > ".join(c) for c in chains])
+        self.assertIn("<root> (dev) > d > b", [" > ".join(c) for c in chains])
+
+    def test_resolver_requirement_lines_are_sanitised(self):
+        from scanner_v2 import resolver
+        lines = resolver._lines({"click": [(">=8", "pyproject.toml", None)],
+                                 "evil": [("; rm -rf /", "requirements.txt", None)],
+                                 "tomli": [("", "pyproject.toml", "python_version < '3.11'")]})
+        self.assertIn("click >=8", lines)
+        self.assertIn("evil", lines)
+        self.assertIn("tomli ; python_version < '3.11'", lines)
