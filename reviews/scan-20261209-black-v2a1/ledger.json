@@ -1,0 +1,69 @@
+{
+ "reviewer": "Claude (AI investigator, V2 experiment). Citations are re-verified by the engine; entries that fail are rejected.",
+ "source_commit": "573c81eb4628d376165c6c4f6e2893801c150d0f",
+ "entries": [
+  {
+   "key": "py/stack-trace-exposure@src/blackd/__init__.py",
+   "disposition": "confirmed_risk",
+   "assessed_severity": "low",
+   "sources_reviewed": [
+    "src/blackd/__init__.py:177",
+    "src/blackd/__init__.py:206",
+    "src/blackd/__init__.py:208",
+    "src/blackd/__init__.py:212"
+   ],
+   "rationale": "No traceback is returned anywhere; the responses carry exception messages. Three of the four (decode error, InvalidInput, SourceASTParseError) are intended 400 messages about the caller's own source text. The catch-all returns str(e) of any unexpected exception, which can reveal internal detail to the caller. Impact is low: it is only in the optional blackd server (installed with the 'd' extra), which binds to localhost by default.",
+   "evidence": [
+    {
+     "path": "src/blackd/__init__.py",
+     "lines": [
+      178,
+      178
+     ],
+     "contains": "return web.Response(status=400, headers=headers, text=str(e))"
+    },
+    {
+     "path": "src/blackd/__init__.py",
+     "lines": [
+      213,
+      213
+     ],
+     "contains": "logging.exception(\"Exception during handling a request\")"
+    },
+    {
+     "path": "src/blackd/__init__.py",
+     "lines": [
+      214,
+      214
+     ],
+     "contains": "return web.Response(status=500, headers=headers, text=str(e))"
+    },
+    {
+     "path": "src/blackd/__init__.py",
+     "lines": [
+      76,
+      76
+     ],
+     "contains": "default=\"localhost\","
+    },
+    {
+     "path": "pyproject.toml",
+     "lines": [
+      71,
+      71
+     ],
+     "contains": "d = [\"aiohttp>=3.10\"]"
+    },
+    {
+     "path": "pyproject.toml",
+     "lines": [
+      112,
+      112
+     ],
+     "contains": "blackd = \"blackd:patched_main [d]\""
+    }
+   ]
+  }
+ ],
+ "additional_findings": []
+}
