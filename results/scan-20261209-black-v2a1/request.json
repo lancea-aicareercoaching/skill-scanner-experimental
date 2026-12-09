@@ -1,0 +1,7 @@
+{
+  "request_id": "scan-20261209-black-v2a1",
+  "repository_url": "https://github.com/psf/black",
+  "requested_ref": "573c81eb4628d376165c6c4f6e2893801c150d0f",
+  "source_commit": "573c81eb4628d376165c6c4f6e2893801c150d0f",
+  "pipeline_version": "program-v2exp"
+}

@@ -1,0 +1,103 @@
+{
+  "schema_version": 2,
+  "target_kind": "software_program",
+  "request_id": "scan-20261209-black-v2a1",
+  "repository_url": "https://github.com/psf/black",
+  "requested_ref": "573c81eb4628d376165c6c4f6e2893801c150d0f",
+  "source_commit": "573c81eb4628d376165c6c4f6e2893801c150d0f",
+  "pipeline_version": "program-v2exp",
+  "scan_mode": "static_code_and_dependency",
+  "antivirus_included": false,
+  "codeql": {
+    "status": "success",
+    "languages": "python",
+    "sarif_findings": 4
+  },
+  "osv": {
+    "status": "no_inventory",
+    "vulnerabilities": null,
+    "sources_checked": 0,
+    "explanation": "OSV-Scanner found no lockfile or recognised manifest; V2 checks declared dependencies instead"
+  },
+  "embedded_skills": {
+    "status": "none_found",
+    "discovered_count": 0,
+    "scan_limit": 100,
+    "selected_count": 0,
+    "scope": "embedded skill folder (SKILL.md and adjacent files, bounded)",
+    "results": []
+  },
+  "state": "needs_review",
+  "contextual_evidence": {
+    "schema_version": 2,
+    "request_id": "scan-20261209-black-v2a1",
+    "source_commit": "573c81eb4628d376165c6c4f6e2893801c150d0f",
+    "codeql": {
+      "total_records": 4,
+      "included_records": 4,
+      "truncated": false,
+      "pages": [
+        {
+          "path": "evidence-codeql-000001.json",
+          "page": 1,
+          "count": 4,
+          "sha256": "0ff4d94bf1f209626395184d5de5902a8946e1a0a03f9f96341553638e9ca63d"
+        }
+      ],
+      "severity_counts": {
+        "medium": 4
+      }
+    },
+    "osv": {
+      "total_records": 0,
+      "included_records": 0,
+      "truncated": false,
+      "pages": [],
+      "severity_counts": {}
+    }
+  },
+  "distribution_verification": {
+    "scan_id": "scan-20261209-black-v2a1",
+    "source_commit": "573c81eb4628d376165c6c4f6e2893801c150d0f",
+    "repository": "psf/black",
+    "status": "screened_no_pattern_matches",
+    "limitations": [
+      "Pattern-based screening is not proof of absence of secrets, private data or malware.",
+      "Redistribution rights and uncertain content require evidence-based review; no candidate code executed."
+    ],
+    "flags": [],
+    "archive_sha256": "90a262524f38bcb9df0d59de1613db4f48c63edcba728d4a7577dffcfa0f870c",
+    "license_files": [
+      "LICENSE"
+    ],
+    "license_blob_ids": {
+      "LICENSE": "7a9b891f713e1d0a522f042a28f28ba0c5f390d4"
+    },
+    "files_examined": 579,
+    "distribution_decision": {
+      "status": "advisory_eligible",
+      "policy": "bounded-advisory-v2",
+      "scan_id": "scan-20261209-black-v2a1",
+      "repository": "psf/black",
+      "source_commit": "573c81eb4628d376165c6c4f6e2893801c150d0f",
+      "archive_sha256": "90a262524f38bcb9df0d59de1613db4f48c63edcba728d4a7577dffcfa0f870c",
+      "license_files": {
+        "LICENSE": "7a9b891f713e1d0a522f042a28f28ba0c5f390d4"
+      },
+      "identified_licenses": {
+        "LICENSE": "MIT"
+      },
+      "scope": "Unapproved unchanged public source only; retain all original licenses and notices; no installation clearance",
+      "limitations": [
+        "Pattern-based screening is not proof of absence of secrets, private data or malware.",
+        "Redistribution rights and uncertain content require evidence-based review; no candidate code executed."
+      ],
+      "reference_commit": "cc4fe1ac462bd3ad3c81a07234baf7d9541ee871",
+      "license": "MIT",
+      "license_file": "LICENSE",
+      "license_blob": "7a9b891f713e1d0a522f042a28f28ba0c5f390d4",
+      "reason": "Recognized unmodified permissive license text; preserve complete archive and original notices"
+    }
+  },
+  "run_url": "https://github.com/lancea-aicareercoaching/skill-scanner-experimental/actions/runs/48336212413"
+}
