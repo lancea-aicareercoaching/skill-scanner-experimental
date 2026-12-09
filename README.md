@@ -28,6 +28,7 @@ Results are committed to `results/<scan-id>/`. Open `decision-v2.md` for the sum
 
 - Candidate repositories are checked out as data with `persist-credentials: false`, no submodules and no LFS. No candidate code, build, install hook or test is executed. CodeQL uses `build-mode: none`.
 - Only official, pinned scanner tools are installed: CodeQL action, OSV-Scanner v2.7.1, and SkillSpector at the same commit as V1.
+- This is a public test repository: nothing secret or internal belongs here. Public repos get free Actions minutes and free CodeQL.
 - Free services only: GitHub Actions minutes, OSV.dev, PyPI/npm public registries and CISA KEV. No paid service is used.
 - The workflows write only to this repository. They never publish releases or candidate source.
 

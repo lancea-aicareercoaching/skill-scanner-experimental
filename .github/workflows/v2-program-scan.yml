@@ -226,7 +226,7 @@ jobs:
           cp -r "v2-results/$REQUEST_ID/." "results/$REQUEST_ID/"
           python3 -m scanner_v2 "results/$REQUEST_ID" --out "results/$REQUEST_ID" --source-dir .candidate
           cat "results/$REQUEST_ID/decision-v2.md" >> "$GITHUB_STEP_SUMMARY"
-      - name: Save results to this private repository
+      - name: Save results to this repository
         env: {REQUEST_ID: '${{ needs.prepare.outputs.request_id }}'}
         run: |
           git config user.name "skill-scanner-v2-bot"

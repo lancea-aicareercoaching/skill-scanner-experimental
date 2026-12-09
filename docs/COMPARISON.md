@@ -31,4 +31,4 @@ Three cases are a small sample. They cannot show that V2 performs better across 
 - 82 DeepTutor items are `probable_material` (high/critical static alerts or vulnerable installed dependencies). V2 cannot confirm or dismiss exploitability without code review. The python-jose example shows the review-ledger route: the critical advisory needs an asymmetric key, DeepTutor uses HS256 with a server secret, and the ledger entry was applied only after its citations were verified.
 - Range resolution assumes a fresh install today. Transitive constraints are not solved without a lockfile.
 - CVSS v4-only advisories with no label or alias stay unknown (1 record).
-- The fresh-scan workflows (CodeQL / OSV / SkillSpector in the private repo) still need a first cloud run to confirm them end to end. Whether CodeQL runs in a private repository without GitHub Code Security also needs confirming.
+- The fresh-scan workflows (CodeQL / OSV / SkillSpector) need a first cloud run to confirm them end to end. See the Actions results in the repository.

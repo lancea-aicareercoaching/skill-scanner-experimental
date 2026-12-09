@@ -11,8 +11,8 @@ Skill Scanner V1 (`skill-scanner`, v1.4.13) stays the production scanner. Use th
 
 ## Fixed destination
 
-- Repository: `lancea-aicareercoaching/skill-scanner-experimental` (must be **private**), branch `main`.
-- Before the first write in a conversation, read the repository metadata and confirm `private: true`. If it is not private, stop and tell the user. Never write anything to it in that case.
+- Repository: `lancea-aicareercoaching/skill-scanner-experimental` (a **public** test repository, so that GitHub Actions and CodeQL can run free of charge), branch `main`.
+- Everything written there is public. Never write secrets, tokens, personal data, internal SOP or Drive content, or anything the user has not said may be public. Request files contain only public repository URLs, refs and scan IDs.
 - Read-only reference: `lancea-aicareercoaching/team-skill-review` (V1). **Never write to the V1 repository**, the V1 skill, Google Drive SOPs or any other production file.
 - Candidate repositories are input data, never destinations.
 
