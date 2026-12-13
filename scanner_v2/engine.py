@@ -43,7 +43,7 @@ def assess_program(ev, src):
         counts, total, unsupported = _language_coverage(tree)
         share = sum(unsupported.values()) / total if total else 0
         if unsupported:
-            coverage.append(_gap("codeql_language_coverage", share >= 0.10,
+            coverage.append(_gap("codeql_language_coverage", share >= 0.10 and sum(unsupported.values()) >= 5,
                                  f"runtime code files in languages CodeQL was not configured for: {dict(unsupported)} ({share:.0%} of code files)",
                                  "add the language to the CodeQL matrix"))
         notes.append(f"language inventory from pinned tree: {dict(counts)}")
@@ -61,7 +61,7 @@ def assess_program(ev, src):
     from .usage import UsageIndex
     ctx.usage = UsageIndex(src, repo, commit, tree)
     ctx.load(sorted(set(manifest_paths) | set(inv_paths)))
-    if ctx.declared and not os.environ.get("V2_NO_RESOLVE"):
+    if (ctx.declared or ctx.static_runtime_declaration) and not os.environ.get("V2_NO_RESOLVE"):
         pins = ctx.resolve()
         if pins is None:
             coverage.append(_gap("python_resolution", False, f"exact resolution unavailable ({ctx.resolution_note}); newest-allowed heuristic used",

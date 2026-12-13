@@ -12,7 +12,7 @@ Dispositions:
   false_positive       withdrawn advisory or equivalent authoritative evidence
   duplicate            same advisory/package/version already counted from another inventory
 """
-import collections, posixpath, re
+import tomllib, collections, posixpath, re
 from . import manifests, paths, severity, versions
 
 MATERIAL = {"critical", "high"}
@@ -60,6 +60,7 @@ class DependencyContext:
         self.files_read = []
         self.usage, self.usage_cache = None, {}
         self.resolved, self.resolution_note = None, None
+        self.static_runtime_declaration = False  # a PEP 621 [project] table declares runtime deps statically
 
     def resolve(self):
         """Exact default-install versions from a uv resolution of the runtime declarations."""
@@ -85,6 +86,13 @@ class DependencyContext:
                     self.declared.setdefault(k, []).extend(v)
             elif base == "pyproject.toml":
                 text = self.fetch(p)
+                if text and "/" not in p:
+                    try:
+                        proj = tomllib.loads(text).get("project") or {}
+                        if proj and "dependencies" not in (proj.get("dynamic") or []):
+                            self.static_runtime_declaration = True
+                    except tomllib.TOMLDecodeError:
+                        pass
                 if text:
                     req, opt = manifests.parse_pyproject(text, p)
                     for k, v in req.items():
@@ -116,6 +124,10 @@ def _inventory_kind(rec, ctx):
     eco, name, ver = pkg.get("ecosystem"), pkg.get("name", ""), pkg.get("version")
     if base in manifests.LOCKFILES:
         scope = "runtime"
+        if (eco == "PyPI" and ctx is not None and getattr(ctx, "static_runtime_declaration", False)
+                and getattr(ctx, "resolved", None) is not None and manifests.pep503(name) not in ctx.resolved
+                and manifests.pep503(name) not in ctx.optional):
+            return "locked", "dev_only", path  # in the lockfile only for dev/test/docs groups; a default install does not get it
         lock = ctx.locks.get(path) if ctx else None
         if lock is not None:
             meta = lock.get((name, ver))
@@ -204,6 +216,11 @@ def osv_groups(records, ctx):
             out.append(dict(base, disposition="duplicate", rationale="same advisory, package and version counted from another inventory"))
             continue
         seen.add(key)
+        if scope == "dev_only" and not str(rec.get("id", "")).startswith("MAL-"):
+            out.append(dict(base, disposition="not_applicable", applicability="not_installed_by_default",
+                            rationale=f"{name} is only in the lockfile's development groups; installing the project does not install it "
+                                      "(exact uv resolution of the statically declared runtime dependencies does not include it)"))
+            continue
         if rec.get("withdrawn"):
             out.append(dict(base, disposition="false_positive", rationale="advisory withdrawn"))
             continue

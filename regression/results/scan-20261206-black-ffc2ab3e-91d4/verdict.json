@@ -1,6 +1,6 @@
 {
  "verdict": "Install",
- "reason": "no serious risk found; only minor findings remain",
+ "reason": "no serious risk found; minor findings are listed in the details",
  "before_use": [],
  "reviewed": false,
  "open_serious_findings": 0,
@@ -8,5 +8,5 @@
  "repository_url": "https://github.com/psf/black",
  "source_commit": "ffc2ab3ea76c5d6e3eaabf0e3be2ff8da129b44e",
  "skill_path": null,
- "engine_version": "2.0.0-exp.3"
+ "engine_version": "2.0.0-exp.4"
 }

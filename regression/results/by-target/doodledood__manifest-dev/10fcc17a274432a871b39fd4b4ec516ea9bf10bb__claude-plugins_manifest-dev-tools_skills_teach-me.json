@@ -8,6 +8,6 @@
  "repository_url": "https://github.com/doodledood/manifest-dev",
  "source_commit": "10fcc17a274432a871b39fd4b4ec516ea9bf10bb",
  "skill_path": "claude-plugins/manifest-dev-tools/skills/teach-me",
- "engine_version": "2.0.0-exp.3",
+ "engine_version": "2.0.0-exp.4",
  "result_folder": "results/scan-20261130-teachme-4b8c92f6d1"
 }

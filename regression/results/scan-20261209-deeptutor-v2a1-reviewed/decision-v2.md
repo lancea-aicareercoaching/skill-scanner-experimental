@@ -11,7 +11,7 @@
 **Detailed recommendation:** Proceed with caution
 
 **Target:** https://github.com/HKUDS/DeepTutor @ `122cd9846e692fe8e5637815a626e906d4f7dc9c`
-**Scan:** `scan-20261209-deeptutor-v2a1` · engine 2.0.0-exp.3 · reason `confirmed_material_risk_with_required_mitigation`
+**Scan:** `scan-20261209-deeptutor-v2a1` · engine 2.0.0-exp.4 · reason `confirmed_material_risk_with_required_mitigation`
 
 **V1 record:** state `needs_review`, advisory “None”, V1 recommendation: Proceed with caution
 

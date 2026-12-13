@@ -224,3 +224,20 @@ class VerdictTests(unittest.TestCase):
         card = decide.verdict_card(d)
         self.assertEqual(card["verdict"], "Proceed with caution")
         self.assertEqual(card["before_use"], ["bind to 127.0.0.1"])
+
+
+class DevOnlyLockTests(unittest.TestCase):
+    def test_dev_only_lock_package_is_not_applicable(self):
+        class Ctx:
+            static_runtime_declaration = True
+            resolved = {}
+            optional = {}
+            locks = {}
+            declared = {}
+        rec = {"id": "GHSA-x", "package": {"ecosystem": "PyPI", "name": "virtualenv", "version": "20.0"},
+               "inventory": {"path": "uv.lock"}, "database_specific": {"severity": "HIGH"},
+               "affected": [{"package": {"ecosystem": "PyPI", "name": "virtualenv"}, "ranges": []}]}
+        g = investigate.osv_groups([rec], Ctx())[0]
+        self.assertEqual(g["disposition"], "not_applicable")
+        mal = dict(rec, id="MAL-2026-1")
+        self.assertNotEqual(investigate.osv_groups([mal], Ctx())[0]["disposition"], "not_applicable")

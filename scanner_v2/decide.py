@@ -108,7 +108,9 @@ def verdict_card(d):
             parts.append("the scan could not check everything")
         reason = "; ".join(parts) or "unresolved serious findings"
     elif key == "okay_with_caution":
-        reason = "no serious risk found; only minor findings remain"
+        minor = [g for g in d.get("ledger", []) if g.get("state") in ("confirmed_risk", "unresolved")]
+        reason = ("no serious risk found; minor findings are listed in the details" if minor
+                  else "no risk found; minor scan limitations are listed in the details")
     else:
         reason = "no risk found in what was scanned"
     return {"verdict": VERDICT[key], "reason": reason, "before_use": mitig,

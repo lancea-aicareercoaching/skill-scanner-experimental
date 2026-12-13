@@ -5,7 +5,7 @@ description: Experimental V2 of Skill Scanner. Use only when the user explicitly
 
 # Skill Scanner V2 - Experimental
 
-**Package version:** `2.0.0-exp.3` · **Status:** isolated experiment, not a replacement for Skill Scanner V1.
+**Package version:** `2.0.0-exp.4` · **Status:** isolated experiment, not a replacement for Skill Scanner V1.
 
 Skill Scanner V1 (`skill-scanner`, v1.4.13) stays the production scanner. Use this skill only when the user explicitly asks for V2, the experimental scanner, or a V1-vs-V2 comparison. Otherwise use V1.
 

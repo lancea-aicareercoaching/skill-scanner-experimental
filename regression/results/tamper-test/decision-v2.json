@@ -1,6 +1,6 @@
 {
- "engine_version": "2.0.0-exp.3",
- "assessed_at": "2026-12-13T10:49:13+00:00",
+ "engine_version": "2.0.0-exp.4",
+ "assessed_at": "2026-12-13T10:57:26+00:00",
  "scan_id": "scan-20261209-deeptutor-v2a1",
  "target_kind": "software_program",
  "repository_url": "https://github.com/HKUDS/DeepTutor",
@@ -9,8 +9,8 @@
  "original_evidence": {
   "folder": "results/scan-20261209-deeptutor-v2a1",
   "sha256": {
-   "decision-v2.json": "fddf6815b8cca307fb2f04867ace4b4156e1f4bac69d2aba55d657777b6971cc",
-   "decision-v2.md": "5b50744059cd05fd3be9019e97f339594e278ef7762418a77d4311e8cf1d907c",
+   "decision-v2.json": "5f7637fd92108c1bcdc21e0414f16a12834b048a63a8437279219309f2a31910",
+   "decision-v2.md": "e331af1833a61858f40611e3f227bc2c74dd5835c2bf3525d651ac5462cd9b8a",
    "distribution.json": "8038d24474a821a2d87e8c75ff973c7bbf573726e177d3f7ec7572c9a6df59dc",
    "evidence-codeql-000001.json": "bd77a9cb005aef5dbf5ea87fae8ff1b552cb87152f2ffe0cbfd77f387cc804f1",
    "evidence-osv-000001.json": "cb527e665027ad6b5d191319f803d948e36da88c0c149cde700b33e1a21368b3",
@@ -23,7 +23,7 @@
    "request.json": "60c299ae3183d8668b9a3c568670830e75773a130e0dc735702aa15d95bca5e4",
    "result.json": "dda3242c17121c44f3e532cc5aa492829577725cc14523aaa04e3795a8bb8a9c",
    "skills.json": "eb1d2c1c4729e0c766bde6dde5be1daceef8eddbe3bd60f45a048c2cba32c41c",
-   "verdict.json": "142af04f40da5c9712122a5bd1de8f6eae9df9c35e1ad41bb78ee4b67921fc53"
+   "verdict.json": "4197c7271ae0a72a22a7d829181c7dc18e770a433e0fb2dc4d1d46f75b8b621a"
   },
   "pages_verified": 6,
   "problems": []
