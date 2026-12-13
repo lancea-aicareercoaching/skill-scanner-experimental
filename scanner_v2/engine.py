@@ -172,7 +172,27 @@ def assess(folder, src, out_dir=None, v1_recommendation=None, review_ledger=None
         d.mkdir(parents=True, exist_ok=True)
         (d / "decision-v2.json").write_text(json.dumps(out, indent=1, default=list) + "\n")
         (d / "decision-v2.md").write_text(render.markdown(out))
+        card = dict(decide.verdict_card(out), scan_id=out.get("scan_id"), repository_url=out.get("repository_url"),
+                    source_commit=out.get("source_commit"), skill_path=out.get("skill_path"), engine_version=ENGINE_VERSION)
+        (d / "verdict.json").write_text(json.dumps(card, indent=1) + "\n")
+        _index(d, card)
     return out
+
+def _index(out_dir, card):
+    """results/by-target/<owner>__<repo>/<commit>[__<skill path>].json -> latest verdict for that exact target,
+    so a repeat request for the same commit is answered without rescanning. One file per target: no write conflicts."""
+    d = pathlib.Path(out_dir)
+    if d.parent.name != "results" or not card.get("repository_url") or not card.get("source_commit"):
+        return
+    repo = re.sub(r"^https://github.com/", "", card["repository_url"]).strip("/").replace("/", "__")
+    name = card["source_commit"] + (("__" + re.sub(r"[^A-Za-z0-9._-]+", "_", card["skill_path"])) if card.get("skill_path") else "")
+    target = d.parent / "by-target" / repo / f"{name}.json"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if target.exists():
+        prev = json.loads(target.read_text())
+        if prev.get("reviewed") and not card.get("reviewed") and prev.get("scan_id") != card.get("scan_id"):
+            return  # an evidence-reviewed verdict for this exact target is not replaced by an unreviewed rescan
+    target.write_text(json.dumps(dict(card, result_folder=f"results/{d.name}"), indent=1) + "\n")
 
 def _attach_flow_packets(folder, groups, src, result):
     """Record every CodeQL data-flow source per group (so a review must cover all of them) and attach

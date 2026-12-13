@@ -1,0 +1,15 @@
+{
+ "verdict": "Proceed with caution",
+ "reason": "2 confirmed risk(s) that need a setting change before use; 22 serious finding(s) not yet cleared by evidence",
+ "before_use": [
+  "Only people who can manage a partner can reach this, and in a single-user install that is the owner of the machine. Run DeepTutor single-user (auth off is acceptable only when bound to 127.0.0.1), and do not give untrusted people accounts that can own or manage partners until upstream validates these names.",
+  "Before first run, either enable authentication in the auth settings or start the server bound to 127.0.0.1 (deeptutor CLI --host 127.0.0.1; for Docker publish 127.0.0.1:8001:8001). Do not expose the port to untrusted networks."
+ ],
+ "reviewed": true,
+ "open_serious_findings": 22,
+ "scan_id": "scan-20261209-deeptutor-v2a1",
+ "repository_url": "https://github.com/HKUDS/DeepTutor",
+ "source_commit": "122cd9846e692fe8e5637815a626e906d4f7dc9c",
+ "skill_path": null,
+ "engine_version": "2.0.0-exp.3"
+}

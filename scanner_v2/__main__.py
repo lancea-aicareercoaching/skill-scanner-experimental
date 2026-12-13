@@ -15,6 +15,6 @@ import json as _j, pathlib as _p
 commit = _j.loads((_p.Path(a.folder) / "result.json").read_text()).get("source_commit")
 d = engine.assess(a.folder, Sources(a.cache, a.offline, a.source_dir, commit), a.out, a.v1_recommendation,
                   _j.loads(_p.Path(a.review_ledger).read_text()) if a.review_ledger else None)
-print(json.dumps({"scan_id": d["scan_id"], "recommendation": d["decision"].get("recommendation"),
+print(json.dumps({"scan_id": d["scan_id"], "verdict": d["decision"].get("verdict"), "recommendation": d["decision"].get("recommendation"),
                   "publication": (d.get("publication") or {}).get("status"),
                   "dispositions": d["decision"].get("disposition_counts")}, indent=1))

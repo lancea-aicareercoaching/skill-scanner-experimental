@@ -205,3 +205,22 @@ class EvidenceReviewTests(unittest.TestCase):
         self.assertIn("click >=8", lines)
         self.assertIn("evil", lines)
         self.assertIn("tomli ; python_version < '3.11'", lines)
+
+
+class VerdictTests(unittest.TestCase):
+    def test_three_way_verdict(self):
+        g = {"analyzer": "osv", "key": "k", "severity": "medium", "disposition": "nonblocking_concern"}
+        self.assertEqual(decide.recommend([g], [])["verdict"], "Install")
+        self.assertEqual(decide.recommend([], [])["verdict"], "Install")
+        g2 = dict(g, severity="high", disposition="probable_material")
+        self.assertEqual(decide.recommend([g2], [])["verdict"], "Proceed with caution")
+        g3 = dict(g, severity="high", disposition="material_risk")
+        self.assertEqual(decide.recommend([g3], [])["verdict"], "Do not install")
+
+    def test_verdict_card_lists_mitigations(self):
+        g = {"analyzer": "review", "key": "review:x", "rule": "exposed", "severity": "high",
+             "disposition": "confirmed_risk", "mitigation": {"text": "bind to 127.0.0.1", "evidence": []}}
+        d = {"decision": decide.recommend([g], []), "ledger": [g]}
+        card = decide.verdict_card(d)
+        self.assertEqual(card["verdict"], "Proceed with caution")
+        self.assertEqual(card["before_use"], ["bind to 127.0.0.1"])

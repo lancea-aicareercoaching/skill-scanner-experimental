@@ -1,6 +1,6 @@
 {
- "engine_version": "2.0.0-exp.1",
- "assessed_at": "2026-12-09T15:26:42+00:00",
+ "engine_version": "2.0.0-exp.3",
+ "assessed_at": "2026-12-13T10:49:42+00:00",
  "scan_id": "scan-20261209-teachme-v2a1",
  "target_kind": "ai_skill",
  "repository_url": "https://github.com/doodledood/manifest-dev",
@@ -9,8 +9,11 @@
  "original_evidence": {
   "folder": "results/scan-20261209-teachme-v2a1",
   "sha256": {
+   "decision-v2.json": "132c9b4e42a4cae29c5e4ad62d425fa479e0d83ce479775cd4474c91268c6c6c",
+   "decision-v2.md": "47116e443b0e63f1ae3f766ef973492857aeeda24ef18c88c8648f0fbc14110a",
    "report.json": "045efb5dc8da5574365ea722b10b499955456ee56c535f3354b2ecb90a6f8b28",
-   "result.json": "ad033626299a169d8dc9f72df62153f8072100d66d1b41b5abe00f57f3af7568"
+   "result.json": "ad033626299a169d8dc9f72df62153f8072100d66d1b41b5abe00f57f3af7568",
+   "verdict.json": "2e310be38345b419198a46f6e3fc0be29a34f9fca4e69e87b0002cc422e44d84"
   },
   "pages_verified": 0,
   "problems": []
@@ -27,13 +30,16 @@
  ],
  "decision": {
   "policy": "decision-policy-v2-exp",
+  "verdict": "Install",
   "recommendation": "Okay to install",
   "recommendation_key": "okay",
   "reason_code": "no_unresolved_risk_in_scope",
   "disposition_counts": {},
+  "state_counts": {},
   "material_coverage_gaps": [],
   "nonmaterial_limitations": [],
-  "investigation_required": []
+  "investigation_required": [],
+  "required_mitigations": []
  },
  "severity_before": {},
  "severity_after": {},

@@ -59,5 +59,5 @@ jobs:
           cat "results/$REQUEST_ID/decision-v2.md" >> "$GITHUB_STEP_SUMMARY"
           git config user.name "skill-scanner-v2-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "results/$REQUEST_ID" && git commit -m "V2 skill scan $REQUEST_ID"
+          git add "results/$REQUEST_ID" $(ls -d results/by-target 2>/dev/null) && git commit -m "V2 skill scan $REQUEST_ID"
           for i in 1 2 3; do git pull --rebase --quiet origin main && git push origin HEAD:main && exit 0; sleep 5; done; exit 1

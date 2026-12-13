@@ -1,0 +1,12 @@
+{
+ "verdict": "Proceed with caution",
+ "reason": "102 serious finding(s) not yet cleared by evidence",
+ "before_use": [],
+ "reviewed": true,
+ "open_serious_findings": 102,
+ "scan_id": "scan-20261209-deeptutor-v2a1",
+ "repository_url": "https://github.com/HKUDS/DeepTutor",
+ "source_commit": "122cd9846e692fe8e5637815a626e906d4f7dc9c",
+ "skill_path": null,
+ "engine_version": "2.0.0-exp.3"
+}

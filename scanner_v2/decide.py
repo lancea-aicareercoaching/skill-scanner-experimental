@@ -23,6 +23,12 @@ Popularity, stars and licence never change the outcome.
 """
 from . import DECISION_POLICY, PUBLICATION_POLICY
 
+VERDICT = {  # the three answers a user sees by default
+    "do_not_install": "Do not install",
+    "proceed_with_caution": "Proceed with caution",
+    "okay_with_caution": "Install",
+    "okay": "Install",
+}
 LABELS = {
     "do_not_install": "Do not install",
     "proceed_with_caution": "Proceed with caution",
@@ -72,7 +78,7 @@ def recommend(groups, coverage):
         for g in groups if g["state"] == "unresolved" and g["material"]]
     investigation += [{"key": c["check"], "analyzer": c["check"], "severity": "coverage", "disposition": "coverage_gap",
                        "next_step": c.get("next_step", "re-run the analyzer")} for c in material_gaps]
-    return {"policy": DECISION_POLICY, "recommendation": LABELS[key], "recommendation_key": key,
+    return {"policy": DECISION_POLICY, "verdict": VERDICT[key], "recommendation": LABELS[key], "recommendation_key": key,
             "reason_code": reason, "disposition_counts": counts, "state_counts": states,
             "material_coverage_gaps": [c["check"] for c in material_gaps],
             "nonmaterial_limitations": [c["check"] for c in minor_gaps] +
@@ -80,6 +86,33 @@ def recommend(groups, coverage):
             "investigation_required": investigation,
             "required_mitigations": [{"key": g["key"], "finding": g.get("rule") or g.get("advisory"),
                                       "mitigation": g["mitigation"]["text"]} for g in confirmed_material if g.get("mitigation")]}
+
+def verdict_card(d):
+    """The short answer: verdict, one-line reason, and what to do first (if anything)."""
+    dec = d["decision"]
+    key = dec.get("recommendation_key")
+    if not key:
+        return {"verdict": None, "reason": "the scan did not finish; no verdict", "before_use": []}
+    open_items = len(dec.get("investigation_required") or [])
+    mitig = [m["mitigation"] for m in dec.get("required_mitigations") or []]
+    confirmed = [g for g in d.get("ledger", []) if g.get("state") == "confirmed_risk" and g.get("material") and not g.get("mitigation")]
+    if key == "do_not_install":
+        reason = f"confirmed serious risk: {confirmed[0].get('rule') or confirmed[0].get('advisory') or confirmed[0]['key']}" if confirmed else "confirmed serious risk"
+    elif key == "proceed_with_caution":
+        parts = []
+        if mitig:
+            parts.append(f"{len(mitig)} confirmed risk(s) that need a setting change before use")
+        if open_items:
+            parts.append(f"{open_items} serious finding(s) not yet cleared by evidence")
+        if dec.get("material_coverage_gaps"):
+            parts.append("the scan could not check everything")
+        reason = "; ".join(parts) or "unresolved serious findings"
+    elif key == "okay_with_caution":
+        reason = "no serious risk found; only minor findings remain"
+    else:
+        reason = "no risk found in what was scanned"
+    return {"verdict": VERDICT[key], "reason": reason, "before_use": mitig,
+            "reviewed": bool(dec.get("review_ledger")), "open_serious_findings": open_items}
 
 def _next_step(g):
     if g["analyzer"] == "codeql":

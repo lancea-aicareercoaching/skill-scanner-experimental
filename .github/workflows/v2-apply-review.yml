@@ -41,5 +41,5 @@ jobs:
           cat "$OUT/decision-v2.md" >> "$GITHUB_STEP_SUMMARY"
           git config user.name "skill-scanner-v2-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$OUT" && git commit -m "V2 decision for $SCAN with review ledger $LEDGER"
+          git add "$OUT" $(ls -d results/by-target 2>/dev/null) && git commit -m "V2 decision for $SCAN with review ledger $LEDGER"
           for i in 1 2 3; do git pull --rebase --quiet origin main && git push origin HEAD:main && exit 0; sleep 5; done; exit 1

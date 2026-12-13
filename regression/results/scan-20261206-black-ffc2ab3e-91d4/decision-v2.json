@@ -1,6 +1,6 @@
 {
- "engine_version": "2.0.0-exp.2",
- "assessed_at": "2026-12-09T16:21:57+00:00",
+ "engine_version": "2.0.0-exp.3",
+ "assessed_at": "2026-12-13T10:48:50+00:00",
  "scan_id": "scan-20261206-black-ffc2ab3e-91d4",
  "target_kind": "software_program",
  "repository_url": "https://github.com/psf/black",
@@ -127,6 +127,7 @@
  ],
  "decision": {
   "policy": "decision-policy-v2-exp",
+  "verdict": "Install",
   "recommendation": "Okay to install with caution",
   "recommendation_key": "okay_with_caution",
   "reason_code": "minor_findings_or_nonmaterial_limitations",

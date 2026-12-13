@@ -1,6 +1,6 @@
 {
- "engine_version": "2.0.0-exp.2",
- "assessed_at": "2026-12-09T16:21:50+00:00",
+ "engine_version": "2.0.0-exp.3",
+ "assessed_at": "2026-12-13T10:48:43+00:00",
  "scan_id": "scan-20261129-deeptutor-f19c4e82b6",
  "target_kind": "software_program",
  "repository_url": "https://github.com/HKUDS/DeepTutor",
@@ -51,6 +51,7 @@
  ],
  "decision": {
   "policy": "decision-policy-v2-exp",
+  "verdict": "Proceed with caution",
   "recommendation": "Proceed with caution",
   "recommendation_key": "proceed_with_caution",
   "reason_code": "unresolved_material_findings_or_gaps",

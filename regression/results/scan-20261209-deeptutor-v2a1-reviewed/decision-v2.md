@@ -1,7 +1,17 @@
 # Proceed with caution
 
+2 confirmed risk(s) that need a setting change before use; 22 serious finding(s) not yet cleared by evidence.
+
+**Before use:**
+- Only people who can manage a partner can reach this, and in a single-user install that is the owner of the machine. Run DeepTutor single-user (auth off is acceptable only when bound to 127.0.0.1), and do not give untrusted people accounts that can own or manage partners until upstream validates these names.
+- Before first run, either enable authentication in the auth settings or start the server bound to 127.0.0.1 (deeptutor CLI --host 127.0.0.1; for Docker publish 127.0.0.1:8001:8001). Do not expose the port to untrusted networks.
+
+<details><summary>Evidence behind this verdict</summary>
+
+**Detailed recommendation:** Proceed with caution
+
 **Target:** https://github.com/HKUDS/DeepTutor @ `122cd9846e692fe8e5637815a626e906d4f7dc9c`
-**Scan:** `scan-20261209-deeptutor-v2a1` · engine 2.0.0-exp.2 · reason `confirmed_material_risk_with_required_mitigation`
+**Scan:** `scan-20261209-deeptutor-v2a1` · engine 2.0.0-exp.3 · reason `confirmed_material_risk_with_required_mitigation`
 
 **V1 record:** state `needs_review`, advisory “None”, V1 recommendation: Proceed with caution
 
@@ -60,3 +70,5 @@
 - Dispositions are automated and evidence-bounded; probable_material is not a confirmed exploit.
 - Default-install versions reflect registry state at assessment time.
 - Path context is heuristic and recorded per finding.
+
+</details>

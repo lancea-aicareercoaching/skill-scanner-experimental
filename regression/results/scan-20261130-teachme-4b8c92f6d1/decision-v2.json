@@ -1,6 +1,6 @@
 {
- "engine_version": "2.0.0-exp.2",
- "assessed_at": "2026-12-09T16:21:47+00:00",
+ "engine_version": "2.0.0-exp.3",
+ "assessed_at": "2026-12-13T10:48:40+00:00",
  "scan_id": "scan-20261130-teachme-4b8c92f6d1",
  "target_kind": "ai_skill",
  "repository_url": "https://github.com/doodledood/manifest-dev",
@@ -27,6 +27,7 @@
  ],
  "decision": {
   "policy": "decision-policy-v2-exp",
+  "verdict": "Install",
   "recommendation": "Okay to install",
   "recommendation_key": "okay",
   "reason_code": "no_unresolved_risk_in_scope",

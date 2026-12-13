@@ -1,7 +1,13 @@
-# Okay to install with caution
+# Install
+
+No serious risk found; only minor findings remain.
+
+<details><summary>Evidence behind this verdict</summary>
+
+**Detailed recommendation:** Okay to install with caution
 
 **Target:** https://github.com/psf/black @ `ffc2ab3ea76c5d6e3eaabf0e3be2ff8da129b44e`
-**Scan:** `scan-20261206-black-ffc2ab3e-91d4` · engine 2.0.0-exp.2 · reason `minor_findings_or_nonmaterial_limitations`
+**Scan:** `scan-20261206-black-ffc2ab3e-91d4` · engine 2.0.0-exp.3 · reason `minor_findings_or_nonmaterial_limitations`
 
 **V1 record:** state `incomplete`, advisory “Scan coverage incomplete”, V1 recommendation: not recorded (advisory: Scan coverage incomplete)
 
@@ -25,3 +31,5 @@
 - Dispositions are automated and evidence-bounded; probable_material is not a confirmed exploit.
 - Default-install versions reflect registry state at assessment time.
 - Path context is heuristic and recorded per finding.
+
+</details>

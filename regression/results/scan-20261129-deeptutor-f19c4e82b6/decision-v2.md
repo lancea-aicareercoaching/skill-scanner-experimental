@@ -1,7 +1,13 @@
 # Proceed with caution
 
+99 serious finding(s) not yet cleared by evidence.
+
+<details><summary>Evidence behind this verdict</summary>
+
+**Detailed recommendation:** Proceed with caution
+
 **Target:** https://github.com/HKUDS/DeepTutor @ `122cd9846e692fe8e5637815a626e906d4f7dc9c`
-**Scan:** `scan-20261129-deeptutor-f19c4e82b6` · engine 2.0.0-exp.2 · reason `unresolved_material_findings_or_gaps`
+**Scan:** `scan-20261129-deeptutor-f19c4e82b6` · engine 2.0.0-exp.3 · reason `unresolved_material_findings_or_gaps`
 
 **V1 record:** state `needs_review`, advisory “Findings require review”, V1 recommendation: Proceed with caution
 
@@ -61,3 +67,5 @@
 - Dispositions are automated and evidence-bounded; probable_material is not a confirmed exploit.
 - Default-install versions reflect registry state at assessment time.
 - Path context is heuristic and recorded per finding.
+
+</details>

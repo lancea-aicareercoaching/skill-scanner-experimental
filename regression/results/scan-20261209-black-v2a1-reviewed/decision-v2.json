@@ -1,6 +1,6 @@
 {
- "engine_version": "2.0.0-exp.2",
- "assessed_at": "2026-12-09T16:22:14+00:00",
+ "engine_version": "2.0.0-exp.3",
+ "assessed_at": "2026-12-13T10:49:07+00:00",
  "scan_id": "scan-20261209-black-v2a1",
  "target_kind": "software_program",
  "repository_url": "https://github.com/psf/black",
@@ -9,14 +9,15 @@
  "original_evidence": {
   "folder": "results/scan-20261209-black-v2a1",
   "sha256": {
-   "decision-v2.json": "78a0c1510a3a164ba36317a489ad26fb578a3d21af444d055cc15f3149163b1e",
-   "decision-v2.md": "769c8eacced6b2d69d9769af47d247eadecf0c94405863e604320d8de73d5d35",
+   "decision-v2.json": "5c4a25488bcb604e873b0712a6f818d1fc2eeac00f14782da74c9642c02aa1d5",
+   "decision-v2.md": "3c0974f452e9ad358752e06fd0d1c0682c6f7347abdc7a238d2be3a0c0d14303",
    "distribution.json": "0fa5941fab16a05045dc6827449e0ebe3f6d38a03e47ba4979eaa2a105760287",
    "evidence-codeql-000001.json": "0ff4d94bf1f209626395184d5de5902a8946e1a0a03f9f96341553638e9ca63d",
    "report.json": "280d1a504c0a05d4e6dad308c9a9f74488bfd059d00d473949cb0fc12f26426b",
    "request.json": "7fa8739f840fc04fb2a53d67374a86909d837956e55527bb3d0d49124e7f5de8",
    "result.json": "4a8146e2dd2600d2f457e5e85e19cd383dc2884cc20db9de2af73ea4b7b6000b",
-   "skills.json": "7b8f543e058224b18747524ab2950477f82d74f0fd71d7d54a2a5196d9d04ced"
+   "skills.json": "7b8f543e058224b18747524ab2950477f82d74f0fd71d7d54a2a5196d9d04ced",
+   "verdict.json": "7e44ebd38ee6ff1e260207d0cda8635683e103b6f0a7bb4e6b1d28a57172eca2"
   },
   "pages_verified": 1,
   "problems": []
@@ -131,6 +132,7 @@
  ],
  "decision": {
   "policy": "decision-policy-v2-exp",
+  "verdict": "Install",
   "recommendation": "Okay to install with caution",
   "recommendation_key": "okay_with_caution",
   "reason_code": "minor_findings_or_nonmaterial_limitations",
