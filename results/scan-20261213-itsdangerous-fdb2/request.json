@@ -1,0 +1,7 @@
+{
+  "request_id": "scan-20261213-itsdangerous-fdb2",
+  "repository_url": "https://github.com/pallets/itsdangerous",
+  "requested_ref": "672971d66a2ef9f85151e53283113f33d642dabd",
+  "source_commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+  "pipeline_version": "program-v2exp"
+}

@@ -1,0 +1,4161 @@
+{
+ "engine_version": "2.0.0-exp.3",
+ "assessed_at": "2026-12-13T10:54:55+00:00",
+ "scan_id": "scan-20261213-itsdangerous-fdb2",
+ "target_kind": "software_program",
+ "repository_url": "https://github.com/pallets/itsdangerous",
+ "source_commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+ "skill_path": null,
+ "original_evidence": {
+  "folder": "results/scan-20261213-itsdangerous-fdb2",
+  "sha256": {
+   "distribution.json": "634dee727ceacb6fca5bb39e7eed99fd63a68374de8a28c917d62804a4c67474",
+   "evidence-osv-000001.json": "79974e6af273665b2531199d4b29e28f18792989934da0c2f37728367a676423",
+   "evidence-osv-000002.json": "58b6a6ab461a04efbfbd29fd6155dae5028b091cf6c284b14ec280096922bacc",
+   "osv.json": "03311fd3a8d2684d0582d9b8ab86be93aaa2e730cd87e4419e3ceb4ac61f201c",
+   "report.json": "cc859f06b25975bc6f680fe2f56ae4f5d4009192f65c0466e1cc1dddc077d7dd",
+   "request.json": "42548818876794e0e060a217b75dce9d3b657ab68f79ad6dba9e75a0ab67fb8b",
+   "result.json": "a6efccd3c29fa221081e5a80dd4031c098c21b4fbdddb3a01d727117da9251b2",
+   "skills.json": "7b8f543e058224b18747524ab2950477f82d74f0fd71d7d54a2a5196d9d04ced"
+  },
+  "pages_verified": 2,
+  "problems": []
+ },
+ "v1": {
+  "state": "needs_review",
+  "advisory": null,
+  "deployment_eligibility": null,
+  "recommendation": null
+ },
+ "coverage": [
+  {
+   "check": "codeql_language_coverage",
+   "status": "gap",
+   "material": true,
+   "detail": "runtime code files in languages CodeQL was not configured for: {'shell': 1} (11% of code files)",
+   "next_step": "add the language to the CodeQL matrix"
+  }
+ ],
+ "notes": [
+  "language inventory from pinned tree: {'shell': 1, 'python': 8}",
+  "dependency evidence from OSV inventory",
+  "data-flow sources recorded from 1 SARIF file(s); investigation packets attached to 0 open CodeQL groups"
+ ],
+ "decision": {
+  "policy": "decision-policy-v2-exp",
+  "verdict": "Proceed with caution",
+  "recommendation": "Proceed with caution",
+  "recommendation_key": "proceed_with_caution",
+  "reason_code": "unresolved_material_findings_or_gaps",
+  "disposition_counts": {
+   "probable_material": 43,
+   "nonblocking_concern": 80,
+   "material_risk": 2
+  },
+  "state_counts": {
+   "unresolved_material": 43,
+   "unresolved": 80,
+   "confirmed_risk": 2
+  },
+  "material_coverage_gaps": [
+   "codeql_language_coverage"
+  ],
+  "nonmaterial_limitations": [],
+  "investigation_required": [
+   {
+    "key": "GHSA-82r6-8w77-94w6:PyPI/anyio@4.9.0",
+    "analyzer": "osv",
+    "severity": "critical",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "GHSA-6q48-6c7w-9gw2:PyPI/certifi@2025.4.26",
+    "analyzer": "osv",
+    "severity": "critical",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "GHSA-hq85-5cpj-mr62:PyPI/uv@0.7.8",
+    "analyzer": "osv",
+    "severity": "critical",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "PYSEC-2026-1942:PyPI/starlette@0.46.2",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "PYSEC-2026-2281:PyPI/starlette@0.46.2",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "PYSEC-2026-249:PyPI/starlette@0.46.2",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "GHSA-7f5h-v6xp-fcq8:PyPI/starlette@0.46.2",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "GHSA-82w8-qh3p-5jfq:PyPI/starlette@0.46.2",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "GHSA-wqp7-x3pw-xc5r:PyPI/starlette@0.46.2",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "PYSEC-2026-1996:PyPI/urllib3@2.4.0",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "GHSA-2xpw-w6gg-jr37:PyPI/urllib3@2.4.0",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "GHSA-38jv-5279-wg99:PyPI/urllib3@2.4.0",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "GHSA-8988-9cw3-xx77:PyPI/urllib3@2.4.0",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "GHSA-gm62-xv2j-4w53:PyPI/urllib3@2.4.0",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "GHSA-vxq7-64xx-v4gw:PyPI/urllib3@2.4.0",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "PYSEC-2026-4013:PyPI/virtualenv@20.31.2",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "PYSEC-2026-4374:PyPI/virtualenv@20.31.2",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "PYSEC-2026-4379:PyPI/virtualenv@20.31.2",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "PYSEC-2026-4381:PyPI/virtualenv@20.31.2",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "PYSEC-2026-4382:PyPI/virtualenv@20.31.2",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "PYSEC-2026-4384:PyPI/virtualenv@20.31.2",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "PYSEC-2026-4385:PyPI/virtualenv@20.31.2",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "PYSEC-2026-4386:PyPI/virtualenv@20.31.2",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "PYSEC-2026-4387:PyPI/virtualenv@20.31.2",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "GHSA-394h-qwmc-48pf:PyPI/virtualenv@20.31.2",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "GHSA-5vjq-rrrf-7h2q:PyPI/virtualenv@20.31.2",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "GHSA-6w3r-xr62-4xcp:PyPI/virtualenv@20.31.2",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "GHSA-8rjx-v5ww-45pp:PyPI/virtualenv@20.31.2",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "GHSA-94p9-xgh2-xp45:PyPI/virtualenv@20.31.2",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "GHSA-c947-3pg5-gm8q:PyPI/virtualenv@20.31.2",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "GHSA-c978-59m8-c77v:PyPI/virtualenv@20.31.2",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "GHSA-p58f-9548-mpm2:PyPI/virtualenv@20.31.2",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "GHSA-vxj4-q4g9-crj7:PyPI/virtualenv@20.31.2",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "GHSA-x78j-v8h9-3j2q:PyPI/virtualenv@20.31.2",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "PYSEC-2026-4025:PyPI/anyio@4.9.0",
+    "analyzer": "osv",
+    "severity": "critical",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "PYSEC-2026-4320:PyPI/certifi@2025.4.26",
+    "analyzer": "osv",
+    "severity": "critical",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "PYSEC-2026-1994:PyPI/urllib3@2.4.0",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "PYSEC-2026-1998:PyPI/urllib3@2.4.0",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "PYSEC-2026-4175:PyPI/urllib3@2.4.0",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "PYSEC-2026-4177:PyPI/urllib3@2.4.0",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "PYSEC-2026-4321:PyPI/uv@0.7.8",
+    "analyzer": "osv",
+    "severity": "critical",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "PYSEC-2026-4011:PyPI/virtualenv@20.31.2",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "PYSEC-2026-4014:PyPI/virtualenv@20.31.2",
+    "analyzer": "osv",
+    "severity": "high",
+    "disposition": "probable_material",
+    "next_step": "establish the installed version/scope or obtain severity; a fixed upstream release resolves it"
+   },
+   {
+    "key": "codeql_language_coverage",
+    "analyzer": "codeql_language_coverage",
+    "severity": "coverage",
+    "disposition": "coverage_gap",
+    "next_step": "add the language to the CodeQL matrix"
+   }
+  ],
+  "required_mitigations": []
+ },
+ "severity_before": {
+  "critical": 3,
+  "high": 31,
+  "unknown": 13,
+  "medium": 47,
+  "low": 31
+ },
+ "severity_after": {
+  "critical": 6,
+  "high": 37,
+  "medium": 51,
+  "low": 31
+ },
+ "severity_after_groups": {
+  "critical": 6,
+  "high": 37,
+  "medium": 51,
+  "low": 31
+ },
+ "ledger": [
+  {
+   "analyzer": "osv",
+   "key": "GHSA-82r6-8w77-94w6:PyPI/anyio@4.9.0",
+   "advisory": "GHSA-82r6-8w77-94w6",
+   "aliases": [
+    "CVE-2026-63374",
+    "PYSEC-2026-4025"
+   ],
+   "package": "anyio",
+   "ecosystem": "PyPI",
+   "version": "4.9.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "critical",
+   "score": null,
+   "severity_source": "advisory_label",
+   "summary": "AnyIO: TLSStream IDNA 2003 host name encoding enables potential TLS certificate spoofing",
+   "count": 1,
+   "fixed_versions": [
+    "4.14.2"
+   ],
+   "applicable_version": "4.9.0",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "critical advisory affects anyio 4.9.0, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 4.14.2",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-6q48-6c7w-9gw2:PyPI/certifi@2025.4.26",
+   "advisory": "GHSA-6q48-6c7w-9gw2",
+   "aliases": [
+    "CVE-2026-144304",
+    "PYSEC-2026-4320"
+   ],
+   "package": "certifi",
+   "ecosystem": "PyPI",
+   "version": "2025.4.26",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "critical",
+   "score": null,
+   "severity_source": "advisory_label",
+   "summary": "certifi bundles emSign root CAs with compromised intermediate CA keys",
+   "count": 1,
+   "fixed_versions": [
+    "2026.10.18"
+   ],
+   "applicable_version": "2025.4.26",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "critical advisory affects certifi 2025.4.26, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 2026.10.18",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-hq85-5cpj-mr62:PyPI/uv@0.7.8",
+   "advisory": "GHSA-hq85-5cpj-mr62",
+   "aliases": [
+    "CVE-2026-119327",
+    "PYSEC-2026-4321"
+   ],
+   "package": "uv",
+   "ecosystem": "PyPI",
+   "version": "0.7.8",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "critical",
+   "score": null,
+   "severity_source": "advisory_label",
+   "summary": "uv's bundled CA store trusts an emSign root whose intermediate CA keys are compromised",
+   "count": 1,
+   "fixed_versions": [
+    "0.13.4"
+   ],
+   "applicable_version": "0.7.8",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "critical advisory affects uv 0.7.8, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 0.13.4",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-1942:PyPI/starlette@0.46.2",
+   "advisory": "PYSEC-2026-1942",
+   "aliases": [
+    "CVE-2025-62727",
+    "GHSA-7f5h-v6xp-fcq8"
+   ],
+   "package": "starlette",
+   "ecosystem": "PyPI",
+   "version": "0.46.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": 7.5,
+   "severity_source": "cvss_v3_vector",
+   "summary": "Starlette vulnerable to O(n^2) DoS via Range header merging in ``starlette.responses.FileResponse``",
+   "count": 1,
+   "fixed_versions": [
+    "0.49.1"
+   ],
+   "applicable_version": "0.46.2",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects starlette 0.46.2, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 0.49.1",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-2281:PyPI/starlette@0.46.2",
+   "advisory": "PYSEC-2026-2281",
+   "aliases": [
+    "CVE-2026-48818",
+    "GHSA-wqp7-x3pw-xc5r"
+   ],
+   "package": "starlette",
+   "ecosystem": "PyPI",
+   "version": "0.46.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": 7.5,
+   "severity_source": "cvss_v3_vector",
+   "summary": "",
+   "count": 1,
+   "fixed_versions": [
+    "1.1.0"
+   ],
+   "applicable_version": "0.46.2",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects starlette 0.46.2, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 1.1.0",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-249:PyPI/starlette@0.46.2",
+   "advisory": "PYSEC-2026-249",
+   "aliases": [
+    "CVE-2026-54283",
+    "GHSA-82w8-qh3p-5jfq"
+   ],
+   "package": "starlette",
+   "ecosystem": "PyPI",
+   "version": "0.46.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": 7.5,
+   "severity_source": "cvss_v3_vector",
+   "summary": "",
+   "count": 1,
+   "fixed_versions": [
+    "1.3.1"
+   ],
+   "applicable_version": "0.46.2",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects starlette 0.46.2, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 1.3.1",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-7f5h-v6xp-fcq8:PyPI/starlette@0.46.2",
+   "advisory": "GHSA-7f5h-v6xp-fcq8",
+   "aliases": [
+    "CVE-2025-62727",
+    "PYSEC-2026-1942"
+   ],
+   "package": "starlette",
+   "ecosystem": "PyPI",
+   "version": "0.46.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": 7.5,
+   "severity_source": "cvss_v3_vector",
+   "summary": "Starlette vulnerable to O(n^2) DoS via Range header merging in ``starlette.responses.FileResponse``",
+   "count": 1,
+   "fixed_versions": [
+    "0.49.1"
+   ],
+   "applicable_version": "0.46.2",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects starlette 0.46.2, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 0.49.1",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-82w8-qh3p-5jfq:PyPI/starlette@0.46.2",
+   "advisory": "GHSA-82w8-qh3p-5jfq",
+   "aliases": [
+    "CVE-2026-54283",
+    "PYSEC-2026-249"
+   ],
+   "package": "starlette",
+   "ecosystem": "PyPI",
+   "version": "0.46.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": 7.5,
+   "severity_source": "cvss_v3_vector",
+   "summary": "Starlette: request.form() limits silently ignored for application/x-www-form-urlencoded enable DoS",
+   "count": 1,
+   "fixed_versions": [
+    "1.3.1"
+   ],
+   "applicable_version": "0.46.2",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects starlette 0.46.2, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 1.3.1",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-wqp7-x3pw-xc5r:PyPI/starlette@0.46.2",
+   "advisory": "GHSA-wqp7-x3pw-xc5r",
+   "aliases": [
+    "CVE-2026-48818",
+    "PYSEC-2026-2281"
+   ],
+   "package": "starlette",
+   "ecosystem": "PyPI",
+   "version": "0.46.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": 7.5,
+   "severity_source": "cvss_v3_vector",
+   "summary": "Starlette: SSRF and NTLM credential theft via UNC paths in StaticFiles on Windows",
+   "count": 1,
+   "fixed_versions": [
+    "1.1.0"
+   ],
+   "applicable_version": "0.46.2",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects starlette 0.46.2, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 1.1.0",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-1996:PyPI/urllib3@2.4.0",
+   "advisory": "PYSEC-2026-1996",
+   "aliases": [
+    "CVE-2026-21441",
+    "GHSA-38jv-5279-wg99"
+   ],
+   "package": "urllib3",
+   "ecosystem": "PyPI",
+   "version": "2.4.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": 7.5,
+   "severity_source": "cvss_v3_vector",
+   "summary": "Decompression-bomb safeguards bypassed when following HTTP redirects (streaming API)",
+   "count": 1,
+   "fixed_versions": [
+    "2.6.3"
+   ],
+   "applicable_version": "2.4.0",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects urllib3 2.4.0, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 2.6.3",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-2xpw-w6gg-jr37:PyPI/urllib3@2.4.0",
+   "advisory": "GHSA-2xpw-w6gg-jr37",
+   "aliases": [
+    "CVE-2025-66471",
+    "PYSEC-2026-1994"
+   ],
+   "package": "urllib3",
+   "ecosystem": "PyPI",
+   "version": "2.4.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": null,
+   "severity_source": "advisory_label",
+   "summary": "urllib3 streaming API improperly handles highly compressed data",
+   "count": 1,
+   "fixed_versions": [
+    "2.6.0"
+   ],
+   "applicable_version": "2.4.0",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects urllib3 2.4.0, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 2.6.0",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-38jv-5279-wg99:PyPI/urllib3@2.4.0",
+   "advisory": "GHSA-38jv-5279-wg99",
+   "aliases": [
+    "CVE-2026-21441",
+    "PYSEC-2026-1996"
+   ],
+   "package": "urllib3",
+   "ecosystem": "PyPI",
+   "version": "2.4.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": 7.5,
+   "severity_source": "cvss_v3_vector",
+   "summary": "Decompression-bomb safeguards bypassed when following HTTP redirects (streaming API)",
+   "count": 1,
+   "fixed_versions": [
+    "2.6.3"
+   ],
+   "applicable_version": "2.4.0",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects urllib3 2.4.0, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 2.6.3",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-8988-9cw3-xx77:PyPI/urllib3@2.4.0",
+   "advisory": "GHSA-8988-9cw3-xx77",
+   "aliases": [
+    "CVE-2026-97687",
+    "PYSEC-2026-4175"
+   ],
+   "package": "urllib3",
+   "ecosystem": "PyPI",
+   "version": "2.4.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": null,
+   "severity_source": "advisory_label",
+   "summary": "urllib3: HTTPS proxy TLS configuration may be ignored or overridden",
+   "count": 1,
+   "fixed_versions": [
+    "2.8.0"
+   ],
+   "applicable_version": "2.4.0",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects urllib3 2.4.0, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 2.8.0",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-gm62-xv2j-4w53:PyPI/urllib3@2.4.0",
+   "advisory": "GHSA-gm62-xv2j-4w53",
+   "aliases": [
+    "CVE-2025-66418",
+    "PYSEC-2026-1998"
+   ],
+   "package": "urllib3",
+   "ecosystem": "PyPI",
+   "version": "2.4.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": null,
+   "severity_source": "advisory_label",
+   "summary": "urllib3 allows an unbounded number of links in the decompression chain",
+   "count": 1,
+   "fixed_versions": [
+    "2.6.0"
+   ],
+   "applicable_version": "2.4.0",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects urllib3 2.4.0, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 2.6.0",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-vxq7-64xx-v4gw:PyPI/urllib3@2.4.0",
+   "advisory": "GHSA-vxq7-64xx-v4gw",
+   "aliases": [
+    "CVE-2026-97689",
+    "PYSEC-2026-4177"
+   ],
+   "package": "urllib3",
+   "ecosystem": "PyPI",
+   "version": "2.4.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": null,
+   "severity_source": "advisory_label",
+   "summary": "urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size line into memory",
+   "count": 1,
+   "fixed_versions": [
+    "2.8.0"
+   ],
+   "applicable_version": "2.4.0",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects urllib3 2.4.0, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 2.8.0",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-4013:PyPI/virtualenv@20.31.2",
+   "advisory": "PYSEC-2026-4013",
+   "aliases": [
+    "BIT-virtualenv-2026-102925",
+    "CVE-2026-102925",
+    "GHSA-p58f-9548-mpm2"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": 7.8,
+   "severity_source": "cvss_v3_vector",
+   "summary": "virtualenv bash and fish activation scripts execute commands embedded in paths",
+   "count": 1,
+   "fixed_versions": [
+    "21.7.13"
+   ],
+   "applicable_version": "20.31.2",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects virtualenv 20.31.2, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 21.7.13",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-4374:PyPI/virtualenv@20.31.2",
+   "advisory": "PYSEC-2026-4374",
+   "aliases": [
+    "BIT-virtualenv-2026-113715",
+    "CVE-2026-113715",
+    "GHSA-qmx5-4p3x-wvqf"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": 8.4,
+   "severity_source": "cvss_v3_vector",
+   "summary": "",
+   "count": 1,
+   "fixed_versions": [
+    "21.14.9"
+   ],
+   "applicable_version": "20.31.2",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects virtualenv 20.31.2, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 21.14.9",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-4379:PyPI/virtualenv@20.31.2",
+   "advisory": "PYSEC-2026-4379",
+   "aliases": [
+    "BIT-virtualenv-2026-113720",
+    "CVE-2026-113720",
+    "GHSA-fc2g-4w5p-6whm"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": 7.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "",
+   "count": 1,
+   "fixed_versions": [
+    "21.14.9"
+   ],
+   "applicable_version": "20.31.2",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects virtualenv 20.31.2, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 21.14.9",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-4381:PyPI/virtualenv@20.31.2",
+   "advisory": "PYSEC-2026-4381",
+   "aliases": [
+    "BIT-virtualenv-2026-113722",
+    "CVE-2026-113722",
+    "GHSA-c978-59m8-c77v"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": 7.8,
+   "severity_source": "cvss_v3_vector",
+   "summary": "",
+   "count": 1,
+   "fixed_versions": [
+    "21.14.9"
+   ],
+   "applicable_version": "20.31.2",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects virtualenv 20.31.2, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 21.14.9",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-4382:PyPI/virtualenv@20.31.2",
+   "advisory": "PYSEC-2026-4382",
+   "aliases": [
+    "BIT-virtualenv-2026-113723",
+    "CVE-2026-113723",
+    "GHSA-6w3r-xr62-4xcp"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": 7.8,
+   "severity_source": "cvss_v3_vector",
+   "summary": "",
+   "count": 1,
+   "fixed_versions": [
+    "21.14.9"
+   ],
+   "applicable_version": "20.31.2",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects virtualenv 20.31.2, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 21.14.9",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-4384:PyPI/virtualenv@20.31.2",
+   "advisory": "PYSEC-2026-4384",
+   "aliases": [
+    "BIT-virtualenv-2026-113725",
+    "CVE-2026-113725",
+    "GHSA-vxj4-q4g9-crj7"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": 7.8,
+   "severity_source": "cvss_v3_vector",
+   "summary": "",
+   "count": 1,
+   "fixed_versions": [
+    "21.14.7"
+   ],
+   "applicable_version": "20.31.2",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects virtualenv 20.31.2, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 21.14.7",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-4385:PyPI/virtualenv@20.31.2",
+   "advisory": "PYSEC-2026-4385",
+   "aliases": [
+    "BIT-virtualenv-2026-113726",
+    "CVE-2026-113726",
+    "GHSA-5vjq-rrrf-7h2q"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": 7.8,
+   "severity_source": "cvss_v3_vector",
+   "summary": "",
+   "count": 1,
+   "fixed_versions": [
+    "21.14.4"
+   ],
+   "applicable_version": "20.31.2",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects virtualenv 20.31.2, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 21.14.4",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-4386:PyPI/virtualenv@20.31.2",
+   "advisory": "PYSEC-2026-4386",
+   "aliases": [
+    "BIT-virtualenv-2026-113732",
+    "CVE-2026-113732",
+    "GHSA-c947-3pg5-gm8q"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": 7.8,
+   "severity_source": "cvss_v3_vector",
+   "summary": "",
+   "count": 1,
+   "fixed_versions": [
+    "21.14.2"
+   ],
+   "applicable_version": "20.31.2",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects virtualenv 20.31.2, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 21.14.2",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-4387:PyPI/virtualenv@20.31.2",
+   "advisory": "PYSEC-2026-4387",
+   "aliases": [
+    "BIT-virtualenv-2026-113776",
+    "CVE-2026-113776",
+    "GHSA-8rjx-v5ww-45pp"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": 7.8,
+   "severity_source": "cvss_v3_vector",
+   "summary": "",
+   "count": 1,
+   "fixed_versions": [
+    "21.14.2"
+   ],
+   "applicable_version": "20.31.2",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects virtualenv 20.31.2, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 21.14.2",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-394h-qwmc-48pf:PyPI/virtualenv@20.31.2",
+   "advisory": "GHSA-394h-qwmc-48pf",
+   "aliases": [
+    "BIT-virtualenv-2026-113718",
+    "CVE-2026-113718",
+    "PYSEC-2026-4377"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": null,
+   "severity_source": "advisory_label",
+   "summary": "virtualenv: Xonsh activation literals depend on the script decoding codec",
+   "count": 1,
+   "fixed_versions": [
+    "21.14.9"
+   ],
+   "applicable_version": "20.31.2",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects virtualenv 20.31.2, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 21.14.9",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-5vjq-rrrf-7h2q:PyPI/virtualenv@20.31.2",
+   "advisory": "GHSA-5vjq-rrrf-7h2q",
+   "aliases": [
+    "BIT-virtualenv-2026-113726",
+    "CVE-2026-113726",
+    "PYSEC-2026-4385"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": 7.8,
+   "severity_source": "cvss_v3_vector",
+   "summary": "virtualenv activate runs commands from the environment name in zsh with PROMPT_SUBST",
+   "count": 1,
+   "fixed_versions": [
+    "21.14.4"
+   ],
+   "applicable_version": "20.31.2",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects virtualenv 20.31.2, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 21.14.4",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-6w3r-xr62-4xcp:PyPI/virtualenv@20.31.2",
+   "advisory": "GHSA-6w3r-xr62-4xcp",
+   "aliases": [
+    "BIT-virtualenv-2026-113723",
+    "CVE-2026-113723",
+    "PYSEC-2026-4382"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": null,
+   "severity_source": "advisory_label",
+   "summary": "virtualenv: Bash prompt values can change meaning under older compatibility modes",
+   "count": 1,
+   "fixed_versions": [
+    "21.14.9"
+   ],
+   "applicable_version": "20.31.2",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects virtualenv 20.31.2, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 21.14.9",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-8rjx-v5ww-45pp:PyPI/virtualenv@20.31.2",
+   "advisory": "GHSA-8rjx-v5ww-45pp",
+   "aliases": [
+    "BIT-virtualenv-2026-113776",
+    "CVE-2026-113776",
+    "PYSEC-2026-4387"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": 7.8,
+   "severity_source": "cvss_v3_vector",
+   "summary": "virtualenv activation scripts run code from a path that contains a placeholder name",
+   "count": 1,
+   "fixed_versions": [
+    "21.14.2"
+   ],
+   "applicable_version": "20.31.2",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects virtualenv 20.31.2, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 21.14.2",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-94p9-xgh2-xp45:PyPI/virtualenv@20.31.2",
+   "advisory": "GHSA-94p9-xgh2-xp45",
+   "aliases": [
+    "BIT-virtualenv-2026-102930",
+    "CVE-2026-102930",
+    "PYSEC-2026-4011"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": null,
+   "severity_source": "advisory_label",
+   "summary": "virtualenv: Downloaded seed wheels (pip/setuptools) are not integrity-checked before use",
+   "count": 1,
+   "fixed_versions": [
+    "21.7.12"
+   ],
+   "applicable_version": "20.31.2",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects virtualenv 20.31.2, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 21.7.12",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-c947-3pg5-gm8q:PyPI/virtualenv@20.31.2",
+   "advisory": "GHSA-c947-3pg5-gm8q",
+   "aliases": [
+    "BIT-virtualenv-2026-113732",
+    "CVE-2026-113732",
+    "PYSEC-2026-4386"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": 7.8,
+   "severity_source": "cvss_v3_vector",
+   "summary": "virtualenv activate.fish runs commands from a path or prompt with a backslash before a quote",
+   "count": 1,
+   "fixed_versions": [
+    "21.14.2"
+   ],
+   "applicable_version": "20.31.2",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects virtualenv 20.31.2, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 21.14.2",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-c978-59m8-c77v:PyPI/virtualenv@20.31.2",
+   "advisory": "GHSA-c978-59m8-c77v",
+   "aliases": [
+    "BIT-virtualenv-2026-113722",
+    "CVE-2026-113722",
+    "PYSEC-2026-4381"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": 7.8,
+   "severity_source": "cvss_v3_vector",
+   "summary": "virtualenv: Generated POSIX console launchers interpret destination paths as shell syntax",
+   "count": 1,
+   "fixed_versions": [
+    "21.14.9"
+   ],
+   "applicable_version": "20.31.2",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects virtualenv 20.31.2, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 21.14.9",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-p58f-9548-mpm2:PyPI/virtualenv@20.31.2",
+   "advisory": "GHSA-p58f-9548-mpm2",
+   "aliases": [
+    "BIT-virtualenv-2026-102925",
+    "CVE-2026-102925",
+    "PYSEC-2026-4013"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": 7.8,
+   "severity_source": "cvss_v3_vector",
+   "summary": "virtualenv bash and fish activation scripts execute commands embedded in paths",
+   "count": 1,
+   "fixed_versions": [
+    "21.7.13"
+   ],
+   "applicable_version": "20.31.2",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects virtualenv 20.31.2, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 21.7.13",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-vxj4-q4g9-crj7:PyPI/virtualenv@20.31.2",
+   "advisory": "GHSA-vxj4-q4g9-crj7",
+   "aliases": [
+    "BIT-virtualenv-2026-113725",
+    "CVE-2026-113725",
+    "PYSEC-2026-4384"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": 7.8,
+   "severity_source": "cvss_v3_vector",
+   "summary": "virtualenv bash activate runs commands from an environment name with a backslash before $",
+   "count": 1,
+   "fixed_versions": [
+    "21.14.7"
+   ],
+   "applicable_version": "20.31.2",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects virtualenv 20.31.2, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 21.14.7",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-x78j-v8h9-3j2q:PyPI/virtualenv@20.31.2",
+   "advisory": "GHSA-x78j-v8h9-3j2q",
+   "aliases": [
+    "BIT-virtualenv-2026-102937",
+    "CVE-2026-102937",
+    "PYSEC-2026-4014"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": null,
+   "severity_source": "advisory_label",
+   "summary": "virtualenv: Command injection via --prompt in activate.bat (batch activator)",
+   "count": 1,
+   "fixed_versions": [
+    "21.7.12"
+   ],
+   "applicable_version": "20.31.2",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects virtualenv 20.31.2, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 21.7.12",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-4024:PyPI/anyio@4.9.0",
+   "advisory": "PYSEC-2026-4024",
+   "aliases": [
+    "CVE-2026-64847",
+    "GHSA-5p39-cfhj-2xmp"
+   ],
+   "package": "anyio",
+   "ecosystem": "PyPI",
+   "version": "4.9.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": null,
+   "severity_source": "alias GHSA-5p39-cfhj-2xmp (advisory_label)",
+   "summary": "AnyIO process-pool workers can block indefinitely on undrained stderr",
+   "count": 1,
+   "fixed_versions": [
+    "4.14.2"
+   ],
+   "applicable_version": "4.9.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to anyio 4.9.0; fixed in 4.14.2",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-4025:PyPI/anyio@4.9.0",
+   "advisory": "PYSEC-2026-4025",
+   "aliases": [
+    "CVE-2026-63374",
+    "GHSA-82r6-8w77-94w6"
+   ],
+   "package": "anyio",
+   "ecosystem": "PyPI",
+   "version": "4.9.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "critical",
+   "score": null,
+   "severity_source": "alias GHSA-82r6-8w77-94w6 (advisory_label)",
+   "summary": "AnyIO: TLSStream IDNA 2003 host name encoding enables potential TLS certificate spoofing",
+   "count": 1,
+   "fixed_versions": [
+    "4.14.2"
+   ],
+   "applicable_version": "4.9.0",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "critical advisory affects anyio 4.9.0, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 4.14.2",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-4320:PyPI/certifi@2025.4.26",
+   "advisory": "PYSEC-2026-4320",
+   "aliases": [
+    "CVE-2026-144304",
+    "GHSA-6q48-6c7w-9gw2"
+   ],
+   "package": "certifi",
+   "ecosystem": "PyPI",
+   "version": "2025.4.26",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "critical",
+   "score": null,
+   "severity_source": "alias GHSA-6q48-6c7w-9gw2 (advisory_label)",
+   "summary": "certifi bundles emSign root CAs with compromised intermediate CA keys",
+   "count": 1,
+   "fixed_versions": [
+    "2026.10.18"
+   ],
+   "applicable_version": "2025.4.26",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "critical advisory affects certifi 2025.4.26, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 2026.10.18",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-161:PyPI/starlette@0.46.2",
+   "advisory": "PYSEC-2026-161",
+   "aliases": [
+    "CVE-2026-48710",
+    "GHSA-86qp-5c8j-p5mr",
+    "X41-2026-002"
+   ],
+   "package": "starlette",
+   "ecosystem": "PyPI",
+   "version": "0.46.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 6.5,
+   "severity_source": "alias GHSA-86qp-5c8j-p5mr (cvss_v3_vector)",
+   "summary": "BadHost: Missing Host header validation poisons request.url.path, bypassing path-based security checks",
+   "count": 1,
+   "fixed_versions": [
+    "1.0.1"
+   ],
+   "applicable_version": "0.46.2",
+   "direct_importers": [],
+   "disposition": "material_risk",
+   "applicability": "applicable",
+   "rationale": "medium advisory listed in CISA KEV (known exploited) affects starlette 0.46.2, the version pinned by the lockfile; no direct import found in runtime code (indirect use possible); fixed in 1.0.1",
+   "state": "confirmed_risk",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-1994:PyPI/urllib3@2.4.0",
+   "advisory": "PYSEC-2026-1994",
+   "aliases": [
+    "CVE-2025-66471",
+    "GHSA-2xpw-w6gg-jr37"
+   ],
+   "package": "urllib3",
+   "ecosystem": "PyPI",
+   "version": "2.4.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": null,
+   "severity_source": "alias GHSA-2xpw-w6gg-jr37 (advisory_label)",
+   "summary": "urllib3 streaming API improperly handles highly compressed data",
+   "count": 1,
+   "fixed_versions": [
+    "2.6.0"
+   ],
+   "applicable_version": "2.4.0",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects urllib3 2.4.0, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 2.6.0",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-1998:PyPI/urllib3@2.4.0",
+   "advisory": "PYSEC-2026-1998",
+   "aliases": [
+    "CVE-2025-66418",
+    "GHSA-gm62-xv2j-4w53"
+   ],
+   "package": "urllib3",
+   "ecosystem": "PyPI",
+   "version": "2.4.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": null,
+   "severity_source": "alias GHSA-gm62-xv2j-4w53 (advisory_label)",
+   "summary": "urllib3 allows an unbounded number of links in the decompression chain",
+   "count": 1,
+   "fixed_versions": [
+    "2.6.0"
+   ],
+   "applicable_version": "2.4.0",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects urllib3 2.4.0, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 2.6.0",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-4175:PyPI/urllib3@2.4.0",
+   "advisory": "PYSEC-2026-4175",
+   "aliases": [
+    "CVE-2026-97687",
+    "GHSA-8988-9cw3-xx77"
+   ],
+   "package": "urllib3",
+   "ecosystem": "PyPI",
+   "version": "2.4.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": null,
+   "severity_source": "alias GHSA-8988-9cw3-xx77 (advisory_label)",
+   "summary": "urllib3: HTTPS proxy TLS configuration may be ignored or overridden",
+   "count": 1,
+   "fixed_versions": [
+    "2.8.0"
+   ],
+   "applicable_version": "2.4.0",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects urllib3 2.4.0, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 2.8.0",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-4177:PyPI/urllib3@2.4.0",
+   "advisory": "PYSEC-2026-4177",
+   "aliases": [
+    "CVE-2026-97689",
+    "GHSA-vxq7-64xx-v4gw"
+   ],
+   "package": "urllib3",
+   "ecosystem": "PyPI",
+   "version": "2.4.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": null,
+   "severity_source": "alias GHSA-vxq7-64xx-v4gw (advisory_label)",
+   "summary": "urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size line into memory",
+   "count": 1,
+   "fixed_versions": [
+    "2.8.0"
+   ],
+   "applicable_version": "2.4.0",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects urllib3 2.4.0, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 2.8.0",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-2001:PyPI/uv@0.7.8",
+   "advisory": "PYSEC-2026-2001",
+   "aliases": [
+    "CVE-2025-54368",
+    "GHSA-8qf3-x8v5-2pj8"
+   ],
+   "package": "uv",
+   "ecosystem": "PyPI",
+   "version": "0.7.8",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": null,
+   "severity_source": "alias GHSA-8qf3-x8v5-2pj8 (advisory_label)",
+   "summary": "uv allows ZIP payload obfuscation through parsing differentials",
+   "count": 1,
+   "fixed_versions": [
+    "0.8.6"
+   ],
+   "applicable_version": "0.7.8",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to uv 0.7.8; fixed in 0.8.6",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-4321:PyPI/uv@0.7.8",
+   "advisory": "PYSEC-2026-4321",
+   "aliases": [
+    "CVE-2026-119327",
+    "GHSA-hq85-5cpj-mr62"
+   ],
+   "package": "uv",
+   "ecosystem": "PyPI",
+   "version": "0.7.8",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "critical",
+   "score": null,
+   "severity_source": "alias GHSA-hq85-5cpj-mr62 (advisory_label)",
+   "summary": "uv's bundled CA store trusts an emSign root whose intermediate CA keys are compromised",
+   "count": 1,
+   "fixed_versions": [
+    "0.13.4"
+   ],
+   "applicable_version": "0.7.8",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "critical advisory affects uv 0.7.8, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 0.13.4",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-4011:PyPI/virtualenv@20.31.2",
+   "advisory": "PYSEC-2026-4011",
+   "aliases": [
+    "BIT-virtualenv-2026-102930",
+    "CVE-2026-102930",
+    "GHSA-94p9-xgh2-xp45"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": null,
+   "severity_source": "alias GHSA-94p9-xgh2-xp45 (advisory_label)",
+   "summary": "Downloaded seed wheels (pip/setuptools) are not integrity-checked before use",
+   "count": 1,
+   "fixed_versions": [
+    "21.7.12"
+   ],
+   "applicable_version": "20.31.2",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects virtualenv 20.31.2, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 21.7.12",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-4012:PyPI/virtualenv@20.31.2",
+   "advisory": "PYSEC-2026-4012",
+   "aliases": [
+    "BIT-virtualenv-2026-102938",
+    "CVE-2026-102938",
+    "GHSA-9h9j-4vrj-gf7g"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": null,
+   "severity_source": "alias GHSA-9h9j-4vrj-gf7g (advisory_label)",
+   "summary": "virtualenv writes prompt values into pyvenv.cfg without sanitizing line boundaries, allowing configuration injection",
+   "count": 1,
+   "fixed_versions": [
+    "21.7.11"
+   ],
+   "applicable_version": "20.31.2",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to virtualenv 20.31.2; fixed in 21.7.11",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-4014:PyPI/virtualenv@20.31.2",
+   "advisory": "PYSEC-2026-4014",
+   "aliases": [
+    "BIT-virtualenv-2026-102937",
+    "CVE-2026-102937",
+    "GHSA-x78j-v8h9-3j2q"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "high",
+   "score": null,
+   "severity_source": "alias GHSA-x78j-v8h9-3j2q (advisory_label)",
+   "summary": "Command injection via --prompt in activate.bat (batch activator)",
+   "count": 1,
+   "fixed_versions": [
+    "21.7.12"
+   ],
+   "applicable_version": "20.31.2",
+   "direct_importers": [],
+   "disposition": "probable_material",
+   "applicability": "applicable",
+   "rationale": "high advisory affects virtualenv 20.31.2, the version pinned by the lockfile; exploitability in this program not established; no direct import found in runtime code (indirect use possible); fixed in 21.7.12",
+   "state": "unresolved",
+   "material": true
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-5p39-cfhj-2xmp:PyPI/anyio@4.9.0",
+   "advisory": "GHSA-5p39-cfhj-2xmp",
+   "aliases": [
+    "CVE-2026-64847",
+    "PYSEC-2026-4024"
+   ],
+   "package": "anyio",
+   "ecosystem": "PyPI",
+   "version": "4.9.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": null,
+   "severity_source": "advisory_label",
+   "summary": "AnyIO process-pool workers can block indefinitely on undrained stderr",
+   "count": 1,
+   "fixed_versions": [
+    "4.14.2"
+   ],
+   "applicable_version": "4.9.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to anyio 4.9.0; fixed in 4.14.2",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-1374:PyPI/filelock@3.18.0",
+   "advisory": "PYSEC-2026-1374",
+   "aliases": [
+    "CVE-2026-22701",
+    "GHSA-qmgc-5h2g-mvrw"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 5.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock Time-of-Check-Time-of-Use (TOCTOU) Symlink Vulnerability in SoftFileLock",
+   "count": 1,
+   "fixed_versions": [
+    "3.20.3"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to filelock 3.18.0; fixed in 3.20.3",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-1375:PyPI/filelock@3.18.0",
+   "advisory": "PYSEC-2026-1375",
+   "aliases": [
+    "CVE-2025-68146",
+    "GHSA-w853-jp5j-5j7f"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 6.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock has a TOCTOU race condition which allows symlink attacks during lock file creation",
+   "count": 1,
+   "fixed_versions": [
+    "3.20.1"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to filelock 3.18.0; fixed in 3.20.1",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-22wc-j8c9-7gxg:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-22wc-j8c9-7gxg",
+   "aliases": [
+    "CVE-2026-144395"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 4.4,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock: ReadWriteLock can overwrite victim-owned files through a directory swap",
+   "count": 1,
+   "fixed_versions": [
+    "4.3.0"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to filelock 3.18.0; fixed in 4.3.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-69hj-f68j-2879:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-69hj-f68j-2879",
+   "aliases": [
+    "CVE-2026-112909"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 6.1,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock: UnixFileLock truncates and chmods any regular file another user renames or hard-links onto the lock path",
+   "count": 1,
+   "fixed_versions": [
+    "4.2.1"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to filelock 3.18.0; fixed in 4.2.1",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-8mx5-7m5m-r77g:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-8mx5-7m5m-r77g",
+   "aliases": [
+    "CVE-2026-112910"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 5.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock: WindowsFileLock ignores mode: a 0o600 lock file and the ReadWriteLock database inherit the directory ACL",
+   "count": 1,
+   "fixed_versions": [
+    "4.2.1"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to filelock 3.18.0; fixed in 4.2.1",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-c7vg-7rqj-fjhq:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-c7vg-7rqj-fjhq",
+   "aliases": [
+    "CVE-2026-144340"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 4.7,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock: Untrusted lock waits can stall release of private async locks",
+   "count": 1,
+   "fixed_versions": [
+    "4.3.0"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to filelock 3.18.0; fixed in 4.3.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-cx2x-xp53-fq3w:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-cx2x-xp53-fq3w",
+   "aliases": [
+    "CVE-2026-144335"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 4.7,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock: Failed async lock construction disables fork resets for other locks",
+   "count": 1,
+   "fixed_versions": [
+    "4.3.0"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to filelock 3.18.0; fixed in 4.3.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-fmp2-7mgr-gp5h:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-fmp2-7mgr-gp5h",
+   "aliases": [
+    "CVE-2026-144334"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 4.7,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock: Planted Windows path prevents private soft-lock recovery",
+   "count": 1,
+   "fixed_versions": [
+    "4.3.0"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to filelock 3.18.0; fixed in 4.3.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-qmgc-5h2g-mvrw:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-qmgc-5h2g-mvrw",
+   "aliases": [
+    "CVE-2026-22701",
+    "PYSEC-2026-1374"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 5.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock Time-of-Check-Time-of-Use (TOCTOU) Symlink Vulnerability in SoftFileLock",
+   "count": 1,
+   "fixed_versions": [
+    "3.20.3"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to filelock 3.18.0; fixed in 3.20.3",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-w853-jp5j-5j7f:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-w853-jp5j-5j7f",
+   "aliases": [
+    "CVE-2025-68146",
+    "PYSEC-2026-1375"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 6.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock has a TOCTOU race condition which allows symlink attacks during lock file creation",
+   "count": 1,
+   "fixed_versions": [
+    "3.20.1"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to filelock 3.18.0; fixed in 3.20.1",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-215:PyPI/idna@3.10",
+   "advisory": "PYSEC-2026-215",
+   "aliases": [
+    "CVE-2026-45409",
+    "GHSA-65pc-fj4g-8rjx"
+   ],
+   "package": "idna",
+   "ecosystem": "PyPI",
+   "version": "3.10",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 5.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "",
+   "count": 1,
+   "fixed_versions": [
+    "3.15"
+   ],
+   "applicable_version": "3.10",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to idna 3.10; fixed in 3.15",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-65pc-fj4g-8rjx:PyPI/idna@3.10",
+   "advisory": "GHSA-65pc-fj4g-8rjx",
+   "aliases": [
+    "CVE-2026-45409",
+    "PYSEC-2026-215"
+   ],
+   "package": "idna",
+   "ecosystem": "PyPI",
+   "version": "3.10",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 5.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "Internationalized Domain Names in Applications (IDNA): Specially crafted inputs to idna.encode() can bypass CVE-2024-3651 fix",
+   "count": 1,
+   "fixed_versions": [
+    "3.15"
+   ],
+   "applicable_version": "3.10",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to idna 3.10; fixed in 3.15",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-1845:PyPI/pytest@8.3.5",
+   "advisory": "PYSEC-2026-1845",
+   "aliases": [
+    "CVE-2025-71176",
+    "GHSA-6w46-j5rx-g56g"
+   ],
+   "package": "pytest",
+   "ecosystem": "PyPI",
+   "version": "8.3.5",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 6.8,
+   "severity_source": "cvss_v3_vector",
+   "summary": "pytest has vulnerable tmpdir handling",
+   "count": 1,
+   "fixed_versions": [
+    "9.0.3"
+   ],
+   "applicable_version": "8.3.5",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to pytest 8.3.5; fixed in 9.0.3",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-6w46-j5rx-g56g:PyPI/pytest@8.3.5",
+   "advisory": "GHSA-6w46-j5rx-g56g",
+   "aliases": [
+    "CVE-2025-71176",
+    "PYSEC-2026-1845"
+   ],
+   "package": "pytest",
+   "ecosystem": "PyPI",
+   "version": "8.3.5",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 6.8,
+   "severity_source": "cvss_v3_vector",
+   "summary": "pytest has vulnerable tmpdir handling",
+   "count": 1,
+   "fixed_versions": [
+    "9.0.3"
+   ],
+   "applicable_version": "8.3.5",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to pytest 8.3.5; fixed in 9.0.3",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-1872:PyPI/requests@2.32.3",
+   "advisory": "PYSEC-2026-1872",
+   "aliases": [
+    "CVE-2024-47081",
+    "GHSA-9hjg-9r4m-mvj7"
+   ],
+   "package": "requests",
+   "ecosystem": "PyPI",
+   "version": "2.32.3",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 5.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "Requests vulnerable to .netrc credentials leak via malicious URLs",
+   "count": 1,
+   "fixed_versions": [
+    "2.32.4"
+   ],
+   "applicable_version": "2.32.3",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to requests 2.32.3; fixed in 2.32.4",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-2275:PyPI/requests@2.32.3",
+   "advisory": "PYSEC-2026-2275",
+   "aliases": [
+    "CVE-2026-25645",
+    "GHSA-gc5v-m9x4-r6x2"
+   ],
+   "package": "requests",
+   "ecosystem": "PyPI",
+   "version": "2.32.3",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 5.5,
+   "severity_source": "cvss_v3_vector",
+   "summary": "",
+   "count": 1,
+   "fixed_versions": [
+    "2.33.0"
+   ],
+   "applicable_version": "2.32.3",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to requests 2.32.3; fixed in 2.33.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-9hjg-9r4m-mvj7:PyPI/requests@2.32.3",
+   "advisory": "GHSA-9hjg-9r4m-mvj7",
+   "aliases": [
+    "CVE-2024-47081",
+    "PYSEC-2026-1872"
+   ],
+   "package": "requests",
+   "ecosystem": "PyPI",
+   "version": "2.32.3",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 5.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "Requests vulnerable to .netrc credentials leak via malicious URLs",
+   "count": 1,
+   "fixed_versions": [
+    "2.32.4"
+   ],
+   "applicable_version": "2.32.3",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to requests 2.32.3; fixed in 2.32.4",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-gc5v-m9x4-r6x2:PyPI/requests@2.32.3",
+   "advisory": "GHSA-gc5v-m9x4-r6x2",
+   "aliases": [
+    "CVE-2026-25645",
+    "PYSEC-2026-2275"
+   ],
+   "package": "requests",
+   "ecosystem": "PyPI",
+   "version": "2.32.3",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 4.4,
+   "severity_source": "cvss_v3_vector",
+   "summary": "Requests has Insecure Temp File Reuse in its extract_zipped_paths() utility function",
+   "count": 1,
+   "fixed_versions": [
+    "2.33.0"
+   ],
+   "applicable_version": "2.32.3",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to requests 2.32.3; fixed in 2.33.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-1941:PyPI/starlette@0.46.2",
+   "advisory": "PYSEC-2026-1941",
+   "aliases": [
+    "CVE-2025-54121",
+    "GHSA-2c2j-9gv5-cj73"
+   ],
+   "package": "starlette",
+   "ecosystem": "PyPI",
+   "version": "0.46.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 5.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "Starlette has possible denial-of-service vector when parsing large files in multipart forms",
+   "count": 1,
+   "fixed_versions": [
+    "0.47.2"
+   ],
+   "applicable_version": "0.46.2",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to starlette 0.46.2; fixed in 0.47.2",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-2280:PyPI/starlette@0.46.2",
+   "advisory": "PYSEC-2026-2280",
+   "aliases": [
+    "CVE-2026-48817",
+    "GHSA-x746-7m8f-x49c"
+   ],
+   "package": "starlette",
+   "ecosystem": "PyPI",
+   "version": "0.46.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 5.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "",
+   "count": 1,
+   "fixed_versions": [
+    "1.1.0"
+   ],
+   "applicable_version": "0.46.2",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to starlette 0.46.2; fixed in 1.1.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-248:PyPI/starlette@0.46.2",
+   "advisory": "PYSEC-2026-248",
+   "aliases": [
+    "CVE-2026-54282",
+    "GHSA-jp82-jpqv-5vv3"
+   ],
+   "package": "starlette",
+   "ecosystem": "PyPI",
+   "version": "0.46.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 5.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "",
+   "count": 1,
+   "fixed_versions": [
+    "1.3.0"
+   ],
+   "applicable_version": "0.46.2",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to starlette 0.46.2; fixed in 1.3.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-2c2j-9gv5-cj73:PyPI/starlette@0.46.2",
+   "advisory": "GHSA-2c2j-9gv5-cj73",
+   "aliases": [
+    "CVE-2025-54121",
+    "PYSEC-2026-1941"
+   ],
+   "package": "starlette",
+   "ecosystem": "PyPI",
+   "version": "0.46.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 5.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "Starlette has possible denial-of-service vector when parsing large files in multipart forms",
+   "count": 1,
+   "fixed_versions": [
+    "0.47.2"
+   ],
+   "applicable_version": "0.46.2",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to starlette 0.46.2; fixed in 0.47.2",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-86qp-5c8j-p5mr:PyPI/starlette@0.46.2",
+   "advisory": "GHSA-86qp-5c8j-p5mr",
+   "aliases": [
+    "CVE-2026-48710",
+    "PYSEC-2026-161",
+    "X41-2026-002"
+   ],
+   "package": "starlette",
+   "ecosystem": "PyPI",
+   "version": "0.46.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 6.5,
+   "severity_source": "cvss_v3_vector",
+   "summary": "Starlette has missing Host header validation that poisons request.url.path, bypassing path-based security checks",
+   "count": 1,
+   "fixed_versions": [
+    "1.0.1"
+   ],
+   "applicable_version": "0.46.2",
+   "direct_importers": [],
+   "disposition": "material_risk",
+   "applicability": "applicable",
+   "rationale": "medium advisory listed in CISA KEV (known exploited) affects starlette 0.46.2, the version pinned by the lockfile; no direct import found in runtime code (indirect use possible); fixed in 1.0.1",
+   "state": "confirmed_risk",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-x746-7m8f-x49c:PyPI/starlette@0.46.2",
+   "advisory": "GHSA-x746-7m8f-x49c",
+   "aliases": [
+    "CVE-2026-48817",
+    "PYSEC-2026-2280"
+   ],
+   "package": "starlette",
+   "ecosystem": "PyPI",
+   "version": "0.46.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 5.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "Starlette: Arbitrary HTTP method dispatched to `HTTPEndpoint` attributes via `getattr`",
+   "count": 1,
+   "fixed_versions": [
+    "1.1.0"
+   ],
+   "applicable_version": "0.46.2",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to starlette 0.46.2; fixed in 1.1.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-141:PyPI/urllib3@2.4.0",
+   "advisory": "PYSEC-2026-141",
+   "aliases": [
+    "CVE-2026-44431",
+    "GHSA-qccp-gfcp-xxvc"
+   ],
+   "package": "urllib3",
+   "ecosystem": "PyPI",
+   "version": "2.4.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 5.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "",
+   "count": 1,
+   "fixed_versions": [
+    "2.7.0"
+   ],
+   "applicable_version": "2.4.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to urllib3 2.4.0; fixed in 2.7.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-1997:PyPI/urllib3@2.4.0",
+   "advisory": "PYSEC-2026-1997",
+   "aliases": [
+    "CVE-2025-50182",
+    "GHSA-48p4-8xcf-vxj5"
+   ],
+   "package": "urllib3",
+   "ecosystem": "PyPI",
+   "version": "2.4.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 5.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "urllib3 does not control redirects in browsers and Node.js",
+   "count": 1,
+   "fixed_versions": [
+    "2.5.0"
+   ],
+   "applicable_version": "2.4.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to urllib3 2.4.0; fixed in 2.5.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-1999:PyPI/urllib3@2.4.0",
+   "advisory": "PYSEC-2026-1999",
+   "aliases": [
+    "CVE-2025-50181",
+    "GHSA-pq67-6m6q-mj2v"
+   ],
+   "package": "urllib3",
+   "ecosystem": "PyPI",
+   "version": "2.4.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 5.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "urllib3 redirects are not disabled when retries are disabled on PoolManager instantiation",
+   "count": 1,
+   "fixed_versions": [
+    "2.5.0"
+   ],
+   "applicable_version": "2.4.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to urllib3 2.4.0; fixed in 2.5.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-48p4-8xcf-vxj5:PyPI/urllib3@2.4.0",
+   "advisory": "GHSA-48p4-8xcf-vxj5",
+   "aliases": [
+    "CVE-2025-50182",
+    "PYSEC-2026-1997"
+   ],
+   "package": "urllib3",
+   "ecosystem": "PyPI",
+   "version": "2.4.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 5.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "urllib3 does not control redirects in browsers and Node.js",
+   "count": 1,
+   "fixed_versions": [
+    "2.5.0"
+   ],
+   "applicable_version": "2.4.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to urllib3 2.4.0; fixed in 2.5.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-pq67-6m6q-mj2v:PyPI/urllib3@2.4.0",
+   "advisory": "GHSA-pq67-6m6q-mj2v",
+   "aliases": [
+    "CVE-2025-50181",
+    "PYSEC-2026-1999"
+   ],
+   "package": "urllib3",
+   "ecosystem": "PyPI",
+   "version": "2.4.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 5.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "urllib3 redirects are not disabled when retries are disabled on PoolManager instantiation",
+   "count": 1,
+   "fixed_versions": [
+    "2.5.0"
+   ],
+   "applicable_version": "2.4.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to urllib3 2.4.0; fixed in 2.5.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-qccp-gfcp-xxvc:PyPI/urllib3@2.4.0",
+   "advisory": "GHSA-qccp-gfcp-xxvc",
+   "aliases": [
+    "CVE-2026-44431",
+    "PYSEC-2026-141"
+   ],
+   "package": "urllib3",
+   "ecosystem": "PyPI",
+   "version": "2.4.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 5.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "urllib3: Sensitive headers forwarded across origins in proxied low-level redirects",
+   "count": 1,
+   "fixed_versions": [
+    "2.7.0"
+   ],
+   "applicable_version": "2.4.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to urllib3 2.4.0; fixed in 2.7.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-2295:PyPI/uv@0.7.8",
+   "advisory": "PYSEC-2026-2295",
+   "aliases": [
+    "CVE-2025-13327",
+    "GHSA-pqhf-p39g-3x64",
+    "GHSA-v653-r55g-hcmg"
+   ],
+   "package": "uv",
+   "ecosystem": "PyPI",
+   "version": "0.7.8",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 6.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "",
+   "count": 1,
+   "fixed_versions": [
+    "0.9.6"
+   ],
+   "applicable_version": "0.7.8",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to uv 0.7.8; fixed in 0.9.6",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-4gg8-gxpx-9rph:PyPI/uv@0.7.8",
+   "advisory": "GHSA-4gg8-gxpx-9rph",
+   "aliases": [
+    "CVE-2026-114109"
+   ],
+   "package": "uv",
+   "ecosystem": "PyPI",
+   "version": "0.7.8",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": null,
+   "severity_source": "advisory_label",
+   "summary": "uv is vulnerable to arbitrary file write through entry point names",
+   "count": 1,
+   "fixed_versions": [
+    "0.11.15"
+   ],
+   "applicable_version": "0.7.8",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to uv 0.7.8; fixed in 0.11.15",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-8qf3-x8v5-2pj8:PyPI/uv@0.7.8",
+   "advisory": "GHSA-8qf3-x8v5-2pj8",
+   "aliases": [
+    "CVE-2025-54368",
+    "PYSEC-2026-2001"
+   ],
+   "package": "uv",
+   "ecosystem": "PyPI",
+   "version": "0.7.8",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": null,
+   "severity_source": "advisory_label",
+   "summary": "uv allows ZIP payload obfuscation through parsing differentials",
+   "count": 1,
+   "fixed_versions": [
+    "0.8.6"
+   ],
+   "applicable_version": "0.7.8",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to uv 0.7.8; fixed in 0.8.6",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-pqhf-p39g-3x64:PyPI/uv@0.7.8",
+   "advisory": "GHSA-pqhf-p39g-3x64",
+   "aliases": [
+    "CVE-2025-13327",
+    "GHSA-v653-r55g-hcmg",
+    "PYSEC-2026-2295"
+   ],
+   "package": "uv",
+   "ecosystem": "PyPI",
+   "version": "0.7.8",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": null,
+   "severity_source": "advisory_label",
+   "summary": "uv allows ZIP payload obfuscation through parsing differentials",
+   "count": 1,
+   "fixed_versions": [
+    "0.9.6"
+   ],
+   "applicable_version": "0.7.8",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to uv 0.7.8; fixed in 0.9.6",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-2009:PyPI/virtualenv@20.31.2",
+   "advisory": "PYSEC-2026-2009",
+   "aliases": [
+    "BIT-virtualenv-2026-22702",
+    "CVE-2026-22702",
+    "GHSA-597g-3phw-6986"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 4.5,
+   "severity_source": "cvss_v3_vector",
+   "summary": "virtualenv Has TOCTOU Vulnerabilities in Directory Creation",
+   "count": 1,
+   "fixed_versions": [
+    "20.36.1"
+   ],
+   "applicable_version": "20.31.2",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to virtualenv 20.31.2; fixed in 20.36.1",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-4372:PyPI/virtualenv@20.31.2",
+   "advisory": "PYSEC-2026-4372",
+   "aliases": [
+    "BIT-virtualenv-2026-113713",
+    "CVE-2026-113713",
+    "GHSA-4f8h-vr72-p32c"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 6.0,
+   "severity_source": "cvss_v3_vector",
+   "summary": "",
+   "count": 1,
+   "fixed_versions": [
+    "21.14.10"
+   ],
+   "applicable_version": "20.31.2",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to virtualenv 20.31.2; fixed in 21.14.10",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-4375:PyPI/virtualenv@20.31.2",
+   "advisory": "PYSEC-2026-4375",
+   "aliases": [
+    "BIT-virtualenv-2026-113716",
+    "CVE-2026-113716",
+    "GHSA-cw65-gx24-rc82"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 4.5,
+   "severity_source": "cvss_v3_vector",
+   "summary": "",
+   "count": 1,
+   "fixed_versions": [
+    "21.14.9"
+   ],
+   "applicable_version": "20.31.2",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to virtualenv 20.31.2; fixed in 21.14.9",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-4378:PyPI/virtualenv@20.31.2",
+   "advisory": "PYSEC-2026-4378",
+   "aliases": [
+    "BIT-virtualenv-2026-113719",
+    "CVE-2026-113719",
+    "GHSA-hhxq-47xx-j5xx"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 4.5,
+   "severity_source": "cvss_v3_vector",
+   "summary": "",
+   "count": 1,
+   "fixed_versions": [
+    "21.14.9"
+   ],
+   "applicable_version": "20.31.2",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to virtualenv 20.31.2; fixed in 21.14.9",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-4380:PyPI/virtualenv@20.31.2",
+   "advisory": "PYSEC-2026-4380",
+   "aliases": [
+    "BIT-virtualenv-2026-113721",
+    "CVE-2026-113721",
+    "GHSA-558c-9hv2-4prj"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 4.5,
+   "severity_source": "cvss_v3_vector",
+   "summary": "",
+   "count": 1,
+   "fixed_versions": [
+    "21.14.9"
+   ],
+   "applicable_version": "20.31.2",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to virtualenv 20.31.2; fixed in 21.14.9",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-43mp-35q3-x3fq:PyPI/virtualenv@20.31.2",
+   "advisory": "GHSA-43mp-35q3-x3fq",
+   "aliases": [
+    "BIT-virtualenv-2026-113724",
+    "CVE-2026-113724",
+    "PYSEC-2026-4383"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 4.5,
+   "severity_source": "cvss_v3_vector",
+   "summary": "virtualenv: Deletion recovery can change a symlink target's mode",
+   "count": 1,
+   "fixed_versions": [
+    "21.14.9"
+   ],
+   "applicable_version": "20.31.2",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to virtualenv 20.31.2; fixed in 21.14.9",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-558c-9hv2-4prj:PyPI/virtualenv@20.31.2",
+   "advisory": "GHSA-558c-9hv2-4prj",
+   "aliases": [
+    "BIT-virtualenv-2026-113721",
+    "CVE-2026-113721",
+    "PYSEC-2026-4380"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 4.5,
+   "severity_source": "cvss_v3_vector",
+   "summary": "virtualenv: Generated files can follow existing destination links",
+   "count": 1,
+   "fixed_versions": [
+    "21.14.9"
+   ],
+   "applicable_version": "20.31.2",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to virtualenv 20.31.2; fixed in 21.14.9",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-597g-3phw-6986:PyPI/virtualenv@20.31.2",
+   "advisory": "GHSA-597g-3phw-6986",
+   "aliases": [
+    "BIT-virtualenv-2026-22702",
+    "CVE-2026-22702",
+    "PYSEC-2026-2009"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 4.5,
+   "severity_source": "cvss_v3_vector",
+   "summary": "virtualenv Has TOCTOU Vulnerabilities in Directory Creation",
+   "count": 1,
+   "fixed_versions": [
+    "20.36.1"
+   ],
+   "applicable_version": "20.31.2",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to virtualenv 20.31.2; fixed in 20.36.1",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-9h9j-4vrj-gf7g:PyPI/virtualenv@20.31.2",
+   "advisory": "GHSA-9h9j-4vrj-gf7g",
+   "aliases": [
+    "BIT-virtualenv-2026-102938",
+    "CVE-2026-102938",
+    "PYSEC-2026-4012"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": null,
+   "severity_source": "advisory_label",
+   "summary": "virtualenv writes prompt values into pyvenv.cfg without sanitizing line boundaries, allowing configuration injection",
+   "count": 1,
+   "fixed_versions": [
+    "21.7.11"
+   ],
+   "applicable_version": "20.31.2",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to virtualenv 20.31.2; fixed in 21.7.11",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-cw65-gx24-rc82:PyPI/virtualenv@20.31.2",
+   "advisory": "GHSA-cw65-gx24-rc82",
+   "aliases": [
+    "BIT-virtualenv-2026-113716",
+    "CVE-2026-113716",
+    "PYSEC-2026-4375"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 4.5,
+   "severity_source": "cvss_v3_vector",
+   "summary": "virtualenv: Builtin creation follows linked environment directories",
+   "count": 1,
+   "fixed_versions": [
+    "21.14.9"
+   ],
+   "applicable_version": "20.31.2",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to virtualenv 20.31.2; fixed in 21.14.9",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-fc2g-4w5p-6whm:PyPI/virtualenv@20.31.2",
+   "advisory": "GHSA-fc2g-4w5p-6whm",
+   "aliases": [
+    "BIT-virtualenv-2026-113720",
+    "CVE-2026-113720",
+    "PYSEC-2026-4379"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": null,
+   "severity_source": "advisory_label",
+   "summary": "virtualenv: Seeded files retain permissions from an older cache",
+   "count": 1,
+   "fixed_versions": [
+    "21.14.9"
+   ],
+   "applicable_version": "20.31.2",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to virtualenv 20.31.2; fixed in 21.14.9",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-hhxq-47xx-j5xx:PyPI/virtualenv@20.31.2",
+   "advisory": "GHSA-hhxq-47xx-j5xx",
+   "aliases": [
+    "BIT-virtualenv-2026-113719",
+    "CVE-2026-113719",
+    "PYSEC-2026-4378"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "medium",
+   "score": 4.5,
+   "severity_source": "cvss_v3_vector",
+   "summary": "virtualenv: Seed replacement does not contain metadata deletion paths",
+   "count": 1,
+   "fixed_versions": [
+    "21.14.9"
+   ],
+   "applicable_version": "20.31.2",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "medium advisory applies to virtualenv 20.31.2; fixed in 21.14.9",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-386w-3w6q-9c53:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-386w-3w6q-9c53",
+   "aliases": [
+    "CVE-2026-144405"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": 2.5,
+   "severity_source": "cvss_v3_vector",
+   "summary": "FileLock on Unix lets two processes hold one lock after another user removes the lock file",
+   "count": 1,
+   "fixed_versions": [
+    "4.2.12"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to filelock 3.18.0; fixed in 4.2.12",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-57mc-wxv7-332q:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-57mc-wxv7-332q",
+   "aliases": [
+    "CVE-2026-144339"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": 2.5,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock: Read-handle oplock stalls unrelated async tasks on Windows",
+   "count": 1,
+   "fixed_versions": [
+    "4.3.0"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to filelock 3.18.0; fixed in 4.3.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-5qxg-3g64-7g62:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-5qxg-3g64-7g62",
+   "aliases": [
+    "CVE-2026-144338"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": 3.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock: Shared-directory entries delay read-write locks beyond timeout",
+   "count": 1,
+   "fixed_versions": [
+    "4.3.0"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to filelock 3.18.0; fixed in 4.3.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-6hxh-7x44-pwfg:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-6hxh-7x44-pwfg",
+   "aliases": [
+    "CVE-2026-144389"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": 2.5,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock: Windows read-handle oplock holds stale soft-lock recovery past timeout",
+   "count": 1,
+   "fixed_versions": [
+    "4.3.0"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to filelock 3.18.0; fixed in 4.3.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-6w8w-m5rc-xhvp:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-6w8w-m5rc-xhvp",
+   "aliases": [
+    "CVE-2026-144403"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": 2.5,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock: Mixed strict and soft locks can overlap after foreign sentinel removal",
+   "count": 1,
+   "fixed_versions": [
+    "4.3.0"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to filelock 3.18.0; fixed in 4.3.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-7mx6-8qvh-pvc4:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-7mx6-8qvh-pvc4",
+   "aliases": [
+    "CVE-2026-144382"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": 3.6,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock: Linux overflow UID can admit attacker-owned lock trees",
+   "count": 1,
+   "fixed_versions": [
+    "4.3.0"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to filelock 3.18.0; fixed in 4.3.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-8f2v-28m2-26xx:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-8f2v-28m2-26xx",
+   "aliases": [
+    "CVE-2026-144388"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": 2.5,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock: Temporary-directory exhaustion can expose files through strict lock publication",
+   "count": 1,
+   "fixed_versions": [
+    "4.3.0"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to filelock 3.18.0; fixed in 4.3.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-8gxc-gmm5-cjc4:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-8gxc-gmm5-cjc4",
+   "aliases": [
+    "CVE-2026-144383"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": 3.6,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock: Failed async release can unlock under a later holder",
+   "count": 1,
+   "fixed_versions": [
+    "4.3.0"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to filelock 3.18.0; fixed in 4.3.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-f37p-fqrx-f498:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-f37p-fqrx-f498",
+   "aliases": [
+    "CVE-2026-144392"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": 3.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock: Read-only oplock can hold strict lock acquisition past its timeout",
+   "count": 1,
+   "fixed_versions": [
+    "4.3.0"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to filelock 3.18.0; fixed in 4.3.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-f65c-c2qh-wf3m:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-f65c-c2qh-wf3m",
+   "aliases": [
+    "CVE-2026-144333"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": 3.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock: Planted claims delay bounded StrictSoftFileLock acquires",
+   "count": 1,
+   "fixed_versions": [
+    "4.3.0"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to filelock 3.18.0; fixed in 4.3.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-fff3-xpx8-wvvv:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-fff3-xpx8-wvvv",
+   "aliases": [
+    "CVE-2026-144394"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": 2.2,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock: SoftReadWriteLock admits overlapping writers after directory inode reuse",
+   "count": 1,
+   "fixed_versions": [
+    "4.3.0"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to filelock 3.18.0; fixed in 4.3.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-gqj6-5294-r46r:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-gqj6-5294-r46r",
+   "aliases": [
+    "CVE-2026-144381"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": 3.6,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock: Strict soft lock can chmod unrelated directory",
+   "count": 1,
+   "fixed_versions": [
+    "4.3.0"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to filelock 3.18.0; fixed in 4.3.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-h4mc-mqxc-5vrm:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-h4mc-mqxc-5vrm",
+   "aliases": [
+    "CVE-2026-144384"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": 2.5,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock: Soft locks admit overlapping holders with a foreign procfs mount",
+   "count": 1,
+   "fixed_versions": [
+    "4.3.0"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to filelock 3.18.0; fixed in 4.3.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-hjx8-83j4-9x3q:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-hjx8-83j4-9x3q",
+   "aliases": [
+    "CVE-2026-144353"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": 3.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock: ReadWriteLock can delete a private file from a leftover SQLite journal",
+   "count": 1,
+   "fixed_versions": [
+    "4.3.0"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to filelock 3.18.0; fixed in 4.3.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-j77v-qg7h-37qr:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-j77v-qg7h-37qr",
+   "aliases": [
+    "CVE-2026-144387"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": 3.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock: SoftReadWriteLock timeout overrun on growing generation log",
+   "count": 1,
+   "fixed_versions": [
+    "4.3.0"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to filelock 3.18.0; fixed in 4.3.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-jcqr-c9r9-vgjh:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-jcqr-c9r9-vgjh",
+   "aliases": [
+    "CVE-2026-144342"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": 2.5,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock: Read-only local account can stall strict lock acquisition on Windows",
+   "count": 1,
+   "fixed_versions": [
+    "4.3.0"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to filelock 3.18.0; fixed in 4.3.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-jw9g-h6rh-jp8v:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-jw9g-h6rh-jp8v",
+   "aliases": [
+    "CVE-2026-144393"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": 2.5,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock: SoftReadWriteLock admits overlapping writers through a moved writable tree",
+   "count": 1,
+   "fixed_versions": [
+    "4.3.0"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to filelock 3.18.0; fixed in 4.3.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-q5j8-xrw5-8mhf:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-q5j8-xrw5-8mhf",
+   "aliases": [
+    "CVE-2026-144391"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": 3.6,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock: Writable strict sentinel can admit a soft lock beside its holder",
+   "count": 1,
+   "fixed_versions": [
+    "4.3.0"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to filelock 3.18.0; fixed in 4.3.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-qg3h-xpfc-449f:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-qg3h-xpfc-449f",
+   "aliases": [
+    "CVE-2026-144336"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": 3.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock: Crafted lock database delays free ReadWriteLock acquisition",
+   "count": 1,
+   "fixed_versions": [
+    "4.3.0"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to filelock 3.18.0; fixed in 4.3.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-qhq2-c99f-cqjv:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-qhq2-c99f-cqjv",
+   "aliases": [
+    "CVE-2026-144404"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": 3.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock: Read-only handles can strand strict lock claims on Windows",
+   "count": 1,
+   "fixed_versions": [
+    "4.3.0"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to filelock 3.18.0; fixed in 4.3.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-v72p-9mx4-gh3c:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-v72p-9mx4-gh3c",
+   "aliases": [
+    "CVE-2026-144352"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": 3.6,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock: ReadWriteLock write holds overlap on read-only SQLite header",
+   "count": 1,
+   "fixed_versions": [
+    "4.3.0"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to filelock 3.18.0; fixed in 4.3.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-vggp-mrgc-7g8j:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-vggp-mrgc-7g8j",
+   "aliases": [
+    "CVE-2026-144385"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": 3.6,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock: ReadWriteLock write holds overlap after WAL header race",
+   "count": 1,
+   "fixed_versions": [
+    "4.3.0"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to filelock 3.18.0; fixed in 4.3.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-x3f4-g3q6-f985:PyPI/filelock@3.18.0",
+   "advisory": "GHSA-x3f4-g3q6-f985",
+   "aliases": [
+    "CVE-2026-144386"
+   ],
+   "package": "filelock",
+   "ecosystem": "PyPI",
+   "version": "3.18.0",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": 2.5,
+   "severity_source": "cvss_v3_vector",
+   "summary": "filelock: SoftReadWriteLock heartbeat overwrites victim-owned files after inode reuse",
+   "count": 1,
+   "fixed_versions": [
+    "4.3.0"
+   ],
+   "applicable_version": "3.18.0",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to filelock 3.18.0; fixed in 4.3.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "PYSEC-2026-2987:PyPI/pygments@2.19.1",
+   "advisory": "PYSEC-2026-2987",
+   "aliases": [
+    "CVE-2026-4539",
+    "GHSA-5239-wwwm-4pmq"
+   ],
+   "package": "pygments",
+   "ecosystem": "PyPI",
+   "version": "2.19.1",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": 3.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "Pygments has Regular Expression Denial of Service (ReDoS) due to Inefficient Regex for GUID Matching",
+   "count": 1,
+   "fixed_versions": [
+    "2.20.0"
+   ],
+   "applicable_version": "2.19.1",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to pygments 2.19.1; fixed in 2.20.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-5239-wwwm-4pmq:PyPI/pygments@2.19.1",
+   "advisory": "GHSA-5239-wwwm-4pmq",
+   "aliases": [
+    "CVE-2026-4539",
+    "PYSEC-2026-2987"
+   ],
+   "package": "pygments",
+   "ecosystem": "PyPI",
+   "version": "2.19.1",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": 3.3,
+   "severity_source": "cvss_v3_vector",
+   "summary": "Pygments has Regular Expression Denial of Service (ReDoS) due to Inefficient Regex for GUID Matching",
+   "count": 1,
+   "fixed_versions": [
+    "2.20.0"
+   ],
+   "applicable_version": "2.19.1",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to pygments 2.19.1; fixed in 2.20.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-jp82-jpqv-5vv3:PyPI/starlette@0.46.2",
+   "advisory": "GHSA-jp82-jpqv-5vv3",
+   "aliases": [
+    "CVE-2026-54282",
+    "PYSEC-2026-248"
+   ],
+   "package": "starlette",
+   "ecosystem": "PyPI",
+   "version": "0.46.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": 3.7,
+   "severity_source": "cvss_v3_vector",
+   "summary": "Starlette: Unvalidated request path concatenated into authority poisons request.url.hostname",
+   "count": 1,
+   "fixed_versions": [
+    "1.3.0"
+   ],
+   "applicable_version": "0.46.2",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to starlette 0.46.2; fixed in 1.3.0",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-pjjw-68hj-v9mw:PyPI/uv@0.7.8",
+   "advisory": "GHSA-pjjw-68hj-v9mw",
+   "aliases": [
+    "CVE-2026-114110"
+   ],
+   "package": "uv",
+   "ecosystem": "PyPI",
+   "version": "0.7.8",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": null,
+   "severity_source": "advisory_label",
+   "summary": "uv vulnerable to arbitrary file deletion through RECORD entries",
+   "count": 1,
+   "fixed_versions": [
+    "0.11.6"
+   ],
+   "applicable_version": "0.7.8",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to uv 0.7.8; fixed in 0.11.6",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-w476-p2h3-79g9:PyPI/uv@0.7.8",
+   "advisory": "GHSA-w476-p2h3-79g9",
+   "aliases": [],
+   "package": "uv",
+   "ecosystem": "PyPI",
+   "version": "0.7.8",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": null,
+   "severity_source": "advisory_label",
+   "summary": "uv has differential in tar extraction with PAX headers",
+   "count": 1,
+   "fixed_versions": [
+    "0.9.5"
+   ],
+   "applicable_version": "0.7.8",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to uv 0.7.8; fixed in 0.9.5",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-494p-63j8-28p3:PyPI/virtualenv@20.31.2",
+   "advisory": "GHSA-494p-63j8-28p3",
+   "aliases": [
+    "BIT-virtualenv-2026-113714",
+    "CVE-2026-113714",
+    "PYSEC-2026-4373"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": null,
+   "severity_source": "advisory_label",
+   "summary": "virtualenv: Downloaded wheel selection and caching precede verification",
+   "count": 1,
+   "fixed_versions": [
+    "21.14.9"
+   ],
+   "applicable_version": "20.31.2",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to virtualenv 20.31.2; fixed in 21.14.9",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-cx28-75q4-x26q:PyPI/virtualenv@20.31.2",
+   "advisory": "GHSA-cx28-75q4-x26q",
+   "aliases": [
+    "BIT-virtualenv-2026-113717",
+    "CVE-2026-113717",
+    "PYSEC-2026-4376"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": null,
+   "severity_source": "advisory_label",
+   "summary": "virtualenv: Pip seeding with download omits wheel digest verification",
+   "count": 1,
+   "fixed_versions": [
+    "21.14.9"
+   ],
+   "applicable_version": "20.31.2",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to virtualenv 20.31.2; fixed in 21.14.9",
+   "state": "unresolved",
+   "material": false
+  },
+  {
+   "analyzer": "osv",
+   "key": "GHSA-qmx5-4p3x-wvqf:PyPI/virtualenv@20.31.2",
+   "advisory": "GHSA-qmx5-4p3x-wvqf",
+   "aliases": [
+    "BIT-virtualenv-2026-113715",
+    "CVE-2026-113715",
+    "PYSEC-2026-4374"
+   ],
+   "package": "virtualenv",
+   "ecosystem": "PyPI",
+   "version": "20.31.2",
+   "inventory": "uv.lock",
+   "inventory_kind": "locked",
+   "scope": "runtime",
+   "severity": "low",
+   "score": null,
+   "severity_source": "advisory_label",
+   "summary": "virtualenv: Venv configuration readback can reinterpret path boundaries",
+   "count": 1,
+   "fixed_versions": [
+    "21.14.9"
+   ],
+   "applicable_version": "20.31.2",
+   "disposition": "nonblocking_concern",
+   "applicability": "applicable",
+   "rationale": "low advisory applies to virtualenv 20.31.2; fixed in 21.14.9",
+   "state": "unresolved",
+   "material": false
+  }
+ ],
+ "candidate_files_read_as_text": [
+  "pyproject.toml"
+ ],
+ "limitations": [
+  "Static evidence only; no candidate code executed or installed.",
+  "Dispositions are automated and evidence-bounded; probable_material is not a confirmed exploit.",
+  "Default-install versions reflect registry state at assessment time.",
+  "Path context is heuristic and recorded per finding."
+ ],
+ "publication": {
+  "policy": "bounded-advisory-v3-experimental",
+  "status": "held_investigation_required",
+  "failed_checks": [
+   "security_gate"
+  ],
+  "checks": [
+   {
+    "check": "terminal_scan",
+    "passed": true,
+    "detail": "state=needs_review (clean 'review_required' scans are accepted; V1 rejected them)"
+   },
+   {
+    "check": "screening_clean",
+    "passed": true,
+    "detail": "screening=screened_no_pattern_matches, flags=0"
+   },
+   {
+    "check": "distribution_decision_identity",
+    "passed": true,
+    "detail": "decision scan/commit/archive digest match the scan"
+   },
+   {
+    "check": "licence_current_policy",
+    "passed": true,
+    "detail": "policy=bounded-advisory-v2, status=advisory_eligible, licence=BSD-3-Clause"
+   },
+   {
+    "check": "security_gate",
+    "passed": false,
+    "detail": "recommendation=Proceed with caution"
+   }
+  ],
+  "note": "Evaluation only. The experimental repository never publishes candidate source."
+ },
+ "provenance": [
+  {
+   "url": "checkout:pyproject.toml",
+   "status": 200
+  },
+  {
+   "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+   "status": 200,
+   "sha256": "efe803f6ad8c0da7e5989c87c658b3ebc656f59d9b9bbc47e84506ddfc232c22"
+  },
+  {
+   "url": "checkout:src/itsdangerous/__init__.py",
+   "status": 200
+  },
+  {
+   "url": "checkout:src/itsdangerous/_json.py",
+   "status": 200
+  },
+  {
+   "url": "checkout:src/itsdangerous/encoding.py",
+   "status": 200
+  },
+  {
+   "url": "checkout:src/itsdangerous/exc.py",
+   "status": 200
+  },
+  {
+   "url": "checkout:src/itsdangerous/serializer.py",
+   "status": 200
+  },
+  {
+   "url": "checkout:src/itsdangerous/signer.py",
+   "status": 200
+  },
+  {
+   "url": "checkout:src/itsdangerous/timed.py",
+   "status": 200
+  },
+  {
+   "url": "checkout:src/itsdangerous/url_safe.py",
+   "status": 200
+  }
+ ]
+}

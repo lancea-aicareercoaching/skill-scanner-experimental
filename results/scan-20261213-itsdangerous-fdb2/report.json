@@ -1,0 +1,112 @@
+{
+  "schema_version": 2,
+  "target_kind": "software_program",
+  "request_id": "scan-20261213-itsdangerous-fdb2",
+  "repository_url": "https://github.com/pallets/itsdangerous",
+  "requested_ref": "672971d66a2ef9f85151e53283113f33d642dabd",
+  "source_commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+  "pipeline_version": "program-v2exp",
+  "scan_mode": "static_code_and_dependency",
+  "antivirus_included": false,
+  "codeql": {
+    "status": "success",
+    "languages": "python",
+    "sarif_findings": 0
+  },
+  "osv": {
+    "status": "findings",
+    "vulnerabilities": 125,
+    "sources_checked": 1
+  },
+  "embedded_skills": {
+    "status": "none_found",
+    "discovered_count": 0,
+    "scan_limit": 100,
+    "selected_count": 0,
+    "scope": "embedded skill folder (SKILL.md and adjacent files, bounded)",
+    "results": []
+  },
+  "state": "needs_review",
+  "contextual_evidence": {
+    "schema_version": 2,
+    "request_id": "scan-20261213-itsdangerous-fdb2",
+    "source_commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+    "codeql": {
+      "total_records": 0,
+      "included_records": 0,
+      "truncated": false,
+      "pages": [],
+      "severity_counts": {}
+    },
+    "osv": {
+      "total_records": 125,
+      "included_records": 125,
+      "truncated": false,
+      "pages": [
+        {
+          "path": "evidence-osv-000001.json",
+          "page": 1,
+          "count": 122,
+          "sha256": "79974e6af273665b2531199d4b29e28f18792989934da0c2f37728367a676423"
+        },
+        {
+          "path": "evidence-osv-000002.json",
+          "page": 2,
+          "count": 3,
+          "sha256": "58b6a6ab461a04efbfbd29fd6155dae5028b091cf6c284b14ec280096922bacc"
+        }
+      ],
+      "severity_counts": {
+        "critical": 3,
+        "high": 31,
+        "unknown": 13,
+        "medium": 47,
+        "low": 31
+      }
+    }
+  },
+  "distribution_verification": {
+    "scan_id": "scan-20261213-itsdangerous-fdb2",
+    "source_commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+    "repository": "pallets/itsdangerous",
+    "status": "screened_no_pattern_matches",
+    "limitations": [
+      "Pattern-based screening is not proof of absence of secrets, private data or malware.",
+      "Redistribution rights and uncertain content require evidence-based review; no candidate code executed."
+    ],
+    "flags": [],
+    "archive_sha256": "6a4dcbb1acbaf36fa22047f9c0a416897b0714f4e1bf06b28a50a68626d28d16",
+    "license_files": [
+      "LICENSE.txt"
+    ],
+    "license_blob_ids": {
+      "LICENSE.txt": "7b190ca6712aa09eede3e6de79f68d7fa29072da"
+    },
+    "files_examined": 50,
+    "distribution_decision": {
+      "status": "advisory_eligible",
+      "policy": "bounded-advisory-v2",
+      "scan_id": "scan-20261213-itsdangerous-fdb2",
+      "repository": "pallets/itsdangerous",
+      "source_commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "archive_sha256": "6a4dcbb1acbaf36fa22047f9c0a416897b0714f4e1bf06b28a50a68626d28d16",
+      "license_files": {
+        "LICENSE.txt": "7b190ca6712aa09eede3e6de79f68d7fa29072da"
+      },
+      "identified_licenses": {
+        "LICENSE.txt": "BSD-3-Clause"
+      },
+      "scope": "Unapproved unchanged public source only; retain all original licenses and notices; no installation clearance",
+      "limitations": [
+        "Pattern-based screening is not proof of absence of secrets, private data or malware.",
+        "Redistribution rights and uncertain content require evidence-based review; no candidate code executed."
+      ],
+      "reference_commit": "cc4fe1ac462bd3ad3c81a07234baf7d9541ee871",
+      "license": "BSD-3-Clause",
+      "license_file": "LICENSE.txt",
+      "license_blob": "7b190ca6712aa09eede3e6de79f68d7fa29072da",
+      "reason": "Recognized unmodified permissive license text; preserve complete archive and original notices"
+    }
+  },
+  "run_url": "https://github.com/lancea-aicareercoaching/skill-scanner-experimental/actions/runs/49100407497"
+}
