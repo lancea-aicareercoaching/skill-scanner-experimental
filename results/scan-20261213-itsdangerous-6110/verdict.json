@@ -1,0 +1,12 @@
+{
+ "verdict": "Install",
+ "reason": "no risk found; minor scan limitations are listed in the details",
+ "before_use": [],
+ "reviewed": false,
+ "open_serious_findings": 0,
+ "scan_id": "scan-20261213-itsdangerous-6110",
+ "repository_url": "https://github.com/pallets/itsdangerous",
+ "source_commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+ "skill_path": null,
+ "engine_version": "2.0.0-exp.4"
+}

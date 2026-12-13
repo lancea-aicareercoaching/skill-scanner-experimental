@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "target_kind": "software_program",
+  "request_id": "scan-20261213-itsdangerous-6110",
+  "repository_url": "https://github.com/pallets/itsdangerous",
+  "source_commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+  "scan_mode": "static_code_and_dependency",
+  "state": "needs_review",
+  "codeql": {
+    "status": "success",
+    "languages": "python",
+    "sarif_findings": 0
+  },
+  "osv": {
+    "status": "findings",
+    "vulnerabilities": 125,
+    "sources_checked": 1
+  },
+  "antivirus_included": false,
+  "run_url": "https://github.com/lancea-aicareercoaching/skill-scanner-experimental/actions/runs/49101056396",
+  "pipeline_version": "program-v2exp",
+  "embedded_skills": {
+    "status": "none_found",
+    "discovered_count": 0,
+    "selected_count": 0
+  },
+  "distribution_verification": {
+    "scan_id": "scan-20261213-itsdangerous-6110",
+    "source_commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+    "repository": "pallets/itsdangerous",
+    "status": "screened_no_pattern_matches",
+    "limitations": [
+      "Pattern-based screening is not proof of absence of secrets, private data or malware.",
+      "Redistribution rights and uncertain content require evidence-based review; no candidate code executed."
+    ],
+    "flags": [],
+    "archive_sha256": "6a4dcbb1acbaf36fa22047f9c0a416897b0714f4e1bf06b28a50a68626d28d16",
+    "license_files": [
+      "LICENSE.txt"
+    ],
+    "license_blob_ids": {
+      "LICENSE.txt": "7b190ca6712aa09eede3e6de79f68d7fa29072da"
+    },
+    "files_examined": 50,
+    "distribution_decision": {
+      "status": "advisory_eligible",
+      "policy": "bounded-advisory-v2",
+      "scan_id": "scan-20261213-itsdangerous-6110",
+      "repository": "pallets/itsdangerous",
+      "source_commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "archive_sha256": "6a4dcbb1acbaf36fa22047f9c0a416897b0714f4e1bf06b28a50a68626d28d16",
+      "license_files": {
+        "LICENSE.txt": "7b190ca6712aa09eede3e6de79f68d7fa29072da"
+      },
+      "identified_licenses": {
+        "LICENSE.txt": "BSD-3-Clause"
+      },
+      "scope": "Unapproved unchanged public source only; retain all original licenses and notices; no installation clearance",
+      "limitations": [
+        "Pattern-based screening is not proof of absence of secrets, private data or malware.",
+        "Redistribution rights and uncertain content require evidence-based review; no candidate code executed."
+      ],
+      "reference_commit": "cc4fe1ac462bd3ad3c81a07234baf7d9541ee871",
+      "license": "BSD-3-Clause",
+      "license_file": "LICENSE.txt",
+      "license_blob": "7b190ca6712aa09eede3e6de79f68d7fa29072da",
+      "reason": "Recognized unmodified permissive license text; preserve complete archive and original notices"
+    }
+  }
+}
